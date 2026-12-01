@@ -1,0 +1,43 @@
+# Default: lightweight independent software service. No model loaded.
+services:
+  prompt-engineering:
+    build:
+      context: .
+      target: mock
+    image: fyp-prompt-engineering:mock
+    environment:
+      FYP_MODE: mock
+      FYP_DB_PATH: /app/data/prompt_engineering.db
+      FYP_KEY_PATH: /app/data/api_keys.json
+      FYP_ADAPTER_PATH: /app/models/v4_adapter
+      FYP_ADMISSION_CAP: '8'
+      FYP_WAITING_CAP: '64'
+      FYP_USER_CAP: '32'
+      FYP_REQUESTS_PER_MINUTE: '${FYP_REQUESTS_PER_MINUTE:-120}'
+      FYP_SESSIONS_PER_USER: '${FYP_SESSIONS_PER_USER:-100}'
+      FYP_EXCHANGES_PER_SESSION: '${FYP_EXCHANGES_PER_SESSION:-1000}'
+      FYP_SHUTDOWN_SECONDS: '${FYP_SHUTDOWN_SECONDS:-10}'
+      FYP_MODEL_REVISION: '${FYP_MODEL_REVISION:-}'
+      FYP_RECYCLE_RETENTION_DAYS: '${FYP_RECYCLE_RETENTION_DAYS:-30}'
+    ports:
+      - '127.0.0.1:${FYP_HOST_PORT:-8000}:8000'
+    volumes:
+      - conversation-data:/app/data
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=128m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 360s
+    restart: 'no'
+    logging:
+      driver: json-file
+      options:
+        max-size: '5m'
+        max-file: '3'
+volumes:
+  conversation-data:
+  model-cache:

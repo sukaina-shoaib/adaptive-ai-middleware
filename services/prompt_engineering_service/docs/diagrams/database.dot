@@ -1,0 +1,12 @@
+digraph Database {
+ graph [rankdir=LR,bgcolor=white,pad=.35,nodesep=.4,ranksep=.65,fontname="DejaVu Sans",label="ER DIAGRAM | Conversation database",labelloc=t,fontsize=19];
+ node [shape=record,style=filled,fillcolor="#EAF3FA",color="#486581",fontname="DejaVu Sans",fontsize=12];
+ edge [color="#486581",fontname="DejaVu Sans",fontsize=10,arrowsize=.8];
+ sessions [label="{conversations|PK session_id\luser_id\lcreated_at\lupdated_at\ldeleted_at (nullable)\lpurge_after (nullable)\l}",fillcolor="#E0F2EC"];
+ exchanges [label="{conversation_exchanges|PK exchange_id\lFK session_id\loriginal_request (JSON)\loptimized_prompt_data (JSON, nullable)\lconversation_messages (JSON)\lexchange_status\lcreated_at\lupdated_at\l}"];
+ receipts [label="{request_replay_cache|PK/FK session_id\lPK request_id\lrequest_hash\lsaved_response (JSON)\lcreated_at\l}"];
+ fts [label="{conversation_search (optional FTS5)|rowid (exchange reference)\lsearchable_text\l}",fillcolor="#FFF5E7"];
+ sessions -> exchanges [label="1 : many"];
+ sessions -> receipts [label="1 : many"];
+ exchanges -> fts [style=dashed,label="1 : 0..1\nactive completed only"];
+}

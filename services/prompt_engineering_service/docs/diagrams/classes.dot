@@ -1,0 +1,21 @@
+digraph Classes {
+ graph [rankdir=TB,bgcolor=white,pad=.35,nodesep=.35,ranksep=.65,fontname="DejaVu Sans",label="CLASS DIAGRAM | Key implementation classes",labelloc=t,fontsize=19];
+ node [shape=record,style=filled,fillcolor="#EAF3FA",color="#486581",fontname="DejaVu Sans",fontsize=11];
+ edge [color="#486581",fontname="DejaVu Sans",fontsize=10];
+ factory [label="{create_app()|Application factory / composition root}",fillcolor="#F1F5F9"];
+ conversation [label="{ConversationEngine|store : ConversationStore\lgenerator : callable\lcount_tokens : callable\llocks : list\l|+ handle()\l+ prepare_new_exchange()\l+ prepare_pending_exchange()\l+ record_answer()\l+ cancel_active()\l+ delete_session()\l+ restore_session()\l+ permanently_delete_session()\l}",fillcolor="#E0F2EC"];
+ store [label="{ConversationStore|path : str\lfts : bool\lretention_days : int\l|+ create_session()\l+ verify_session()\l+ search()\l+ save()\l+ receipt()\l+ history()\l+ list_deleted_conversations()\l+ purge_expired_conversations()\l+ delete_session()\l+ restore_session()\l+ permanently_delete_session()\l}",fillcolor="#FFF5E7"];
+ sched [label="{BatchScheduler|max_batch : int\lqueue : Queue\lworker : Thread\l|+ generator()\l+ submit()\l+ execute()\l+ metrics()\l+ close()\l}",fillcolor="#FFF5E7"];
+ admit [label="{AdmissionQueue|slots : Semaphore\lactive / waiting : int\l|+ enter()\l+ metrics()\l}"];
+ formatter [label="{PromptInputFormatter|mode : str\llock : Lock\l|+ prepare()\l+ count()\l+ token_ids()\l+ clear_memory()\l}",fillcolor="#FFF5E7"];
+ mock [label="{MockModelBackend|+ token_ids()\l+ run_batch()\l}",fillcolor="#FFF5E7"];
+ qwen [label="{QwenModelBackend|model\ltokenizer\ldevice\l|+ token_ids()\l+ run_batch()\l+ clear_memory()\l}",fillcolor="#FFF5E7"];
+ factory -> conversation [style=dashed,label="creates"];
+ factory -> admit [style=dashed,label="creates"];
+ conversation -> store [label="uses"];
+ conversation -> sched [style=dashed,label="injected generator"];
+ conversation -> formatter [style=dashed,label="injected token counter"];
+ sched -> formatter [style=dashed,label="runner / prepare"];
+ mock -> formatter [arrowhead=empty]; qwen -> formatter [arrowhead=empty];
+ {rank=same;store;sched} {rank=same;mock;qwen}
+}

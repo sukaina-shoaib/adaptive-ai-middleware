@@ -1,0 +1,22 @@
+digraph Deployment {
+ graph [rankdir=TB,bgcolor=white,pad=.35,nodesep=.4,ranksep=.5,fontname="DejaVu Sans",label="DEPLOYMENT DIAGRAM | Independent Docker service",labelloc=t,fontsize=19];
+ node [shape=box,style="rounded,filled",fillcolor="#EAF3FA",color="#486581",fontname="DejaVu Sans",fontsize=12,margin=".2,.13"];
+ edge [color="#486581",fontname="DejaVu Sans",fontsize=10];
+ subgraph cluster_host {label="Host PC (laptop mock / university real inference)";color="#94A3B8";style=rounded;fontname="DejaVu Sans";
+ client [label="Developer test client / browser",fillcolor="#F1F5F9"];
+ subgraph cluster_docker {label="Docker Engine · Compose";color="#0F766E";style=rounded;fontname="DejaVu Sans";
+ service [label="prompt-engineering container\nUvicorn + FastAPI + core modules\nOne model backend and worker",fillcolor="#E0F2EC"];
+ volume [shape=cylinder,label="conversation-data\nSQLite + key hashes",fillcolor="#FFF5E7"];
+ cache [shape=cylinder,label="model-cache\nBase weights (real modes)",fillcolor="#FFF5E7"];
+ service -> volume [dir=both,label="read/write"];
+ service -> cache [dir=both,label="real modes"];
+ {rank=same;volume;cache}
+ }
+ adapter [label="models/v4_adapter/\nExisting trained adapter",fillcolor="#F1F5F9"];
+ gpu [label="NVIDIA GPU\nCUDA target only",fillcolor="#F1F5F9"];
+ client -> service [dir=both,label="127.0.0.1:8000 → container:8000"];
+ adapter -> service [label="read-only mount"];
+ gpu -> service [label="one device reservation"];
+ {rank=same;client;adapter;gpu}
+ }
+}

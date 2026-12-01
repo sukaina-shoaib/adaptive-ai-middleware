@@ -1,0 +1,18 @@
+# Optional real inference on an authorized, NVIDIA GPU-equipped university PC.
+services:
+  prompt-engineering:
+    build:
+      target: cuda
+    image: fyp-prompt-engineering:cuda
+    environment:
+      FYP_MODE: cuda
+    volumes:
+      - ./models/v4_adapter:/app/models/v4_adapter:ro
+      - model-cache:/app/model_cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

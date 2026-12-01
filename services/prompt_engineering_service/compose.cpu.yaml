@@ -1,0 +1,12 @@
+# Optional real inference on a computer with sufficient RAM.
+services:
+  prompt-engineering:
+    build:
+      target: cpu
+    image: fyp-prompt-engineering:cpu
+    environment:
+      FYP_MODE: cpu
+      FYP_CPU_THREADS: '4'
+    volumes:
+      - ./models/v4_adapter:/app/models/v4_adapter:ro
+      - model-cache:/app/model_cache
