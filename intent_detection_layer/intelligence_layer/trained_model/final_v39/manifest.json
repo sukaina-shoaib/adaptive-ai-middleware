@@ -1,0 +1,107 @@
+{
+  "candidate": "V_composed",
+  "version": "V39",
+  "original_validation_selected": "V32_frozen",
+  "chosen_after_development": true,
+  "verified": true,
+  "fingerprint": "6acb52e6a8126089b45c1a169f366e8a177ef4dfa0a4e628ebfabe3ecf33bb9b",
+  "encoder_fingerprint": "bba80a356823c1040aef",
+  "labels": [
+    "Text",
+    "Code",
+    "Image",
+    "Diagram",
+    "Chart"
+  ],
+  "blend": {
+    "V33": 0.8,
+    "V39": 0.2
+  },
+  "cached_verification": {
+    "calibration": {
+      "rows": 290,
+      "fully_known": 287,
+      "correct": 262,
+      "max_expert_probability_error": {
+        "BASELINE": 0.0,
+        "TARGETED": 0.0,
+        "ALL_ELIGIBLE": 0.0
+      },
+      "stored_prediction_parity": null
+    },
+    "selection": {
+      "rows": 296,
+      "fully_known": 291,
+      "correct": 264,
+      "max_expert_probability_error": {
+        "BASELINE": 0.0,
+        "TARGETED": 0.0,
+        "ALL_ELIGIBLE": 0.0
+      },
+      "stored_prediction_parity": true
+    },
+    "internal": {
+      "rows": 639,
+      "fully_known": 621,
+      "correct": 567,
+      "max_expert_probability_error": {
+        "BASELINE": 0.0,
+        "TARGETED": 0.0,
+        "ALL_ELIGIBLE": 0.0
+      },
+      "stored_prediction_parity": true
+    },
+    "reused_external": {
+      "rows": 200,
+      "fully_known": 200,
+      "correct": 156,
+      "max_expert_probability_error": {
+        "BASELINE": 0.0,
+        "TARGETED": 0.0,
+        "ALL_ELIGIBLE": 0.0
+      },
+      "stored_prediction_parity": true
+    }
+  },
+  "live_verification": {
+    "calibration": {
+      "rows": 12,
+      "matching_predictions": 12,
+      "max_probability_difference": 2.2386897807757933e-07
+    },
+    "selection": {
+      "rows": 12,
+      "matching_predictions": 12,
+      "max_probability_difference": 7.102469461450767e-07
+    },
+    "internal": {
+      "rows": 12,
+      "matching_predictions": 12,
+      "max_probability_difference": 3.759047845219854e-07
+    },
+    "reused_external": {
+      "rows": 12,
+      "matching_predictions": 12,
+      "max_probability_difference": 8.164889557793487e-07
+    }
+  },
+  "full_live_check": false,
+  "external_is_reused": true,
+  "python": "3.12.9",
+  "package_versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.22.2",
+    "threadpoolctl": "3.8.0"
+  },
+  "files_sha256": {
+    "encoder/model.onnx": "10f7a088420252b26caf819236ca2c9d2987afd0fc06fec7553b542a5655a05a",
+    "encoder/tokenizer.json": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+    "intent_detector.py": "f10800e3d3e291fce04355bdc1270e4cda3688cec68344637f541b189d9f2149",
+    "model.joblib": "515559ecdea76d4a22c4de9f73974e84f22a8b6168d6fe9128ad910a3dea8a38",
+    "requirements.txt": "340ece674431117caf82e6b32355eba445ddab6ee5598a2095799659299eab1a"
+  }
+}

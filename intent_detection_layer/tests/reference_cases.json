@@ -1,0 +1,3102 @@
+[
+  {
+    "prompt": "Why does bread go stale faster in the refrigerator?",
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Walk me through the difference between a lease and a rental agreement in everyday language.",
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "What makes a satellite stay in orbit?",
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Help me understand why my group project keeps falling behind schedule.",
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Give me three reasons a small shop might run out of stock despite low sales.",
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Write a TypeScript function that merges overlapping date ranges.",
+    "expected": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "I need a SQLite query that returns the second most recent purchase for each customer.",
+    "expected": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Implement a circular buffer in Go.",
+    "expected": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Make a CSS stylesheet for a responsive navigation menu.",
+    "expected": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Can you supply a Bash script that renames files by modification date?",
+    "expected": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Paint a quiet railway platform at dawn in a vintage travel-poster style.",
+    "expected": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Generate a product photograph of a ceramic mug shaped like a pear.",
+    "expected": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Make an illustration of a tiny bakery inside a hollow tree.",
+    "expected": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Create a black-and-white portrait of an imaginary detective in the rain.",
+    "expected": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Design a colorful sticker featuring a sleepy octopus holding books.",
+    "expected": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Map the decision process for accepting or returning a damaged parcel as a flowchart.",
+    "expected": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "Draw the sequence of messages between a mobile app, authentication service and database.",
+    "expected": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "Show the entities and relationships in a bicycle rental database using an entity relationship diagram.",
+    "expected": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "Make a state transition diagram for an elevator controller.",
+    "expected": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "Sketch a network topology connecting three branch offices to a central server.",
+    "expected": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "Plot a line graph of attendance for Monday through Friday: 18, 24, 21, 30, 27.",
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "Compare the prices 120, 145 and 95 for suppliers A, B and C in a horizontal bar chart.",
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "Make a histogram using the delivery times 12, 15, 15, 18, 22, 26, 29, 30.",
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "Display the survey shares of 45%, 35% and 20% as a doughnut chart.",
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "Produce a scatter plot for study hours and scores: (1,42), (2,55), (4,71), (6,86).",
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "Tell me why a queue is useful and implement one in C#.",
+    "expected": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Explain what a race condition is and supply a small Java example that demonstrates it safely.",
+    "expected": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Invent a mascot for a reading club, generate its illustration and write a short description of its personality.",
+    "expected": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Describe the interior of a lunar greenhouse and create a concept image of it.",
+    "expected": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Explain how a refund is approved and draw the associated workflow.",
+    "expected": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "Give me a plain-language overview of DNS resolution alongside a sequence diagram.",
+    "expected": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "Interpret the weekly visitor counts 80, 95, 70, 110 and include a line chart.",
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "Compare the three survey categories 12, 28 and 40 using a bar chart and a written interpretation.",
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "Implement a ticket booking state machine in Rust and draw its state transition diagram.",
+    "expected": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "Provide the Python implementation of a cache and a UML class diagram for it.",
+    "expected": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "Write an R function to calculate a moving average and separately render a line chart for 4, 8, 6, 10, 12.",
+    "expected": [
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "Supply JavaScript code for computing category totals and also display a bar chart for totals 7, 14 and 9.",
+    "expected": [
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "Write the HTML for a cafe landing page and generate a separate hero photograph of the cafe.",
+    "expected": [
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Provide a Swift function for choosing a random avatar and create one example avatar illustration.",
+    "expected": [
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Create a concept illustration of a compact library kiosk and draw a separate diagram of its internal components.",
+    "expected": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "Generate an exterior rendering of a community garden shed and a separate floor plan diagram.",
+    "expected": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "Make a decorative illustration of a rainy city and a separate chart showing rainfall of 8, 12 and 19 mm.",
+    "expected": [
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    "v41": [
+      0,
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "Draw the workflow for processing orders and plot daily order counts 20, 35, 31, 42 as a bar chart.",
+    "expected": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "prompt": "Create a diagram of a school registration process plus a pie chart of applicants by category: 50%, 30%, 20%.",
+    "expected": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "prompt": "Explain a priority queue, implement it in Python and provide a flowchart of insertion.",
+    "expected": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "Describe the moving average method, give its Java implementation and plot the series 2, 4, 3, 7, 9.",
+    "expected": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "Describe a modular bus shelter, generate a concept rendering and diagram its structural layout.",
+    "expected": [
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "Explain a recycling collection process, diagram the workflow and chart collection totals of 10, 17 and 22 kg.",
+    "expected": [
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "prompt": "Write a C# function for processing invoices, draw its activity diagram and chart invoice counts of 5, 8 and 13.",
+    "expected": [
+      0,
+      1,
+      0,
+      1,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      1,
+      1
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "prompt": "For a plant monitoring dashboard, explain the system, write a Python reading parser, generate a device mockup, draw the data flow diagram and plot readings 18, 22, 21, 25.",
+    "expected": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "v41": [
+      1,
+      0,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "prompt": "What is memoization? Please keep programming examples out of the answer.",
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Explain how a compiler checks types, but do not write any source code.",
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Describe a street market after sunset; I do not want an actual picture.",
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Tell me how a dishwasher works without drawing its components.",
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Discuss the rise in electricity usage from 80 to 120 units without plotting the numbers.",
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Return a Kotlin function that validates a date. No accompanying explanation, please.",
+    "expected": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Write the markup for a portfolio page, but do not generate any photos.",
+    "expected": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Implement a basic trie in Java and leave out the structure diagram.",
+    "expected": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Give me a Python function to compute quartiles, without displaying a statistical chart.",
+    "expected": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Generate an illustration of a fox delivering letters. Do not include a written description of the scene.",
+    "expected": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prohibited": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Create a logo image for a bicycle repair shop; do not supply the implementation code.",
+    "expected": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Render an imaginary underwater hotel, but leave out the floor plan diagram.",
+    "expected": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Make a botanical illustration of mint leaves, not a chart of their growth.",
+    "expected": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Draw a flowchart for resetting a password. Skip any accompanying prose explanation.",
+    "expected": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "I need a UML class diagram of a music player, without source code.",
+    "expected": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "Show the wiring connections as a schematic diagram, not a realistic photograph.",
+    "expected": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "Diagram the stages of a food delivery service, without a statistics graph.",
+    "expected": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "Plot the monthly savings 30, 55, 40, 70; no separate written commentary.",
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "Display the distribution of scores 3, 5, 5, 6, 9 as a histogram, but omit the code.",
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "Make a pie chart with shares 60, 25 and 15 percent; no decorative illustration.",
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "Compare the three departments using a bar chart of 11, 16 and 20 employees, not an organizational diagram.",
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "Explain how a stack works and write its implementation, but do not include a diagram.",
+    "expected": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "candidate": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Describe how a vending machine operates and show its state diagram, without code or a product image.",
+    "expected": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "Write a function to calculate daily totals and plot totals of 5, 9 and 12. No written explanation.",
+    "expected": [
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "Generate a garden pavilion concept image and its floor plan diagram; leave out written commentary and charts.",
+    "expected": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "prohibited": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "candidate": [
+      1,
+      0,
+      1,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "I changed my mind about the implementation. Just tell me what the algorithm accomplishes in words.",
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "The explanation is already in my notes. For this response, the Java method alone is enough.",
+    "expected": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Cancel the earlier request for a sales graph; give me a workflow of the checkout process instead.",
+    "expected": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Rather than a map of the reporting hierarchy, I need a bar chart comparing team sizes of 8, 11 and 15.",
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "I am preparing instructions for an illustrator. Describe the imagined cover in words rather than rendering it.",
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "The caption is finished. All I need from you now is the actual illustration of the lighthouse.",
+    "expected": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prohibited": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Explain why a picture compression algorithm works and implement a basic version in Python.",
+    "expected": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Write a function that checks whether a string contains the word not.",
+    "expected": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Explain why the phrase \"no code\" can be ambiguous in a discussion about product design.",
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Generate a landscape painting without clouds or buildings.",
+    "expected": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Draw a class diagram with private fields omitted.",
+    "expected": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "Plot a bar chart for 4, 7 and 12 without gridlines.",
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "Implement a sorting routine that does not use recursion.",
+    "expected": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "Instead of building the app, explain the proposed design and show its component diagram.",
+    "expected": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "A decorative picture would distract from the data. Give me a written summary and a bar chart of 9, 14 and 18.",
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "can u explain heap sort in simple wrds pls dont send any program",
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "need a pythn func to remove repeated spaces, skip the explantion",
+    "expected": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "make a pic of a cozy bookshop in snow, kinda watercolur style",
+    "expected": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "draw a flowchrt for how a lost library card gets replaced",
+    "expected": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "plott these as a line grph: jan 12 feb 19 mar 15 apr 24",
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  {
+    "prompt": "whats a hash map and can u show a tiny runnable c++ exmple too",
+    "expected": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "explan the carbon cycle but dont make any flowchart or diagram",
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "v41": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "prompt": "need java code + a class diag for a parking system, no extra explnation",
+    "expected": [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "prohibited": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "bar chrt of apples 8 pears 3 peaches 11, dont give me the script",
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "prohibited": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "prompt": "make an ilustration of a robot gardener and tell me a bit about its design",
+    "expected": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "prohibited": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "v41": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ]
+  }
+]

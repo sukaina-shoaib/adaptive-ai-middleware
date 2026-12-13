@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv*/
+.env
+*.onnx
+*.joblib
+*.npz
+*.npy
+parser_models/
+*backup*/
+*backups*/

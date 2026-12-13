@@ -1,0 +1,1 @@
+from business_layer.intent_service import IntentService, intent_service
