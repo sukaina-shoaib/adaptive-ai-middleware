@@ -1,0 +1,11 @@
+{
+  "intelligence_layer/encoder/model.onnx": "10f7a088420252b26caf819236ca2c9d2987afd0fc06fec7553b542a5655a05a",
+  "intelligence_layer/encoder/tokenizer.json": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+  "intelligence_layer/trained_model/final_v39/encoder/model.onnx": "10f7a088420252b26caf819236ca2c9d2987afd0fc06fec7553b542a5655a05a",
+  "intelligence_layer/trained_model/final_v39/encoder/tokenizer.json": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+  "intelligence_layer/trained_model/final_v39/manifest.json": "13795f09e97a1821e46ca80f791a5003cea3068877860f2c2e609374195be002",
+  "intelligence_layer/trained_model/final_v39/model.joblib": "515559ecdea76d4a22c4de9f73974e84f22a8b6168d6fe9128ad910a3dea8a38",
+  "intelligence_layer/trained_model/prohibition_aware_fusion/model.joblib": "7605fed59137c22b83771f4b2ce4028195d059b48db85f423b6560c5e0a34493",
+  "intelligence_layer/trained_model/three_state/model.joblib": "f2f965c46cbd8136697153545c1d367368ed157258083b6f4dc62fdca2b20d42",
+  "intelligence_layer/trained_model/three_state_fusion/model.joblib": "fda5209617cf8cf8eb2338734efcdd1f53b1c0184b75b46a1a2e52066a29757d"
+}
