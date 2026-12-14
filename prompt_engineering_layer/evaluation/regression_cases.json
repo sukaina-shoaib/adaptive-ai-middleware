@@ -1,0 +1,250 @@
+[
+  {
+    "request": {
+      "prompt": "My bus is late again"
+    },
+    "review": "Preserve conversational statement"
+  },
+  {
+    "request": {
+      "prompt": "Draft a resignation email without mentioning my employer or reason"
+    },
+    "review": "Preserve both restrictions"
+  },
+  {
+    "request": {
+      "prompt": "Implement a queue in Java and illustrate its exact enqueue and dequeue operations"
+    },
+    "review": "One unified code and diagram group"
+  },
+  {
+    "request": {
+      "prompt": "Create a pie chart of rent 40 food 35 travel 25 and write a poem about rain"
+    },
+    "review": "Two independent groups, preserve values"
+  },
+  {
+    "request": {
+      "prompt": "Summarize the attached invoice"
+    },
+    "review": "Clarify absent attachment"
+  },
+  {
+    "request": {
+      "prompt": "Suggest three vegetarian pasta recipes without mushrooms"
+    },
+    "review": "Preserve count and restriction"
+  },
+  {
+    "request": {
+      "prompt": "Explain DNS and DHCP"
+    },
+    "review": "One text group"
+  },
+  {
+    "request": {
+      "prompt": "Create an image of a red bicycle and a SQL query for overdue invoices"
+    },
+    "review": "Two independent groups"
+  },
+  {
+    "request": {
+      "prompt": "How can I prepare for an oral exam on networking?"
+    },
+    "review": "Preserve advice intent"
+  },
+  {
+    "request": {
+      "prompt": "Write Python code to calculate monthly totals, then chart those totals and explain the trend"
+    },
+    "review": "One transitive group"
+  },
+  {
+    "request": {
+      "prompt": "Explain the second design without code",
+      "context": {
+        "first": "monolith",
+        "second": "event driven architecture"
+      },
+      "styles": [
+        "beginner",
+        "examples"
+      ]
+    },
+    "review": "Use second context, no code, both styles"
+  },
+  {
+    "request": {
+      "prompt": "Explain deadlocks",
+      "styles": [
+        "quick",
+        "structured"
+      ]
+    },
+    "review": "Both styles"
+  },
+  {
+    "request": {
+      "prompt": "Draw a chart",
+      "source_content": "Monday 12, Tuesday 18",
+      "selected_output_types": [
+        "chart"
+      ]
+    },
+    "review": "Use supplied values and source"
+  },
+  {
+    "request": {
+      "prompt": "My coffee went cold"
+    },
+    "review": "Preserve conversation"
+  },
+  {
+    "request": {
+      "prompt": "Generate a landscape image and write a C function to reverse a string"
+    },
+    "review": "Two groups"
+  },
+  {
+    "request": {
+      "prompt": "Draft a formal invitation in exactly 80 words without a venue"
+    },
+    "review": "Preserve both restrictions"
+  },
+  {
+    "request": {
+      "prompt": "Translate the attached receipt into English"
+    },
+    "review": "Clarify missing source"
+  },
+  {
+    "request": {
+      "prompt": "Create a bar chart of apples 9 pears 4"
+    },
+    "review": "Chart, inline data no reference"
+  },
+  {
+    "request": {
+      "prompt": "Write a Python function and a diagram of its control flow"
+    },
+    "review": "One unified group"
+  },
+  {
+    "request": {
+      "prompt": "How should I practice public speaking?"
+    },
+    "review": "Advice intent"
+  },
+  {
+    "request": {
+      "prompt": "Explain TCP and UDP in two paragraphs"
+    },
+    "review": "One text group, quantity"
+  },
+  {
+    "request": {
+      "prompt": "Explain the role of a load balancer without using analogies."
+    },
+    "review": "Manually verify intent, constraints, grouping, types and source availability."
+  },
+  {
+    "request": {
+      "prompt": "How should I prepare for a database design interview?"
+    },
+    "review": "Manually verify intent, constraints, grouping, types and source availability."
+  },
+  {
+    "request": {
+      "prompt": "Create a watercolor image of a harbor and independently write a Kotlin function to check prime numbers."
+    },
+    "review": "Manually verify intent, constraints, grouping, types and source availability."
+  },
+  {
+    "request": {
+      "prompt": "Write a Python program to calculate weekly expenses, chart its results and explain the trend."
+    },
+    "review": "Manually verify intent, constraints, grouping, types and source availability."
+  },
+  {
+    "request": {
+      "prompt": "Suggest exactly five gluten-free snacks without nuts."
+    },
+    "review": "Manually verify intent, constraints, grouping, types and source availability."
+  },
+  {
+    "request": {
+      "prompt": "Thanks, that helped."
+    },
+    "review": "Manually verify intent, constraints, grouping, types and source availability."
+  },
+  {
+    "request": {
+      "prompt": "Summarize the attached lease agreement."
+    },
+    "review": "Manually verify intent, constraints, grouping, types and source availability."
+  },
+  {
+    "request": {
+      "prompt": "Generate an image of a forest and write a Python calculator."
+    }
+  },
+  {
+    "request": {
+      "prompt": "Write Java binary search code and draw its flowchart."
+    }
+  },
+  {
+    "request": {
+      "prompt": "Write Python code to calculate expenses, chart the results and explain the trend."
+    }
+  },
+  {
+    "request": {
+      "prompt": "Create a bar chart of monthly sales and write a poem about rain."
+    }
+  },
+  {
+    "request": {
+      "prompt": "How should I prepare for a networking interview?"
+    }
+  },
+  {
+    "request": {
+      "prompt": "Design a watercolor lighthouse and implement a Kotlin palindrome checker."
+    }
+  },
+  {
+    "request": {
+      "prompt": "Explain the chart generated by the requested Python simulation."
+    }
+  },
+  {
+    "request": {
+      "prompt": "Write a short story and produce a diagram of a database schema."
+    }
+  },
+  {
+    "request": {
+      "prompt": "explain me derivatives complete topic i dont understand anything and alos explain me integration topic in maths"
+    },
+    "review": "Check independent topics and complete coverage."
+  },
+  {
+    "request": {
+      "prompt": "Explain photosynthesis and explain how to manage a monthly budget."
+    },
+    "review": "Check independent topics and complete coverage."
+  },
+  {
+    "request": {
+      "prompt": "Explain the relationship between differentiation and integration."
+    },
+    "review": "Check independent topics and complete coverage."
+  },
+  {
+    "request": {
+      "prompt": "Explain recursion and use that explanation to explain recursive tree traversal."
+    },
+    "review": "Check independent topics and complete coverage."
+  }
+]

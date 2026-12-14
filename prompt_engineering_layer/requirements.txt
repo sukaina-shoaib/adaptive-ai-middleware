@@ -1,0 +1,12 @@
+transformers==4.53.3
+peft==0.16.0
+accelerate==1.8.1
+bitsandbytes>=0.48.0
+pydantic>=2.7,<3
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+requests>=2.31,<3
+
+httpx>=0.27,<1
+
+xgrammar==0.1.27

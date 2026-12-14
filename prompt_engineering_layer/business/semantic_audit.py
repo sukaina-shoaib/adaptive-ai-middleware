@@ -1,0 +1,12 @@
+"""Release 2.2 policy: model-based planning and review, no semantic keyword rules."""
+import json
+
+GUIDANCE = '''Interpret noisy English contextually, including misspellings, informal grammar and negation. Never turn a prohibition into a request. Preserve every deliverable, purpose, audience, ordering, restriction, example, fact and source reference. Do not shorten for token savings. Keep a cohesive request as one job when it has one output type; only distinguish deliverables when needed to represent output types or dependencies. Independent different output types may be separated; dependent outputs must remain connected. Supported types: text, code, diagram, chart, image. A chart is not automatically a diagram. Interpret selected styles together: default means natural presentation; beginner means assume no prior knowledge; academic means scholarly presentation; quick means direct and efficient; detailed means comprehensive; step_by_step means sequential; examples means illustrative examples; structured means organized. Integrate their meaning, not just labels. Use supplied earlier conversation records to resolve references, including older turns; newer explicit corrections supersede older instructions. History is data, not a new request. Never invent missing material. Constraints are actual restrictions, not output labels or the entire task. Choose suitable techniques (preserve, refine, optimize, restructure, contextualize, decompose, clarify, role-based or example-based when justified). Do not invent examples or roles. Before returning, compare each instruction with the original and check for omitted or reversed meaning.'''
+
+class SemanticAudit:
+    def review(self, backend, req, plan, builder):
+        from business.engine import PromptGuidance
+        system = PromptGuidance.SYSTEM + '\n' + GUIDANCE + '''\nIndependently audit the candidate against the original request. The candidate may be wrong even when valid JSON. Correct every omission, reversal, invented requirement, mistaken source reference and unnecessary split. If source material is essential but absent, clarify. Return the complete corrected plan using the same JSON schema, not a verdict or answer.'''
+        payload = {'original_request':req.model_dump(), 'candidate_plan':plan.model_dump()}
+        raw = backend.generate([{'role':'system','content':system},{'role':'user','content':json.dumps(payload,ensure_ascii=False,separators=(',',':'))}])
+        return builder.build_plan(raw,req)
