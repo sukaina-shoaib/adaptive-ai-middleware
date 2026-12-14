@@ -1,4 +1,0 @@
-Mode,JSON Accuracy (%),Schema and Coverage (%),Status Accuracy (%),Output Coverage (%),Task Grouping (%),Conflict Recall (%),Clarification Recall (%),False Conflicts,Unnecessary Questions,Average Input Tokens,Average Output Tokens,Average Time (s),Average Tokens Saved,Token Reduction (%)
-Full,100.0,98.04,98.04,95.24,95.24,100.0,100.0,1,0,114.08,56.16,3.13,0.0,0.0
-Minimal,100.0,98.04,100.0,97.62,97.62,100.0,100.0,0,0,85.08,56.53,3.13,29.0,25.42
-None,100.0,98.04,96.08,97.62,97.62,60.0,100.0,0,0,73.08,58.22,3.21,41.0,35.94
