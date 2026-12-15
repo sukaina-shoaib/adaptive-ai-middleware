@@ -42,6 +42,10 @@ class CompactPlan:
         for g in p.groups:
             if not g.tasks or not g.prompt.strip():
                 raise ValueError('Empty group')
+            # A predecessor already recorded in deps is not an external source.
+            dependency_ids = {dep for task in g.tasks for dep in task.deps}
+            g.refs = [ref for ref in g.refs
+                      if ref in allowed or ref not in dependency_ids]
             if not set(g.refs)<=allowed or any(',' in x for x in g.refs):
                 raise ValueError('Invalid source reference')
             if not set(g.styles)<=set(req.styles):

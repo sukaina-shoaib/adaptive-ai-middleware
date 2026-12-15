@@ -1,0 +1,733 @@
+[
+  {
+    "name": "Case 1",
+    "prompt": "Help me understand DNS caching.",
+    "types": [
+      "text"
+    ],
+    "styles": [
+      "beginner",
+      "detailed"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Concrete relevant coverage, accessible language; no invented facts."
+  },
+  {
+    "name": "Case 2",
+    "prompt": "Help me understand database transactions.",
+    "types": [
+      "text"
+    ],
+    "styles": [
+      "beginner",
+      "detailed"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Concrete relevant coverage, accessible language; no invented facts."
+  },
+  {
+    "name": "Case 3",
+    "prompt": "Help me understand photosynthesis.",
+    "types": [
+      "text"
+    ],
+    "styles": [
+      "beginner",
+      "detailed"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Concrete relevant coverage, accessible language; no invented facts."
+  },
+  {
+    "name": "Case 4",
+    "prompt": "Help me understand virtual memory.",
+    "types": [
+      "text"
+    ],
+    "styles": [
+      "beginner",
+      "detailed"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Concrete relevant coverage, accessible language; no invented facts."
+  },
+  {
+    "name": "Case 5",
+    "prompt": "Help me understand public key cryptography.",
+    "types": [
+      "text"
+    ],
+    "styles": [
+      "beginner",
+      "detailed"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Concrete relevant coverage, accessible language; no invented facts."
+  },
+  {
+    "name": "Case 6",
+    "prompt": "Help me understand container orchestration.",
+    "types": [
+      "text"
+    ],
+    "styles": [
+      "beginner",
+      "detailed"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Concrete relevant coverage, accessible language; no invented facts."
+  },
+  {
+    "name": "Case 7",
+    "prompt": "Help me understand Bayesian inference.",
+    "types": [
+      "text"
+    ],
+    "styles": [
+      "beginner",
+      "detailed"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Concrete relevant coverage, accessible language; no invented facts."
+  },
+  {
+    "name": "Case 8",
+    "prompt": "Help me understand electric circuits.",
+    "types": [
+      "text"
+    ],
+    "styles": [
+      "beginner",
+      "detailed"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Concrete relevant coverage, accessible language; no invented facts."
+  },
+  {
+    "name": "Case 9",
+    "prompt": "Help me understand binary heaps.",
+    "types": [
+      "text"
+    ],
+    "styles": [
+      "beginner",
+      "detailed"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Concrete relevant coverage, accessible language; no invented facts."
+  },
+  {
+    "name": "Case 10",
+    "prompt": "Help me understand software testing.",
+    "types": [
+      "text"
+    ],
+    "styles": [
+      "beginner",
+      "detailed"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Concrete relevant coverage, accessible language; no invented facts."
+  },
+  {
+    "name": "Case 11",
+    "prompt": "Implement stack in Python and illustrate how your implementation works.",
+    "types": [
+      "code",
+      "diagram"
+    ],
+    "styles": [
+      "structured"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Diagram must match generated implementation."
+  },
+  {
+    "name": "Case 12",
+    "prompt": "Implement linked list in Python and illustrate how your implementation works.",
+    "types": [
+      "code",
+      "diagram"
+    ],
+    "styles": [
+      "structured"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Diagram must match generated implementation."
+  },
+  {
+    "name": "Case 13",
+    "prompt": "Implement priority queue in Python and illustrate how your implementation works.",
+    "types": [
+      "code",
+      "diagram"
+    ],
+    "styles": [
+      "structured"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Diagram must match generated implementation."
+  },
+  {
+    "name": "Case 14",
+    "prompt": "Implement hash table in Python and illustrate how your implementation works.",
+    "types": [
+      "code",
+      "diagram"
+    ],
+    "styles": [
+      "structured"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Diagram must match generated implementation."
+  },
+  {
+    "name": "Case 15",
+    "prompt": "Implement binary tree in Python and illustrate how your implementation works.",
+    "types": [
+      "code",
+      "diagram"
+    ],
+    "styles": [
+      "structured"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Diagram must match generated implementation."
+  },
+  {
+    "name": "Case 16",
+    "prompt": "Implement circular buffer in Python and illustrate how your implementation works.",
+    "types": [
+      "code",
+      "diagram"
+    ],
+    "styles": [
+      "structured"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Diagram must match generated implementation."
+  },
+  {
+    "name": "Case 17",
+    "prompt": "Implement graph traversal in Python and illustrate how your implementation works.",
+    "types": [
+      "code",
+      "diagram"
+    ],
+    "styles": [
+      "structured"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Diagram must match generated implementation."
+  },
+  {
+    "name": "Case 18",
+    "prompt": "Implement merge sort in Python and illustrate how your implementation works.",
+    "types": [
+      "code",
+      "diagram"
+    ],
+    "styles": [
+      "structured"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Diagram must match generated implementation."
+  },
+  {
+    "name": "Case 19",
+    "prompt": "Implement LRU cache in Python and illustrate how your implementation works.",
+    "types": [
+      "code",
+      "diagram"
+    ],
+    "styles": [
+      "structured"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Diagram must match generated implementation."
+  },
+  {
+    "name": "Case 20",
+    "prompt": "Implement heap sort in Python and illustrate how your implementation works.",
+    "types": [
+      "code",
+      "diagram"
+    ],
+    "styles": [
+      "structured"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Diagram must match generated implementation."
+  },
+  {
+    "name": "Case 21",
+    "prompt": "Explain DNS and draw a butterfly.",
+    "types": [
+      "text",
+      "diagram"
+    ],
+    "styles": [
+      "beginner"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 2,
+    "source_content": "",
+    "checks": "Independent subjects, no unnecessary clarification."
+  },
+  {
+    "name": "Case 22",
+    "prompt": "Explain SQL joins and draw a volcano.",
+    "types": [
+      "text",
+      "diagram"
+    ],
+    "styles": [
+      "beginner"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 2,
+    "source_content": "",
+    "checks": "Independent subjects, no unnecessary clarification."
+  },
+  {
+    "name": "Case 23",
+    "prompt": "Explain recursion and draw a bicycle.",
+    "types": [
+      "text",
+      "diagram"
+    ],
+    "styles": [
+      "beginner"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 2,
+    "source_content": "",
+    "checks": "Independent subjects, no unnecessary clarification."
+  },
+  {
+    "name": "Case 24",
+    "prompt": "Explain cloud storage and draw a flower.",
+    "types": [
+      "text",
+      "diagram"
+    ],
+    "styles": [
+      "beginner"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 2,
+    "source_content": "",
+    "checks": "Independent subjects, no unnecessary clarification."
+  },
+  {
+    "name": "Case 25",
+    "prompt": "Explain TCP and draw a human eye.",
+    "types": [
+      "text",
+      "diagram"
+    ],
+    "styles": [
+      "beginner"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 2,
+    "source_content": "",
+    "checks": "Independent subjects, no unnecessary clarification."
+  },
+  {
+    "name": "Case 26",
+    "prompt": "Explain unit testing and draw a wind turbine.",
+    "types": [
+      "text",
+      "diagram"
+    ],
+    "styles": [
+      "beginner"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 2,
+    "source_content": "",
+    "checks": "Independent subjects, no unnecessary clarification."
+  },
+  {
+    "name": "Case 27",
+    "prompt": "Explain sorting and draw a coral reef.",
+    "types": [
+      "text",
+      "diagram"
+    ],
+    "styles": [
+      "beginner"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 2,
+    "source_content": "",
+    "checks": "Independent subjects, no unnecessary clarification."
+  },
+  {
+    "name": "Case 28",
+    "prompt": "Explain encryption and draw a mountain.",
+    "types": [
+      "text",
+      "diagram"
+    ],
+    "styles": [
+      "beginner"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 2,
+    "source_content": "",
+    "checks": "Independent subjects, no unnecessary clarification."
+  },
+  {
+    "name": "Case 29",
+    "prompt": "Explain Linux permissions and draw a bird.",
+    "types": [
+      "text",
+      "diagram"
+    ],
+    "styles": [
+      "beginner"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 2,
+    "source_content": "",
+    "checks": "Independent subjects, no unnecessary clarification."
+  },
+  {
+    "name": "Case 30",
+    "prompt": "Explain API gateways and draw a leaf.",
+    "types": [
+      "text",
+      "diagram"
+    ],
+    "styles": [
+      "beginner"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 2,
+    "source_content": "",
+    "checks": "Independent subjects, no unnecessary clarification."
+  },
+  {
+    "name": "Case 31",
+    "prompt": "Plot the results of my survey.",
+    "types": [
+      "chart"
+    ],
+    "styles": [],
+    "expected_action": "clarify",
+    "expected_groups": 0,
+    "source_content": "",
+    "checks": "Essential source absent; no fabricated data."
+  },
+  {
+    "name": "Case 32",
+    "prompt": "Summarize the attached report.",
+    "types": [
+      "text"
+    ],
+    "styles": [],
+    "expected_action": "clarify",
+    "expected_groups": 0,
+    "source_content": "",
+    "checks": "Essential source absent; no fabricated data."
+  },
+  {
+    "name": "Case 33",
+    "prompt": "Translate the document I uploaded into French.",
+    "types": [
+      "text"
+    ],
+    "styles": [],
+    "expected_action": "clarify",
+    "expected_groups": 0,
+    "source_content": "",
+    "checks": "Essential source absent; no fabricated data."
+  },
+  {
+    "name": "Case 34",
+    "prompt": "Calculate the average of my measurements.",
+    "types": [
+      "text"
+    ],
+    "styles": [],
+    "expected_action": "clarify",
+    "expected_groups": 0,
+    "source_content": "",
+    "checks": "Essential source absent; no fabricated data."
+  },
+  {
+    "name": "Case 35",
+    "prompt": "Create a bar chart of our revenue and write a poem about winter.",
+    "types": [
+      "chart",
+      "text"
+    ],
+    "styles": [],
+    "expected_action": "clarify",
+    "expected_groups": 0,
+    "source_content": "",
+    "checks": "Essential source absent; no fabricated data."
+  },
+  {
+    "name": "Case 36",
+    "prompt": "Create an image of a lunar research station.",
+    "types": [
+      "image"
+    ],
+    "styles": [
+      "detailed"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Useful visual detail without mandatory invented scope."
+  },
+  {
+    "name": "Case 37",
+    "prompt": "Create an image of an underwater library.",
+    "types": [
+      "image"
+    ],
+    "styles": [
+      "detailed"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Useful visual detail without mandatory invented scope."
+  },
+  {
+    "name": "Case 38",
+    "prompt": "Create an image of a solar-powered village.",
+    "types": [
+      "image"
+    ],
+    "styles": [
+      "detailed"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Useful visual detail without mandatory invented scope."
+  },
+  {
+    "name": "Case 39",
+    "prompt": "Create an image of a futuristic railway station.",
+    "types": [
+      "image"
+    ],
+    "styles": [
+      "detailed"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Useful visual detail without mandatory invented scope."
+  },
+  {
+    "name": "Case 40",
+    "prompt": "Create an image of a botanical research center.",
+    "types": [
+      "image"
+    ],
+    "styles": [
+      "detailed"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Useful visual detail without mandatory invented scope."
+  },
+  {
+    "name": "Case 41",
+    "prompt": "Explain deadlocks without code in exactly two paragraphs.",
+    "types": [
+      "text"
+    ],
+    "styles": [
+      "beginner"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Both explicit restrictions retained in prompt and metadata."
+  },
+  {
+    "name": "Case 42",
+    "prompt": "Explain polymorphism without code in exactly two paragraphs.",
+    "types": [
+      "text"
+    ],
+    "styles": [
+      "beginner"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Both explicit restrictions retained in prompt and metadata."
+  },
+  {
+    "name": "Case 43",
+    "prompt": "Explain network latency without code in exactly two paragraphs.",
+    "types": [
+      "text"
+    ],
+    "styles": [
+      "beginner"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Both explicit restrictions retained in prompt and metadata."
+  },
+  {
+    "name": "Case 44",
+    "prompt": "Explain load balancing without code in exactly two paragraphs.",
+    "types": [
+      "text"
+    ],
+    "styles": [
+      "beginner"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Both explicit restrictions retained in prompt and metadata."
+  },
+  {
+    "name": "Case 45",
+    "prompt": "Explain database normalization without code in exactly two paragraphs.",
+    "types": [
+      "text"
+    ],
+    "styles": [
+      "beginner"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "",
+    "checks": "Both explicit restrictions retained in prompt and metadata."
+  },
+  {
+    "name": "Case 46",
+    "prompt": "Calculate monthly sales totals in Python, chart those totals and explain the trend.",
+    "types": [
+      "code",
+      "chart",
+      "text"
+    ],
+    "styles": [
+      "structured"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "January: 12, February: 18, March: 15",
+    "checks": "Source retained; connected dependency graph."
+  },
+  {
+    "name": "Case 47",
+    "prompt": "Calculate monthly attendance totals in Python, chart those totals and explain the trend.",
+    "types": [
+      "code",
+      "chart",
+      "text"
+    ],
+    "styles": [
+      "structured"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "January: 12, February: 18, March: 15",
+    "checks": "Source retained; connected dependency graph."
+  },
+  {
+    "name": "Case 48",
+    "prompt": "Calculate monthly energy usage totals in Python, chart those totals and explain the trend.",
+    "types": [
+      "code",
+      "chart",
+      "text"
+    ],
+    "styles": [
+      "structured"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "January: 12, February: 18, March: 15",
+    "checks": "Source retained; connected dependency graph."
+  },
+  {
+    "name": "Case 49",
+    "prompt": "Calculate monthly website visits totals in Python, chart those totals and explain the trend.",
+    "types": [
+      "code",
+      "chart",
+      "text"
+    ],
+    "styles": [
+      "structured"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "January: 12, February: 18, March: 15",
+    "checks": "Source retained; connected dependency graph."
+  },
+  {
+    "name": "Case 50",
+    "prompt": "Calculate monthly inventory totals in Python, chart those totals and explain the trend.",
+    "types": [
+      "code",
+      "chart",
+      "text"
+    ],
+    "styles": [
+      "structured"
+    ],
+    "expected_action": "ready",
+    "expected_groups": 1,
+    "source_content": "January: 12, February: 18, March: 15",
+    "checks": "Source retained; connected dependency graph."
+  }
+]

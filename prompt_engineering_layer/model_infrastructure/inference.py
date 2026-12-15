@@ -24,6 +24,12 @@ class AcceleratedDecoder:
 
 def generation_schema(config):
     from business.domain import TaskPlan
+    if getattr(config, "unified_first", False):
+        from business.unified_plan import UnifiedOutput
+        return UnifiedOutput.model_json_schema()
+    if config.task_first:
+        from business.adaptive_plan import AdaptiveOutput
+        return AdaptiveOutput.model_json_schema()
     if config.compact_plan:
         from business.structured_plan import Compact
         schema = Compact.model_json_schema()
@@ -82,6 +88,7 @@ class InferenceBackend:
             output = self.model.generate(**inputs,max_new_tokens=self.config.max_tokens,do_sample=False,use_cache=True,pad_token_id=self.tokenizer.eos_token_id,**options)
         raw = self.tokenizer.decode(output[0,inputs.input_ids.shape[1]:],skip_special_tokens=True)
         self.last_raw = raw
+        self.last_token_counts = {"input_tokens": int(inputs.input_ids.shape[1]), "generated_tokens": int(output.shape[1] - inputs.input_ids.shape[1])}
         return self.decoder.decode(raw)
 
 

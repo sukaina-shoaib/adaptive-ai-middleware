@@ -1,0 +1,1 @@
+Final 6.2: quality-focused Qwen guidance; recover missing confirmed routing labels only for a single validated semantic component. No model changes. 133 local tests passed; live inference not verified. Markdown remains a text format, not a new routing category.

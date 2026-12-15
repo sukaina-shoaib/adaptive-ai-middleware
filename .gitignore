@@ -9,3 +9,40 @@ venv/
 *.sqlite3
 *.sqlite3-wal
 *.sqlite3-shm
+
+
+# Python temporary files
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Runtime databases
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+# Temporary files
+*.log
+*.bak
+
+# Models stored on Hugging Face
+input_processing_layer/models/
+intent_detection_layer/linguistic/parser_models/
+intent_detection_layer/intelligence_layer/encoder/
+
+# Large trained model weights
+*.onnx
+*.joblib
+*.npy
+*.npz
+*.bin
+
+# Keep the small Qwen trained adapter
+!prompt_engineering_layer/models/final43_candidate/adapter_model.safetensors

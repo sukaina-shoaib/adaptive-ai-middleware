@@ -1,3 +1,4 @@
+from business.unified_plan import UnifiedPlan, GUIDANCE as UNIFIED_GUIDANCE
 import json, time, threading, re, hashlib
 from business.reliability import SemanticAcceptance
 from business.adaptive import SemanticVerifier
@@ -8,6 +9,7 @@ from business.semantic_policy import FinalSemanticPolicy, FINAL_GUIDANCE
 from business.structured_plan import CompactPlan, GUIDANCE as COMPACT_GUIDANCE
 from business.group_planning import GroupFirstPlan, GUIDANCE as GROUP_GUIDANCE
 from business.single_pass import GUIDANCE as SINGLE_GUIDANCE, style_contract
+from business.adaptive_plan import AdaptivePlan, GUIDANCE as ADAPTIVE_GUIDANCE
 from business.domain import EngineerResponse, InputValidator, PlanBuilder, TaskPlan
 
 class ContextSelector:
@@ -45,18 +47,31 @@ class PromptEngineeringEngine:
             self.cache_checksum = (Path(release_config.adapter) / "sha256.txt").read_text().strip()
         self.validator=InputValidator(); self.selector=ContextSelector(); self.guidance=PromptGuidance(); self.builder=PlanBuilder(strict=getattr(release_config,"semantic_audit",False) or getattr(release_config,"single_pass",False)); self.lock=threading.Lock()
     def _build_plan(self, raw, req):
+        if self.releaseConfig.version in ("final-6.1", "final-6.2", "final-6.9", "final-7.2"):
+            from business.trained_plan import TrainedPlan
+            return TrainedPlan().build(raw, req, self.builder, recover_types=self.releaseConfig.version == "final-6.2", safeguard=self.releaseConfig.version in ("final-6.9", "final-7.2"), preserve_missing=self.releaseConfig.version == "final-7.2")
+        if getattr(self.releaseConfig,"unified_first",False):
+            return UnifiedPlan().build(raw,req,self.builder)
+        if getattr(self.releaseConfig,"task_first",False):
+            return AdaptivePlan().build(raw,req,self.builder)
         if getattr(self.releaseConfig,"compact_plan",False):
             return CompactPlan().build(raw,req,self.builder)
         if getattr(self.releaseConfig,"group_first",False):
             return GroupFirstPlan().build(raw,req,self.builder)
         return self.builder.build_plan(raw,req)
     def engineer(self, req):
-        self.validator.validate(req); start=time.perf_counter(); raw=None; attempts=0; rejected=[]
+        self.validator.validate(req)
+        if self.releaseConfig.version in ("final-6.9", "final-7.2"):
+            from business.trained_plan import TRAINED_STYLES
+            invalid = set(req.styles) - TRAINED_STYLES
+            if invalid:
+                return EngineerResponse(action='error', question='Unsupported styles: ' + ', '.join(sorted(invalid)), metrics={'attempts': 0})
+        start=time.perf_counter(); raw=None; attempts=0; rejected=[]
         cache_key = None
         if getattr(self.releaseConfig, 'exact_cache', False) and self.results is not None:
             from pathlib import Path
             checksum = self.cache_checksum
-            identity = [self.releaseConfig.version, self.releaseConfig.model_name, checksum, self.releaseConfig.backend, self.releaseConfig.max_tokens, self.releaseConfig.max_input_tokens, getattr(self.releaseConfig, "bounded_repair", False), SINGLE_GUIDANCE, GROUP_GUIDANCE, COMPACT_GUIDANCE, FINAL_GUIDANCE, getattr(self.releaseConfig,"final_review",False), getattr(self.releaseConfig,"compact_plan",False), getattr(self.releaseConfig, "group_first", False), getattr(self.releaseConfig, "acceptance_gate", False), self.releaseConfig.structured, getattr(self.releaseConfig, "canonical_metadata", False), getattr(self.releaseConfig, "atomic_handoff", False), style_contract(req.styles), req.model_dump()]
+            identity = [self.releaseConfig.version, self.releaseConfig.model_name, checksum, self.releaseConfig.backend, self.releaseConfig.max_tokens, self.releaseConfig.max_input_tokens, getattr(self.releaseConfig, "bounded_repair", False), SINGLE_GUIDANCE, GROUP_GUIDANCE, COMPACT_GUIDANCE, FINAL_GUIDANCE, ADAPTIVE_GUIDANCE, getattr(self.releaseConfig,"task_first",False), getattr(self.releaseConfig,"final_review",False), getattr(self.releaseConfig,"compact_plan",False), getattr(self.releaseConfig, "group_first", False), getattr(self.releaseConfig, "acceptance_gate", False), self.releaseConfig.structured, getattr(self.releaseConfig, "canonical_metadata", False), getattr(self.releaseConfig, "atomic_handoff", False), style_contract(req.styles), req.model_dump()]
             cache_key = hashlib.sha256(json.dumps(identity, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
             cached = self.results.get_exact(cache_key)
             if cached is not None:
@@ -69,6 +84,27 @@ class PromptEngineeringEngine:
         if single:
             messages[0]["content"] = FINAL_GUIDANCE if getattr(self.releaseConfig,"final_review",False) or getattr(self.releaseConfig,"compact_plan",False) else GROUP_GUIDANCE if getattr(self.releaseConfig,"group_first",False) else SINGLE_GUIDANCE
             messages[1]["content"] = json.dumps({**self.selector.select(req), "style_requirements":style_contract(req.styles)},ensure_ascii=False,separators=(",",":"))
+            if getattr(self.releaseConfig, "compact_plan", False) and req.selected_output_types:
+                messages[0]["content"] += (
+                    "\nRequired task types for this request: "
+                    + json.dumps(req.selected_output_types)
+                    + ". Include each in the task graph unless essential clarification is needed."
+                )
+        if getattr(self.releaseConfig,"task_first",False):
+            messages[0]["content"] = UNIFIED_GUIDANCE if getattr(self.releaseConfig,"unified_first",False) else ADAPTIVE_GUIDANCE
+            messages[1]["content"] = json.dumps(self.selector.select(req), ensure_ascii=False, separators=(",", ":"))
+        if self.releaseConfig.version in ("final-6.1", "final-6.2", "final-6.9", "final-7.2"):
+            from business.trained_plan import GUIDANCE as TRAINED_GUIDANCE, QUALITY_GUIDANCE
+            messages = self.guidance.build_system_prompt(self.selector.select(req))
+            from business.trained_plan import FINAL69_GUIDANCE
+            messages[0]["content"] = FINAL69_GUIDANCE if self.releaseConfig.version in ("final-6.9", "final-7.2") else QUALITY_GUIDANCE if self.releaseConfig.version == "final-6.2" else TRAINED_GUIDANCE
+        if self.releaseConfig.version == "final-7.2":
+            from business.trained_plan import FINAL72_GUIDANCE
+            # Match the actual adapter training serialization and system instruction.
+            messages = [
+                {"role": "system", "content": FINAL_GUIDANCE + FINAL72_GUIDANCE + "\nConfirmed output types: " + json.dumps(req.selected_output_types)},
+                {"role": "user", "content": json.dumps({**req.model_dump(), "style_requirements": style_contract(req.styles)}, ensure_ascii=False, separators=(",", ":"))},
+            ]
         if strict:
             messages[0]["content"] += "\n" + GUIDANCE
         mode='optimized'; plan=None
@@ -109,6 +145,10 @@ class PromptEngineeringEngine:
                         repair_messages = (FinalSemanticPolicy().review_messages(messages, raw, error)
                                            if getattr(self.releaseConfig,'compact_plan',False)
                                            else self.guidance.repair(messages,error,raw))
+                        if getattr(self.releaseConfig,"task_first",False):
+                            repair_messages = (UnifiedPlan() if getattr(self.releaseConfig,"unified_first",False) else AdaptivePlan()).repair_messages(messages, raw, error)
+                        if self.releaseConfig.version in ("final-6.1", "final-6.2", "final-6.9", "final-7.2"):
+                            repair_messages = self.guidance.repair(messages, error, raw)
                         raw=self.backend.generate(repair_messages)
                         try:
                             plan=self._build_plan(raw,req)
@@ -168,6 +208,8 @@ class PromptEngineeringEngine:
                 return EngineerResponse(action='error',question=('The model omitted a selected output type. No incomplete plan was sent. Check your selections or rephrase the request.' if str(error)=='Selected output type missing' else 'Prompt engineering could not validate the plan. No incomplete plan was sent.'),metrics={'failure':type(error).__name__,'failure_detail':str(error)[:500],**({'rejected_plans':rejected+[{'error':str(error),'plan':raw,'graph_targets':getattr(error,'targets',None)}]} if __import__('os').getenv('PE_DEBUG_PLANS')=='1' else {}),'attempts':attempts,'latency_seconds':round(time.perf_counter()-start,3)})
         if single and not getattr(self.releaseConfig, "acceptance_gate", False):
             mode="semantic_review" if getattr(self.releaseConfig,"final_review",False) else "single_pass" if attempts == 1 else "structural_repair"
+        if "original fallback" in plan.techniques:
+            mode = "original_preserved_fallback"
         if getattr(self.releaseConfig, "canonical_metadata", False):
             plan.relationships = list(dict.fromkeys(([*plan.relationships] if getattr(self.releaseConfig,"group_first",False) else []) + [f"{j.job_id} depends on {dep}" for j in plan.engineered_prompts for dep in j.depends_on]))
             preferences = {v.casefold().strip().rstrip(".") for v in style_contract(req.styles)}
@@ -175,7 +217,7 @@ class PromptEngineeringEngine:
         if getattr(self.releaseConfig,"final_review",False) or getattr(self.releaseConfig,"compact_plan",False):
             plan.relationships = list(dict.fromkeys([*plan.relationships, *[f"{j.job_id} depends on {d}" for j in plan.engineered_prompts for d in j.depends_on]]))
         packet, groups = self._build_compression_packet(plan, req, single)
-        response = EngineerResponse(**plan.model_dump(),routing_groups=groups,compression_input=packet,metrics={'latency_seconds':round(time.perf_counter()-start,3),'attempts':attempts,'optimization_mode':mode,**({'rejected_plans':rejected} if rejected and __import__('os').getenv('PE_DEBUG_PLANS')=='1' else {})})
+        response = EngineerResponse(**plan.model_dump(),routing_groups=groups,compression_input=packet,metrics={'latency_seconds':round(time.perf_counter()-start,3),'attempts':attempts,'optimization_mode':mode,**getattr(self.backend,'last_token_counts',{}),**({'rejected_plans':rejected} if rejected and __import__('os').getenv('PE_DEBUG_PLANS')=='1' else {})})
         if cache_key and response.action == "ready":
             self.results.store_exact(cache_key,response.model_dump())
         return response
@@ -188,9 +230,10 @@ class PromptEngineeringEngine:
         if packet:
             packet.update(contract_version='2.0', routing_groups=groups, routing_unit='group')
             if single:
-                packet['protected_metadata']['style_requirements']=style_contract(req.styles)
+                style_requirements = list(req.styles) if getattr(self.releaseConfig, 'task_first', False) or self.releaseConfig.version in ("final-6.1", "final-6.2", "final-6.9", "final-7.2") else style_contract(req.styles)
+                packet['protected_metadata']['style_requirements']=style_requirements
                 for g in groups:
-                    g['style_requirements']=style_contract(req.styles)
+                    g['style_requirements']=style_requirements
                     if len(groups)==1:
                         g['original_instruction']=req.prompt
             packet['protected_metadata']['group_membership']={g['group_id']:g['job_ids'] for g in groups}

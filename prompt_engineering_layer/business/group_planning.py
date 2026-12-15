@@ -26,7 +26,14 @@ class GroupFirstPlan:
             if len(ids)!=len(g['job_ids']) or ids in mapping or not isinstance(prompt,str) or not prompt.strip():
                 raise ValueError('Invalid unified group prompt')
             mapping[ids] = prompt
-        if set(mapping) != {frozenset(g['job_ids']) for g in groups}:
+        expected = {frozenset(g['job_ids']) for g in groups}
+        if set(mapping) != expected:
+            # Merge only complete, non-overlapping groups inside a validated
+            # dependency component. Never invent or delete a task or edge.
+            merged = self.merge_connected_groups(mapping, groups)
+            if merged is not None:
+                mapping = merged
+        if set(mapping) != expected:
             from business.graph_repair import GroupMismatch
             raise GroupMismatch(groups)
         for g in groups:
@@ -35,3 +42,18 @@ class GroupFirstPlan:
                 if j.job_id in g['job_ids']:
                     j.plan['unified_prompt'] = prompt
         return plan
+
+    def merge_connected_groups(self, mapping, groups):
+        all_ids = [job_id for ids in mapping for job_id in ids]
+        expected_ids = {job_id for group in groups for job_id in group['job_ids']}
+        if len(all_ids) != len(set(all_ids)) or set(all_ids) != expected_ids:
+            return None
+        merged = {}
+        for group in groups:
+            component = frozenset(group['job_ids'])
+            parts = [ids for ids in mapping if ids <= component and ids]
+            if not parts or set().union(*parts) != component:
+                return None  # Splitting a shared prompt requires model repair.
+            parts.sort(key=lambda ids: min(group['job_ids'].index(i) for i in ids))
+            merged[component] = '\n\n'.join(mapping[ids] for ids in parts)
+        return merged

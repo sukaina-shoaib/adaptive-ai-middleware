@@ -20,7 +20,7 @@ class Orchestrator:
             detected_prohibitions=c.prediction.get('detected_prohibitions',[]),
             original_text=c.processed.get('original_text',''), corrected_text=c.processed.get('text',''),
             question=c.result.get('question',''), timings_ms=c.timings,
-            optimized_prompt='\n\n'.join(j['prompt'] for j in c.result.get('engineered_prompts',[]) if 'prompt' in j),
+            optimized_prompt='\n\n'.join(g['prompt'] for g in c.result.get('routing_groups',[]) if 'prompt' in g),
             message='Prompt optimization completed. SDTC is not connected yet.' if c.state=='ready_for_compression' else '')
 
     async def start(self, owner, session, prompt, files, spell, input_type):

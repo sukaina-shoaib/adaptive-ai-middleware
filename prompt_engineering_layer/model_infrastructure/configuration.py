@@ -27,6 +27,8 @@ class ReleaseConfig:
     final_review: bool = False
     compact_plan: bool = False
     group_first: bool = False
+    task_first: bool = False
+    unified_first: bool = False
 
 
 class CheckpointVerifier:
