@@ -78,11 +78,11 @@ class Orchestrator:
         c.state = 'processing'
         previous = c.processed.copy()
         try:
-            extra = await self.timed(c,'clarification_input',self.services.process(c,prompt,files))
+            extra = await self.timed(c,'clarification_input',self.services.process(c,prompt,files,True))
             combined = '\n'.join(filter(None,[previous.get('text'),extra.get('text')]))
             if len(combined)>24000 or len(previous.get('attachments',[]))+len(extra.get('attachments',[]))>5:
                 raise ValueError('Combined request exceeds limits')
-            c.processed = dict(previous,text=combined,original_text=combined,attachments=previous.get('attachments',[])+extra.get('attachments',[]))
+            c.processed = dict(previous,text=combined,original_text="\n".join(filter(None,[previous.get("original_text"),extra.get("original_text")])),attachments=previous.get('attachments',[])+extra.get('attachments',[]))
             # Clarification may change intent; ask for confirmation again.
             await self.detect(c)
             return self.view(c)
