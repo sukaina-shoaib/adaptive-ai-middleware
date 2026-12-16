@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Askly</title>
+  <!-- CSS controls styling; the HTML below controls the page structure. -->
   <link rel="stylesheet" href="/style.css?v=frontend2">
+  <!-- Load API and rendering helpers before app.js. defer waits for the HTML document to be parsed. -->
   <script defer src="/api.js?v=frontend2"></script>
   <script defer src="/render.js?v=frontend2"></script>
   <script defer src="/app.js?v=frontend2"></script>
@@ -14,6 +16,7 @@
   <div id="overlay" hidden></div>
   <aside id="sidebar">
     <a class="brand" href="/" aria-label="Askly home">Askly<span>AI</span></a>
+    <!-- IDs identify individual controls so app.js can bind a click handler. -->
     <button class="primary new-chat" id="new" type="button">＋ New chat</button>
     <h2 class="sidebar-label">Conversations</h2>
     <nav id="history" aria-label="Conversation history"></nav>
@@ -21,6 +24,7 @@
   </aside>
 
   <main>
+    <!-- Show the current request stage and a button to switch color theme. -->
     <header class="topbar">
       <button id="menu" type="button" class="icon-button" aria-label="Open conversations">☰</button>
       <div class="topbar-title">
@@ -33,11 +37,14 @@
     <!-- Only the conversation scrolls. The composer remains visible. -->
     <section id="chat" aria-label="Conversation" aria-live="polite"></section>
 
+    <!-- The Send button submits this form; app.js intercepts it to avoid a page reload. -->
     <form id="composer">
       <div class="composer-inner">
+        <!-- JavaScript adds removable file chips to this container. -->
         <div id="files" aria-label="Attachments"></div>
         <label for="prompt" class="sr-only">Your prompt</label>
         <textarea id="prompt" rows="3" placeholder="Ask anything, or attach a document…" spellcheck="true"></textarea>
+        <!-- File attachment, pasted text attachment, microphone and Send controls. -->
         <div class="tools">
           <label class="attach" for="upload" title="Attach files">
             <span aria-hidden="true">＋</span><span class="tool-label">Attach</span>
@@ -45,9 +52,11 @@
           <input type="file" id="upload" multiple class="sr-only">
           <button id="paste-file" type="button" title="Turn the text in the box into a document attachment">Attach text</button>
           <button id="mic" type="button" class="icon-button" aria-label="Voice input" title="Voice input">🎙</button>
+          <!-- Initially disabled until the gateway connection is ready. -->
           <button class="primary send" id="send" type="submit" disabled>Send <span aria-hidden="true">↑</span></button>
         </div>
       </div>
+      <!-- The notice updates when validation fails or a request starts. -->
       <small id="notice" role="status">Up to 5 attachments · 50 MiB per file · 100 MiB combined</small>
     </form>
   </main>
@@ -58,6 +67,7 @@
       <div class="welcome-mark" aria-hidden="true">A</div>
       <h1>What can I help you with?</h1>
       <p>Ask a question, create code, or explore a document.</p>
+      <!-- data-prompt stores the sample prompt that clicking a suggestion inserts. -->
       <div class="suggestions">
         <button type="button" data-prompt="Explain machine learning in simple words with Python code.">Explain with Python code <span>↗</span></button>
         <button type="button" data-prompt="Summarize the attached document and list its main points.">Summarize a document <span>↗</span></button>
