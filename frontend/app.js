@@ -381,16 +381,9 @@ class AsklyApp {
   }
 
   // 5. Render messages and results using the separate rendering utilities.
-  // Copy the HTML template and make the sample prompts clickable.
+  // Copy the welcome HTML template into the chat area.
   showWelcome() {
     $('chat').replaceChildren($('welcome-template').content.cloneNode(true));
-    $('chat').querySelectorAll('[data-prompt]').forEach(button => {
-      button.onclick = () => {
-        $('prompt').value = button.dataset.prompt;
-        this.updateControls();
-        $('prompt').focus();
-      };
-    });
   }
 
   // Create a new conversation bubble; user and Askly bubbles have different styling.
