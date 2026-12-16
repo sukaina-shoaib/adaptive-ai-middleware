@@ -43,7 +43,9 @@ This frontend is written in plain HTML, CSS and JavaScript. No framework is requ
 - `bindEvents()`: connect buttons and keyboard actions to functions.
 - `updateControls()`, `setBusy()`: prevent duplicate submissions and show the correct enabled/disabled states.
 - `addFiles()`, `renderFiles()`: validate attachments and show removable attachment chips.
-- `attachPastedText()`: explicitly convert pasted text to a TXT File object, then let the user enter a separate instruction. This does not automatically detect pasted PDF/Word text.
+- `pastedDocumentType()` / `handlePaste()`: automatically attach valid pasted JSON objects/arrays, long text (1,000+ characters), or multiline text (300+ characters and 6+ nonblank lines). The existing instruction stays in the textbox. These are UI heuristics, not an ML or semantic classifier.
+- `addPastedDocument()` / `attachPastedText()`: preserve clipboard text as a real TXT or JSON File object. The Attach text button remains a manual fallback for short documents.
+- `restorePastedText()`: use As prompt on a clipboard attachment to move its exact text back into the textbox.
 - `send()`, `showSelection()`, `confirmRequest()`: start the request and confirm preferences.
 - `waitForResult()`, `handleResponse()`: track backend statuses, handle questions and display completed results.
 - `addMessage()`, `addResult()`: append chat messages and delegate result formatting to the renderer.
@@ -64,12 +66,12 @@ This frontend is written in plain HTML, CSS and JavaScript. No framework is requ
 - SDTC, AST/ADT, MiniLM, DeBERTa, the intent classifier, Qwen, routing and provider calls remain backend responsibilities.
 - Token display is not token compression: the UI reads returned counts and shows the measured difference. Provider input counts and SDTC tokenizer counts are distinct metrics.
 - All model outputs and compression results depend on the running backend. A legacy gateway that stops at compression review will need its comparison integration to generate answers automatically.
-- The user can attach files or use Attach text to separate pasted content from the instruction. Actual file classification, compression and use in model requests must be implemented by the gateway/services.
+- Long or structured pasted content attaches automatically; short text stays in the prompt unless the user selects Attach text. As prompt reverses an automatic attachment. The user can still select physical files. Actual file classification, compression and use in model requests must be implemented by the gateway/services.
 - For real inference, launch the full integrated Kaggle services and open the gateway's current demo link. Keep API credentials server-side. Do not expose a legacy unauthenticated gateway publicly.
 
 ## 5. Verification
 
-The added source comments do not change runtime code. Offline tests cover request contracts, access-link handling, status polling, basic safe Markdown rendering, code blocks, attachment metrics, correct increase/zero display and two-answer rendering. Live browser, Kaggle and provider tests are still necessary for end-to-end verification.
+The automatic clipboard handling changes only the frontend. Offline tests cover request contracts, access-link handling, status polling, basic safe Markdown rendering, code blocks, attachment metrics, correct increase/zero display and two-answer rendering. Live browser, Kaggle and provider tests are still necessary for end-to-end verification.
 
 ---
 
