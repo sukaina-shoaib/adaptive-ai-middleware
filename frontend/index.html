@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Askly</title>
   <!-- CSS controls styling; the HTML below controls the page structure. -->
-  <link rel="stylesheet" href="/style.css?v=frontend2">
+  <link rel="stylesheet" href="/style.css?v=frontend3">
   <!-- Load API and rendering helpers before app.js. defer waits for the HTML document to be parsed. -->
-  <script defer src="/api.js?v=frontend2"></script>
-  <script defer src="/render.js?v=frontend2"></script>
-  <script defer src="/app.js?v=frontend2"></script>
+  <script defer src="/api.js?v=frontend3"></script>
+  <script defer src="/render.js?v=frontend3"></script>
+  <script defer src="/app.js?v=frontend3"></script>
 </head>
 <body>
   <!-- Sidebar: conversation history and navigation. -->
@@ -61,19 +61,12 @@
     </form>
   </main>
 
-  <!-- A reusable starting view with actionable suggestions. -->
+  <!-- A reusable starting view with only the welcome heading and description. -->
   <template id="welcome-template">
     <div id="welcome">
       <div class="welcome-mark" aria-hidden="true">A</div>
       <h1>What can I help you with?</h1>
       <p>Ask a question, create code, or explore a document.</p>
-      <!-- data-prompt stores the sample prompt that clicking a suggestion inserts. -->
-      <div class="suggestions">
-        <button type="button" data-prompt="Explain machine learning in simple words with Python code.">Explain with Python code <span>↗</span></button>
-        <button type="button" data-prompt="Summarize the attached document and list its main points.">Summarize a document <span>↗</span></button>
-        <button type="button" data-prompt="Explain binary search with a flowchart.">Create a flowchart <span>↗</span></button>
-        <button type="button" data-prompt="Compare the advantages and disadvantages of cloud computing.">Compare concepts <span>↗</span></button>
-      </div>
     </div>
   </template>
 </body>
