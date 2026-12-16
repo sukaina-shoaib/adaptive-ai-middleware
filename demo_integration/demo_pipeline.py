@@ -42,6 +42,58 @@ def original_task_prompts(raw, units):
     return prompts
 
 
+def split_mixed_routes(packet, compressed_packet):
+    """Adapt unsupported mixed-modality groups after SDTC, without rewriting prompts.
+
+    Keep the original and compressed prompts unchanged; assign each copy a
+    modality-specific output scope. Do not guess dependencies involving images.
+    """
+    source = deepcopy(packet)
+    candidate = deepcopy(compressed_packet)
+    units = source["compression_units"]
+    def types_of(unit):
+        values = unit.get("output_types") or unit.get("output_type") or []
+        return [values] if isinstance(values, str) else list(values)
+    def dependencies(unit):
+        return set(unit.get("depends_on", [])) | set(unit.get("dependencies", []))
+    mixed = {u["unit_id"] for u in units if "image" in types_of(u) and len(set(types_of(u))) > 1}
+    if not mixed:
+        return source, candidate, False
+    # Cross-group dependencies involving an image need a vision-capable workflow.
+    for unit in units:
+        if (unit["unit_id"] in mixed and dependencies(unit)) or dependencies(unit) & mixed:
+            raise ValueError("Mixed image/text group has dependencies; a multimodal workflow is required.")
+    used = {u["unit_id"] for u in units}
+    mapping = {}
+    for unit in units:
+        uid = unit["unit_id"]
+        if uid not in mixed:
+            mapping[uid] = [(uid, types_of(unit))]
+            continue
+        assignments = []
+        for suffix, output_types in (("text", [t for t in types_of(unit) if t != "image"]), ("image", ["image"])):
+            new_id = f"{uid}-{suffix}"
+            while new_id in used:
+                new_id += "-task"
+            used.add(new_id)
+            assignments.append((new_id, output_types))
+        mapping[uid] = assignments
+    for plan in (source, candidate):
+        expanded = []
+        for original_unit in plan["compression_units"]:
+            for uid, output_types in mapping[original_unit["unit_id"]]:
+                unit = deepcopy(original_unit)
+                if original_unit["unit_id"] in mixed:
+                    unit["unit_id"] = uid
+                    unit["output_types"] = output_types
+                    if "output_type" in unit:
+                        unit["output_type"] = output_types
+                expanded.append(unit)
+        plan["compression_units"] = expanded
+        plan["routing_groups"] = deepcopy(expanded)
+    return source, candidate, True
+
+
 def preference_prompt(unit, prompt, documents=None, grouped=False):
     types = unit.get("output_types") or unit.get("output_type")
     if isinstance(types, str):
@@ -50,6 +102,10 @@ def preference_prompt(unit, prompt, documents=None, grouped=False):
     parts = [prompt, "Requested output types: " + ", ".join(types)]
     if grouped:
         parts.append("Perform only this task group; other requested tasks are handled separately.")
+        if "image" in types:
+            parts.append("Generate only the image requested in the prompt; ignore text, code, diagram and chart deliverables.")
+        else:
+            parts.append("Fulfill only the specified non-image outputs; ignore any image-generation deliverables.")
     if styles:
         parts.append("Response styles: " + ", ".join(styles))
     if "diagram" in types:
@@ -207,10 +263,16 @@ class DemoPipeline:
         arms = {}
         note = document_note
         # Align both arms to the SAME task IDs, dependencies, styles and model routes.
-        routed = await self.route(original)
+        routing_source, routing_candidate, split_fallback = split_mixed_routes(original, candidate)
+        routing_units = routing_source["compression_units"]
+        routed = await self.route(routing_source)
         arms["original"] = await self.generate(
-            routed, "original", original_task_prompts(raw, units), original_docs)
-        if len(units) > 1:
+            routed, "original", original_task_prompts(raw, routing_units), original_docs)
+        if split_fallback:
+            note = (note + " Router fallback separated mixed image and non-image output scopes. "
+                    "Each scoped task retains the full prompt; no extra compression is counted. "
+                    "Only independent outputs are supported by this fallback; joint multimodal meaning is not verified.").strip()
+        if len(routing_units) > 1:
             note = (note + " Both answers use matching task groups and routes. "
                     "Each original group receives the unchanged original request and a verbatim task focus when available. "
                     "Repeated raw context and task splitting affect provider token totals; these are not pure SDTC savings.").strip()
@@ -218,7 +280,7 @@ class DemoPipeline:
         # Rejected plans may be compared only as clearly marked research diagnostics.
         # The original answer remains the recommended answer whenever preservation fails.
         if accepted or C.DIAGNOSTIC_COMPARISON:
-            prompts = {u["unit_id"]: u["prompt"] for u in candidate["compression_units"]}
+            prompts = {u["unit_id"]: u["prompt"] for u in routing_candidate["compression_units"]}
             arms["compressed"] = await self.generate(routed, "compressed", prompts, compressed_docs)
         passing = set(arms) == {"original", "compressed"} and all(a.get("results") and all(r.get("status") == "completed" for r in a["results"])
                       for a in arms.values())
@@ -226,8 +288,10 @@ class DemoPipeline:
             r.get("status") == "completed" for r in arms["compressed"]["results"]) else (
             "original" if arms.get("original", {}).get("results") and all(
                 r.get("status") == "completed" for r in arms["original"]["results"]) else None)
+        if split_fallback:
+            recommendation = None
         result["comparison"] = dict(arms=arms, seconds=round(perf_counter()-compare_start,3),
-            diagnostic_only=not accepted or bool(original_docs), recommended_arm=recommendation,
+            diagnostic_only=not accepted or bool(original_docs) or split_fallback, recommended_arm=recommendation,
             identical_prompts=text_of(original)==text_of(candidate) and original_docs==compressed_docs, note=note,
             status="completed" if passing else "partial")
         c.timings["routing_and_dispatch"] = round((perf_counter()-compare_start)*1000,2)
