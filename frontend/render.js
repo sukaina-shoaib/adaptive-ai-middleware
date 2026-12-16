@@ -213,25 +213,18 @@ function fileCompressionCard(file) {
   } else {
     panel.append(element('p', 'Comparable text token counts were not returned.', 'note'));
   }
-  const details = element('details', null, 'prompt-details');
-  details.append(element('summary', 'Compression details'));
-  // Extra diagnostics stay under Compression details, and only known fields are shown.
-  const fields = [
-    ['Original file size (bytes)', m.original_file_bytes],
-    ['AST / ADT tokens saved', m.model_ready_ast_adt_tokens_saved],
-    ['Neural incremental tokens saved', m.model_ready_neural_incremental_tokens_saved],
-    ['Neural groups formed', m.neural_groups_formed],
-    ['NLI pairs checked', m.neural_nli_pairs_checked],
-    ['OCR tasks', m.ocr_tasks],
-    ['Audio bytes before', m.audio_bytes_before],
-    ['Audio bytes after', m.audio_bytes_after]
-  ];
-  for (const [label, value] of fields) {
-    if (number(value)) details.append(element('p', label + ': ' + formatNumber(value)));
-  }
-  if (m.neural_run_status) details.append(element('p', 'Neural status: ' + m.neural_run_status));
-  if (m.model_ready_phrase_interpretation_verified === false) details.append(element('p', 'Phrase-reference interpretation was not verified.', 'review'));
+  // Keep only the requested file-size and AST/ADT measurements.
+  // Compressed size is the actual SDTC lightweight ZIP, not a reconstructed PDF.
+  const details = element('div', null, 'metrics');
+  details.append(
+    metric('Original file size (bytes)', formatNumber(m.original_file_bytes)),
+    metric('Compressed package size (ZIP bytes)', formatNumber(m.lightweight_zip_bytes)),
+    metric('AST / ADT tokens saved', formatNumber(m.model_ready_ast_adt_tokens_saved))
+  );
   panel.append(details);
+  if (m.model_ready_phrase_interpretation_verified === false) {
+    panel.append(element('p', 'Phrase-reference interpretation was not verified.', 'review'));
+  }
   return panel;
 }
 
