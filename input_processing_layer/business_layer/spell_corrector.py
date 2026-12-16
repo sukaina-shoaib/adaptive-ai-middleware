@@ -114,6 +114,18 @@ class SpellCorrector:
             while span and span.end() <= match.start():
                 span = next(protected, None)
             word = match.group()
+
+            # Preserve common technical abbreviations.
+            if word.lower() in {
+                'ai', 'ml', 'dl', 'nlp', 'cnn', 'rnn',
+                'lstm', 'llm', 'gpt', 'api', 'sql',
+                'gpu', 'cpu', 'html', 'css', 'json',
+                'onnx', 'rag', 'sdtc', 'ast', 'adt',
+                'uml', 'http', 'https', 'tcp', 'udp',
+                'fastapi', 'qwen', 'pytorch', 'numpy'
+            }:
+                continue
+
             if span and span.start() < match.end():
                 continue
             if len(word) < 2 or len(word) > 32 or not word.islower() or word in spelling:

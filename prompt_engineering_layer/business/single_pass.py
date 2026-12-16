@@ -1,14 +1,6 @@
 """Explicit UI preference contract; semantic decisions remain with Qwen."""
-STYLE_CONTRACT = {
-    'default': '',
-    'beginner': 'Assume no prior knowledge; explain unfamiliar terms in accessible language.',
-    'academic': 'Use precise academic language and a scholarly structure appropriate to the task.',
-    'quick': 'Be direct and avoid unnecessary elaboration.',
-    'detailed': 'Cover all requested aspects thoroughly, including relevant reasoning.',
-    'step_by_step': 'Present the explanation or procedure in a logical sequence of steps.',
-    'examples': 'Include relevant illustrative examples appropriate to the requested output.',
-    'structured': 'Organize the response into clear sections or an appropriate structured format.',
-}
+STYLE_CONTRACT = {'default': '', 'beginner': 'Make the requested output accessible to beginners. For text, use simple language and define unfamiliar terms. For code, prioritize simple logic, meaningful names, readability and helpful comments. For visuals, use clear labels and understandable organization. Do not introduce unrequested deliverables.', 'academic': 'Use precise terminology and formal presentation appropriate to the requested output and subject.', 'quick': 'Prioritize directness and simplicity. Avoid unnecessary elaboration and implementation complexity.', 'detailed': 'Provide appropriate depth within the requested scope. For code, ensure clear and complete implementation logic. Do not introduce unrelated requirements.', 'step_by_step': 'Organize the requested content or implementation in a logical sequence where appropriate.', 'examples': 'Use relevant examples appropriate to the requested subject and output type without changing the task.', 'structured': 'Organize the requested output logically. For text, use appropriate sections. For code, use clear organization and modularity where justified. For visuals, use a coherent layout.'}
+
 
 def style_contract(styles):
     return [STYLE_CONTRACT[s] for s in dict.fromkeys(styles) if s in STYLE_CONTRACT and STYLE_CONTRACT[s]]
