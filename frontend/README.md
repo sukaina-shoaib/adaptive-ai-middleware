@@ -64,7 +64,7 @@ This frontend is written in plain HTML, CSS and JavaScript. No framework is requ
 
 - Uses two classes for separation of responsibilities: AsklyApp manages the user interface; AsklyAPI handles network communication. The app contains an instance of AsklyAPI (composition).
 - SDTC, AST/ADT, MiniLM, DeBERTa, the intent classifier, Qwen, routing and provider calls remain backend responsibilities.
-- SDTC prompt metrics compare optimized task prompts with compressed task prompts. Provider comparison counts only matching task IDs and routes with both input counts available. Token display is not token compression: the UI reads returned counts and shows the measured difference. Provider input counts and SDTC tokenizer counts are distinct metrics.
+- SDTC metrics sum the reported optimized-to-compressed prompt counts and compatible completed attachment text counts. Prompt and document components remain visible. Failed, missing and non-text measurements are excluded and disclosed. Individual files are available under attachment compression details. The provider-level aggregate is not shown; individual provider usage remains in each answer. Token display is not token compression: the UI reads returned counts and shows measured differences.
 - All model outputs and compression results depend on the running backend. A legacy gateway that stops at compression review will need its comparison integration to generate answers automatically.
 - Long or structured pasted content attaches automatically; short text stays in the prompt unless the user selects Attach text. As prompt reverses an automatic attachment. The user can still select physical files. Actual file classification, compression and use in model requests must be implemented by the gateway/services.
 - For real inference, launch the full integrated Kaggle services and open the gateway's current demo link. Keep API credentials server-side. Do not expose a legacy unauthenticated gateway publicly.
@@ -102,3 +102,4 @@ Replace only api_gateway and frontend in the existing repository. Stop Gateway f
 Responsive CSS includes desktop and mobile layouts; physical device testing remains pending. History is local to the gateway filesystem, not durable across ephemeral cloud resets.
 
 V4: compact welcome cards, independent scrollable chat row, bounded composer and short-screen layout.
+
