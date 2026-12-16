@@ -274,6 +274,93 @@ function fileCompressionCard(file) {
   return panel;
 }
 
+// Sum prompt UTF-8 bytes + original files versus compressed prompts + measured ZIPs.
+// Never count image/audio bytes twice or mix tokens with bytes.
+function overallByteCounts(data) {
+  const m = data.compression_metrics || {};
+  const files = data.attachment_results || [];
+  const size = n => Number.isSafeInteger(n) && n > 0;
+  const promptCounted = size(m.bytes_before) && size(m.bytes_after);
+  let fileBefore = 0, fileAfter = 0, counted = 0, retained = 0;
+  for (const file of files) {
+    const metrics = file.metrics || {};
+    const b = metrics.original_file_bytes;
+    if (!size(b)) continue;
+    let a;
+    if (file.status === 'completed' && size(metrics.lightweight_zip_bytes)) a = metrics.lightweight_zip_bytes;
+    else if (file.status === 'fallback_original') { a = b; retained++; }
+    else continue;
+    fileBefore += b;
+    fileAfter += a;
+    counted++;
+  }
+  return {
+    before: (promptCounted ? m.bytes_before : 0) + fileBefore,
+    after: (promptCounted ? m.bytes_after : 0) + fileAfter,
+    promptCounted, fileBefore, fileAfter, counted, retained, total: files.length,
+    complete: promptCounted && counted === files.length
+  };
+}
+
+function overallByteCard(data) {
+  const m = data.compression_metrics || {};
+  const totals = overallByteCounts(data);
+  const panel = byteReductionCard(totals.complete ? 'Overall SDTC byte reduction' : 'Measured SDTC byte reduction (partial)',
+    totals.before, totals.after,
+    'Optimized prompt UTF-8 bytes + original uploaded files versus compressed prompt bytes + lightweight ZIP packages. Excludes API envelopes and provider context. Image/audio asset bytes are not added a second time.');
+  if (!panel) return null;
+  panel.append(element('p', totals.promptCounted
+    ? 'Prompt: ' + formatNumber(m.bytes_before) + ' → ' + formatNumber(m.bytes_after) + ' bytes'
+    : 'Prompt byte counts not available; not included.', 'note'));
+  if (totals.total) panel.append(element('p',
+    'Files: ' + formatNumber(totals.fileBefore) + ' → ' + formatNumber(totals.fileAfter) + ' bytes (' + totals.counted + ' of ' + totals.total + ' attachments measured)', 'note'));
+  if (totals.retained) panel.append(element('p', totals.retained + ' fallback original(s) counted unchanged.', 'note'));
+  if (!totals.complete) panel.append(element('p', 'Partial measurement: unavailable components are excluded, not treated as zero.', 'note'));
+  return panel;
+}
+
+// Apply the same inclusion rule to all text token and attribution counts.
+function comparableTextFile(file, tokenizer) {
+  const m = file.metrics || {};
+  const b = m.original_converted_markdown_tokens, a = m.model_ready_text_tokens;
+  const encoding = m.tokenizer || m.adt?.tokenizer;
+  return file.status === 'completed' && !m.text_tokens_are_audio_metadata_only &&
+    Number.isSafeInteger(b) && b > 0 && Number.isSafeInteger(a) && a > 0 &&
+    !(tokenizer && encoding && tokenizer !== encoding);
+}
+
+function compressionMethodDetails(data) {
+  const m = data.compression_metrics || {};
+  const files = (data.attachment_results || []).filter(file => comparableTextFile(file, m.tokenizer));
+  const panel = element('details', null, 'panel');
+  panel.append(element('summary', 'Compression method details — AST/ADT, neural and code'));
+  if (number(m.before) && number(m.after)) {
+    panel.append(element('p', 'Prompt tokens saved: ' + formatNumber(m.before - m.after) +
+      ' (method-level attribution not reported by the prompt packet API).', 'note'));
+  }
+  const fields = [
+    ['AST / ADT tokens saved (reported)', 'model_ready_ast_adt_tokens_saved'],
+    ['Neural incremental tokens saved (reported)', 'model_ready_neural_incremental_tokens_saved'],
+    ['Exact phrase tokens saved (reported)', 'model_ready_phrase_tokens_saved'],
+    ['Code AST tokens saved (reported)', 'model_ready_code_tokens_saved']
+  ];
+  const grid = element('div', null, 'metrics');
+  for (const [label,key] of fields) {
+    const known = files.map(file => file.metrics[key]).filter(number);
+    const value = known.length ? formatNumber(known.reduce((sum,n)=>sum+n,0)) +
+      (known.length < files.length ? ' (partial)' : '') : 'Not reported';
+    grid.append(metric(label,value));
+  }
+  panel.append(grid, element('p', 'Method counters cover comparable attachment text when reported. They may overlap (AST/ADT may include neural-assisted savings); do not add them or infer an unreported remainder.', 'note'));
+  if (files.length > 1) {
+    for (const file of files) {
+      panel.append(element('h4',file.filename || 'Attachment'));
+      for (const [label,key] of fields) panel.append(element('p',label + ': ' + formatNumber(file.metrics[key]),'note'));
+    }
+  }
+  return panel;
+}
+
 // Sum the reported SDTC counts, not provider usage or output tokens.
 // Only completed attachments with comparable text counts enter this calculation.
 function sdtcTotal(data) {
@@ -288,11 +375,7 @@ function sdtcTotal(data) {
     const metrics = file.metrics || {};
     const b = metrics.original_converted_markdown_tokens;
     const a = metrics.model_ready_text_tokens;
-    const tokenizer = metrics.tokenizer || metrics.adt?.tokenizer;
-    // Do not mix an explicitly different tokenizer or count audio metadata as text.
-    if (file.status !== 'completed' || metrics.text_tokens_are_audio_metadata_only ||
-        !validCount(b) || !validCount(a) || b === 0 || a === 0 ||
-        (m.tokenizer && tokenizer && m.tokenizer !== tokenizer)) continue;
+    if (!comparableTextFile(file, m.tokenizer)) continue;
     documentBefore += b;
     documentAfter += a;
     counted++;
@@ -342,13 +425,14 @@ function renderResult(data) {
   const result = element('div');
   const m = data.compression_metrics;
   const totals = sdtcTotal(data);
-  // Lead with the measured media/package compression results where available.
+  // Overall bytes and tokens are independent totals, both displayed first.
+  const bytePanel = overallByteCard(data);
+  if (bytePanel) result.append(bytePanel);
   const mediaCards = (data.attachment_results || []).flatMap(mediaCompressionCards);
-  for (const card of mediaCards) result.append(card);
   if (totals.promptCounted || totals.counted) {
     // This is the sum of SDTC component counts, not the full provider request.
     const panel = tokenMetrics(totals.before, totals.after,
-      totals.total ? 'Total SDTC text compression' : 'SDTC prompt compression', !!totals.total);
+      totals.total ? 'Overall SDTC text-token reduction' : 'Overall SDTC prompt-token reduction', !!totals.total);
     if (totals.total) {
       panel.append(element('p', 'Optimized prompt + extracted attachment text, before and after SDTC. Sum of reported component token counts.', 'note'));
       if (totals.promptCounted) panel.append(element('p',
@@ -358,17 +442,10 @@ function renderResult(data) {
       if (totals.counted < totals.total) panel.append(element('p',
         totals.counted + ' of ' + totals.total + ' attachments included. Unavailable, incompatible or non-text measurements are excluded.', 'note'));
     }
-    if (mediaCards.length && totals.before === totals.after && totals.before > 0) {
-      // Zero text savings are still reported, but don't obscure successful byte compression.
-      const textDetails = element('details', null, 'panel');
-      textDetails.append(element('summary',
-        'SDTC text compression: ' + formatNumber(totals.before) + ' → ' + formatNumber(totals.after) + ' tokens (0.00%)'));
-      textDetails.append(panel);
-      result.append(textDetails);
-    } else {
-      result.append(panel);
-    }
+    result.append(panel);
   }
+  if (totals.promptCounted || totals.counted) result.append(compressionMethodDetails(data));
+  for (const card of mediaCards) result.append(card);
   if (data.original_text || data.optimized_prompt || data.compressed_prompt) result.append(promptPreview(data));
   if (totals.total) {
     const details = element('details', null, 'panel');
