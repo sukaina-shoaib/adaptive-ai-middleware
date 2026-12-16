@@ -16,7 +16,7 @@ This frontend is written in plain HTML, CSS and JavaScript. No framework is requ
 ## 2. How the files work together
 
 1. `index.html` loads CSS and the three JavaScript files. The scripts use `defer` to execute after the document has been parsed, in the listed order.
-2. `app.js` creates one `AsklyApp` object. Its constructor creates an `AsklyAPI` object, resets the conversation state, registers event handlers and draws the welcome view.
+2. `app.js` creates one `AsklyApp` object. Its constructor creates an `AsklyAPI` object, resets the conversation state, registers event handlers and draws a simple welcome view without preset prompt buttons.
 3. The user enters an instruction and optionally attaches files. Clicking Send (or Enter) calls `send()`. The form submission event is intercepted so the page does not reload.
 4. `api.js` sends the text and attachment File objects in a multipart `FormData` request to the gateway.
 5. The gateway returns predicted output types. `app.js` displays the choices and lets the user confirm the types and response styles.
