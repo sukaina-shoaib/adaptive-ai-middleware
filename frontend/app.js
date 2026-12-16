@@ -1,37 +1,516 @@
+/*
+ * AsklyApp
+ * Responsibility: handle user actions and connect the view to AsklyAPI.
+ * AI inference, compression and routing stay in the backend.
+ */
 const $ = id => document.getElementById(id);
-const api = new AsklyAPI();
-const outputTypes = {text:'Written explanation',code:'Programming code',diagram:'Flowcharts and UML',image:'Generated visuals',chart:'Data visualization'};
-const styles = {
-  default:'Natural response',
-  academic:'Formal and academic',
-  quick:'Brief and direct',
-  examples:'Example based',
-  structured:'Organized sections',
-  beginner:'Easy to understand',
-  detailed:'In-depth explanation',
-  step_by_step:'Sequential explanation'
+const OUTPUT_TYPES = {
+  text: 'Written explanation', code: 'Programming code', diagram: 'Flowcharts and UML',
+  image: 'Generated visuals', chart: 'Data visualization'
 };
-class ChatApp {
-  constructor(){this.files=[];this.session=null;this.request=null;this.stage='idle';this.busy=false;this.chatId=null;this.messages=[];this.title='New chat';this.bind();this.welcome();this.refreshHistory();}
-  bind(){ $('composer').onsubmit=e=>{e.preventDefault();this.send();}; $('upload').onchange=e=>{this.addFiles([...e.target.files]);e.target.value='';}; $('new').onclick=()=>this.reset();$('menu').onclick=()=>document.body.classList.toggle('sidebar-open');$('overlay').onclick=()=>document.body.classList.remove('sidebar-open'); $('theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('askly-theme',document.body.classList.contains('dark')?'dark':'light');};document.body.classList.toggle('dark',localStorage.getItem('askly-theme')==='dark');$('mic').onclick=()=>this.speak();document.querySelectorAll('.suggestions button').forEach(b=>b.onclick=()=>{$('prompt').value=b.textContent;$('prompt').focus();});$('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();this.send();}}; }
-  notice(text){$('notice').textContent=text;}
-  addFiles(files){const next=[...this.files,...files];if(next.length>5||next.reduce((n,f)=>n+f.size,0)>200*1024*1024){this.notice('Maximum 5 files and 200 MiB combined.');return;}if(files.some(f=>f.size===0||f.type.startsWith('video/')||/\.(exe|zip|rar|mp4|mov|avi|mkv|webm)$/i.test(f.name))){this.notice('Empty files, video, executables and archives are not supported.');return;}this.files=next;this.renderFiles();}
-  renderFiles(){$('files').replaceChildren();this.files.forEach((f,i)=>{const chip=document.createElement('span');chip.className='chip';chip.textContent=f.name+' · '+(f.size/1024).toFixed(1)+' KB';const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','Remove '+f.name);b.onclick=()=>{this.files.splice(i,1);this.renderFiles();};chip.append(b);$('files').append(chip);});}
-  message(text,user=false,record=true){if(record)this.messages.push({text,user});$('welcome')?.remove();const div=document.createElement('div');div.className='message'+(user?' user':'');div.textContent=text;$('chat').append(div);$('chat').scrollTop=$('chat').scrollHeight;return div;}
-  lock(value){this.busy=value;$('status').textContent=value?'Processing request…':$('status').textContent;$('send').disabled=value;$('new').disabled=value;}
-  async send(){if(this.busy)return;if(this.stage==='selection'){this.notice('Confirm the output types and styles first.');return;}const prompt=$('prompt').value; if(!prompt.trim()&&!this.files.length){this.notice('Enter a prompt or attach a file.');return;}this.lock(true);const files=[...this.files];try{const data=this.stage==='clarify'?await api.clarify(this.request,prompt,files):await api.start(prompt,files,true,this.session);this.message(prompt+(files.length?'\nAttachments: '+files.map(f=>f.name).join(', '):''),true);$('prompt').value='';this.files=[];this.renderFiles();this.session=data.session_id||this.session;this.request=data.request_id||this.request;this.handle(data);this.notice('Request received.');await this.save();}catch(e){this.notice(e.message.includes('predict')?'Intent Detection is unavailable. Please retry when it is running.':e.message);}finally{this.lock(false);}}
-  handle(data){this.lastData=data;$('status').textContent=({awaiting_selection:'Choose your response',clarify:'More information needed',ready_for_compression:'Prompt optimized',failed:'Request failed'})[data.status]||'Ready';if(data.status==='awaiting_selection'){this.stage='selection';this.select(data.predicted_output_types||[],data);}else if(data.status==='clarify'){this.stage='clarify';this.message(data.question||data.message||'Please provide more information.');}else{this.stage='idle';this.message(data.message||data.final_response||(data.status==='failed'?(data.question||'Optimization failed. Start a new request.'):'Stage completed.'));if(data.optimized_prompt)this.message(data.optimized_prompt);}}
-  select(predicted,data){const panel=this.message(config.demo?'Preview: choose output types manually. No intent model is connected.':'Confirm the suggested output types.');const build=(title,items,selected)=>{const h=document.createElement('strong');h.textContent=title;panel.append(h);const grid=document.createElement('div');grid.className='choices';Object.entries(items).forEach(([key,desc])=>{const label=document.createElement('label');label.className='choice';const input=document.createElement('input');input.type='checkbox';input.value=key;input.checked=selected.includes(key);const text=document.createElement('span');text.textContent=({
-    beginner:'Beginner',
-    step_by_step:'Step-by-step'
-})[key]||(key[0].toUpperCase()+key.slice(1));const small=document.createElement('small');small.textContent=desc;text.append(small);label.append(input,text);grid.append(label);});panel.append(grid);return grid;};let promptChoice='corrected';if(data.original_text!==data.corrected_text){const review=document.createElement('label');review.textContent='Automatically corrected: '+data.corrected_text+' (uncheck to use original) ';const check=document.createElement('input');check.type='checkbox';check.checked=true;check.onchange=()=>promptChoice=check.checked?'corrected':'original';review.append(check);panel.append(review);}const outputs=build('Output types',outputTypes,predicted.map(x=>String(x).toLowerCase()));const preferences=build('Response styles',styles,[]);const button=document.createElement('button');button.className='primary';button.textContent='Continue';panel.append(button);button.onclick=async()=>{if(this.busy)return;const values=grid=>[...grid.querySelectorAll('input:checked')].map(x=>x.value);const types=values(outputs),selected=values(preferences);if(!types.length||!selected.length){this.notice('Choose at least one output type and one style.');return;}this.lock(true);button.disabled=true;try{const data=await api.confirm(this.request,types,selected,promptChoice);panel.querySelectorAll('input').forEach(x=>x.disabled=true);this.handle(data);await this.save();}catch(e){button.disabled=false;this.notice(e.message.includes('predict')?'Intent Detection is unavailable. Please retry when it is running.':e.message);}finally{this.lock(false);}};$('chat').scrollTop=$('chat').scrollHeight;}
-  speak(){const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Speech){this.notice('Speech recognition is unavailable in this browser. Try Chrome or Edge.');return;}const recognition=new Speech();recognition.lang='en-US';recognition.onresult=e=>{$('prompt').value+=($('prompt').value?' ':'')+e.results[0][0].transcript;this.notice('Review your transcript before sending.');};recognition.onerror=e=>this.notice('Microphone: '+e.error);recognition.onend=()=>$('mic').disabled=false;try{recognition.start();$('mic').disabled=true;this.notice('Listening...');}catch(e){this.notice(e.message.includes('predict')?'Intent Detection is unavailable. Please retry when it is running.':e.message);}}
-  welcome(){ $('chat').innerHTML='<div id="welcome"><div class="welcome-mark">A</div><h2>What can I help you with?</h2><p>Think smarter. Create better with Askly.</p><div class="suggestions"><button>Analyze a document</button><button>Generate Python code</button><button>Create an architecture diagram</button><button>Visualize data</button></div></div>';document.querySelectorAll('.suggestions button').forEach(b=>b.onclick=()=>{$('prompt').value=b.textContent;$('prompt').focus();}); }
-  async historyRequest(path,method='GET',body){const r=await fetch('/api/chats'+path,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});if(!r.ok)throw Error('Chat history could not be accessed.');return r.json();}
-  async refreshHistory(){try{this.history=await this.historyRequest('');this.renderHistory();}catch(e){this.notice(e.message);}}
-  renderHistory(){ $('history').replaceChildren();for(const chat of (this.history||[])){const row=document.createElement('div');row.className='history-row'+(chat.id===this.chatId?' active':'');const button=document.createElement('button');button.className='chat-open';button.textContent=chat.title;button.onclick=()=>this.openChat(chat.id);row.append(button);for(const [label,action] of [['Rename',async()=>{const title=window.prompt('Chat name',chat.title);if(!title)return;const data=await this.historyRequest('/'+chat.id);await this.historyRequest('/'+chat.id,'PUT',{title:title.slice(0,120),messages:data.messages});if(this.chatId===chat.id)this.title=title.slice(0,120);await this.refreshHistory();}],['Delete',async()=>{if(!window.confirm('Delete this conversation?'))return;await this.historyRequest('/'+chat.id,'DELETE');if(this.chatId===chat.id)this.reset();await this.refreshHistory();}]]){const b=document.createElement('button');b.className='action';b.textContent=label==='Rename'?'✎':'×';b.title=label;b.setAttribute('aria-label',label+' '+chat.title);b.onclick=async()=>{if(this.busy)return;try{await action();}catch(e){this.notice(e.message);}};row.append(b);}$('history').append(row);}}
-  async save(){if(!this.chatId){this.chatId=crypto.randomUUID();this.title=(this.messages.find(m=>m.user)?.text||'New chat').slice(0,100);}try{await this.historyRequest('/'+this.chatId,'PUT',{title:this.title,messages:this.messages});await this.refreshHistory();}catch(e){this.notice('History not saved: '+e.message);}}
-  async openChat(id){if(this.busy)return;try{const chat=await this.historyRequest('/'+id);this.reset();this.chatId=id;this.title=chat.title;this.messages=chat.messages;$('chat').replaceChildren();for(const m of this.messages)this.message(m.text,m.user,false);this.renderHistory();this.notice('Saved conversation opened. New prompts start a new pipeline request.');}catch(e){this.notice(e.message);}}
-  reset(){if(this.busy)return;this.chatId=null;this.title='New chat';this.messages=[];this.session=null;this.request=null;this.stage='idle';this.files=[];this.renderFiles();this.welcome();$('prompt').value='';$('status').textContent='Ready';this.notice('Up to 5 attachments · 200 MiB combined');document.body.classList.remove('sidebar-open');this.renderHistory();}
+const STYLES = {
+  default: 'Natural response', academic: 'Formal and academic', quick: 'Brief and direct',
+  examples: 'Example based', structured: 'Organized sections', beginner: 'Easy to understand',
+  detailed: 'In-depth explanation', step_by_step: 'Sequential explanation'
+};
+const MAX_FILES = 5;
+const MAX_FILE_BYTES = 50 * 1024 ** 2; // SDTC file limit
+const MAX_TOTAL_BYTES = 100 * 1024 ** 2; // SDTC batch limit
+const MAX_PROMPT_LENGTH = 24000; // Current gateway limit
+const READY_NOTICE = 'Up to 5 attachments · 50 MiB per file · 100 MiB combined';
+
+class AsklyApp {
+  constructor() {
+    this.api = new AsklyAPI();
+    this.connected = false;
+    this.busy = false;
+    this.clearConversation();
+    this.bindEvents();
+    this.showWelcome();
+  }
+
+  // 1. Keep the visible conversation state in one place.
+  clearConversation() {
+    this.sessionId = null;
+    this.requestId = null;
+    this.chatId = null;
+    this.title = 'New chat';
+    this.stage = 'idle';
+    this.messages = [];
+    this.files = [];
+  }
+
+  async initialize() {
+    try {
+      await this.api.connect();
+      this.connected = true;
+      this.setStatus('Ready');
+      this.notice(READY_NOTICE);
+      await this.loadHistory();
+    } catch (error) {
+      this.setStatus('Access unavailable');
+      this.notice(error.message, true);
+    } finally {
+      this.updateControls();
+    }
+  }
+
+  bindEvents() {
+    $('composer').onsubmit = event => {
+      event.preventDefault();
+      this.send();
+    };
+    $('prompt').onkeydown = event => {
+      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        this.send();
+      }
+    };
+    $('prompt').oninput = () => this.updateControls();
+    $('upload').onchange = event => {
+      this.addFiles([...event.target.files]);
+      event.target.value = '';
+    };
+    $('paste-file').onclick = () => this.attachPastedText();
+    $('new').onclick = () => this.newChat();
+    $('menu').onclick = () => document.body.classList.toggle('sidebar-open');
+    $('overlay').onclick = () => document.body.classList.remove('sidebar-open');
+    $('mic').onclick = () => this.speak();
+    $('theme').onclick = () => {
+      const dark = document.body.classList.toggle('dark');
+      localStorage.setItem('askly-theme', dark ? 'dark' : 'light');
+    };
+    document.body.classList.toggle('dark', localStorage.getItem('askly-theme') === 'dark');
+  }
+
+  setStatus(text) { $('status').textContent = text; }
+  notice(text, isError = false) {
+    $('notice').textContent = text;
+    $('notice').classList.toggle('error', isError);
+  }
+  updateControls() {
+    const disabled = !this.connected || this.busy;
+    $('send').disabled = disabled || this.stage === 'selection' || (!$('prompt').value.trim() && !this.files.length);
+    $('prompt').disabled = disabled;
+    $('new').disabled = disabled;
+    $('upload').disabled = disabled;
+    $('paste-file').disabled = disabled || !$('prompt').value.trim();
+    $('mic').disabled = disabled;
+    $('chat').setAttribute('aria-busy', String(this.busy));
+  }
+  setBusy(value) {
+    this.busy = value;
+    this.updateControls();
+  }
+  scrollToEnd() { $('chat').scrollTop = $('chat').scrollHeight; }
+
+  // 2. Attachments: the existing multipart API receives actual File objects.
+  addFiles(files) {
+    if (this.busy) return false;
+    const updated = [...this.files, ...files];
+    if (updated.length > MAX_FILES || updated.reduce((n, file) => n + file.size, 0) > MAX_TOTAL_BYTES) {
+      this.notice('Maximum 5 attachments and 100 MiB combined.', true);
+      return false;
+    }
+    if (files.some(file => !file.size || file.size > MAX_FILE_BYTES || file.type.startsWith('video/') || /\.(exe|zip|rar|mp4|mov|avi|mkv|webm)$/i.test(file.name))) {
+      this.notice('Choose supported, non-empty files up to 50 MiB each.', true);
+      return false;
+    }
+    this.files = updated;
+    this.renderFiles();
+    this.notice(READY_NOTICE);
+    return true;
+  }
+
+  attachPastedText() {
+    // A copy-pasted document becomes a real .txt attachment, not a long instruction.
+    const text = $('prompt').value;
+    if (!text.trim()) return;
+    const file = new File([text], 'pasted-document.txt', { type: 'text/plain' });
+    if (this.addFiles([file])) {
+      $('prompt').value = '';
+      this.notice('Text attached as a document. Enter what you want Askly to do with it.');
+      this.updateControls();
+      $('prompt').focus();
+    }
+  }
+
+  renderFiles() {
+    $('files').replaceChildren();
+    this.files.forEach((file, index) => {
+      const chip = element('span', null, 'chip');
+      chip.append(element('span', file.name + ' · ' + (file.size / 1024).toFixed(1) + ' KB'));
+      const remove = element('button', '×');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', 'Remove ' + file.name);
+      remove.onclick = () => {
+        if (this.busy) return;
+        this.files.splice(index, 1);
+        this.renderFiles();
+      };
+      chip.append(remove);
+      $('files').append(chip);
+    });
+    this.updateControls();
+  }
+
+  // 3. Send prompt, receive predicted output types, then confirm preferences.
+  async send() {
+    if (!this.connected || this.busy) return;
+    if (this.stage === 'selection') {
+      this.notice('Confirm the output types and response styles first.', true);
+      return;
+    }
+    const prompt = $('prompt').value.trim();
+    const files = [...this.files];
+    if (!prompt && !files.length) return;
+    if (prompt.length > MAX_PROMPT_LENGTH) {
+      this.notice('This text exceeds the prompt limit. Use Attach text, then enter a short instruction.', true);
+      return;
+    }
+    this.setBusy(true);
+    this.setStatus('Processing input…');
+    this.notice('Processing your request…');
+    const progress = this.progress('Processing input…');
+    try {
+      const data = this.stage === 'clarify'
+        ? await this.api.clarify(this.requestId, prompt, files)
+        : await this.api.start(prompt, files, this.sessionId);
+      progress.remove();
+      this.addMessage(prompt + (files.length ? '\nAttachments: ' + files.map(file => file.name).join(', ') : ''), true);
+      this.sessionId = data.session_id || this.sessionId;
+      this.requestId = data.request_id || this.requestId;
+      $('prompt').value = '';
+      this.files = [];
+      this.renderFiles();
+      await this.handleResponse(data);
+      await this.saveHistory();
+    } catch (error) {
+      progress.remove();
+      this.setStatus('Request failed');
+      this.notice(error.message, true);
+    } finally {
+      this.setBusy(false);
+    }
+  }
+
+  renderChoices(panel, title, options, selected) {
+    panel.append(element('h3', title));
+    const grid = element('div', null, 'choices');
+    for (const [key, explanation] of Object.entries(options)) {
+      const label = element('label', null, 'choice');
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.value = key;
+      input.checked = selected.includes(key);
+      const words = key.replaceAll('_', ' ');
+      const name = key === 'step_by_step' ? 'Step-by-step' : words[0].toUpperCase() + words.slice(1);
+      const text = element('span');
+      text.append(element('strong', name), element('small', explanation));
+      label.append(input, text);
+      grid.append(label);
+    }
+    panel.append(grid);
+    return grid;
+  }
+
+  showSelection(data) {
+    const message = this.messageContainer();
+    const panel = element('section', null, 'selection');
+    panel.append(element('strong', 'Confirm the suggested output types'));
+    let promptChoice = 'corrected';
+    if (data.original_text !== data.corrected_text && data.corrected_text) {
+      const correction = element('label', null, 'correction');
+      const check = document.createElement('input');
+      check.type = 'checkbox';
+      check.checked = true;
+      check.onchange = () => { promptChoice = check.checked ? 'corrected' : 'original'; };
+      correction.append(check, document.createTextNode(' Use corrected prompt: ' + data.corrected_text));
+      panel.append(correction);
+    }
+    const predicted = (data.predicted_output_types || []).map(value => String(value).toLowerCase());
+    const typesGrid = this.renderChoices(panel, 'Output types', OUTPUT_TYPES, predicted);
+    const stylesGrid = this.renderChoices(panel, 'Response styles', STYLES, ['default']);
+    // Default means no extra preference, so it is exclusive of other styles.
+    stylesGrid.addEventListener('change', event => {
+      const defaultBox = stylesGrid.querySelector('input[value="default"]');
+      if (event.target === defaultBox && defaultBox.checked) {
+        stylesGrid.querySelectorAll('input:not([value="default"])').forEach(box => { box.checked = false; });
+      } else if (event.target.checked) {
+        defaultBox.checked = false;
+      }
+    });
+    const errorText = element('p', '', 'selection-error');
+    const button = element('button', 'Continue', 'primary');
+    button.type = 'button';
+    panel.append(errorText, button);
+    message.append(panel);
+    button.onclick = async () => {
+      if (this.busy) return;
+      const selected = grid => [...grid.querySelectorAll('input:checked')].map(input => input.value);
+      const types = selected(typesGrid);
+      const styles = selected(stylesGrid);
+      if (!types.length || !styles.length) {
+        errorText.textContent = 'Choose at least one output type and one response style.';
+        return;
+      }
+      errorText.textContent = '';
+      await this.confirmRequest(panel, button, types, styles, promptChoice);
+    };
+    this.scrollToEnd();
+  }
+
+  async confirmRequest(panel, button, types, styles, promptChoice) {
+    this.setBusy(true);
+    button.disabled = true;
+    panel.querySelectorAll('input').forEach(input => { input.disabled = true; });
+    this.setStatus('Optimizing prompt…');
+    this.notice('Generating automatically. No additional button is required.');
+    const progress = this.progress('Optimizing prompt…');
+    try {
+      const data = await this.api.confirm(this.requestId, types, styles, promptChoice);
+      await this.handleResponse(data, progress);
+      await this.saveHistory();
+    } catch (error) {
+      progress.remove();
+      this.setStatus('Request failed');
+      this.notice(error.message, true);
+      button.disabled = false;
+      panel.querySelectorAll('input').forEach(input => { input.disabled = false; });
+    } finally {
+      progress.remove();
+      this.setBusy(false);
+    }
+  }
+
+  // 4. Track real background stages. Polling never resubmits a provider request.
+  async waitForResult(data, progress) {
+    const stages = {
+      processing: 'Processing input…', optimizing: 'Optimizing prompt…',
+      compressing: 'Compressing and validating…', generating: 'Generating model responses…'
+    };
+    let failures = 0;
+    const deadline = Date.now() + 30 * 60 * 1000;
+    while (stages[data.status] || data.status === 'ready_for_compression') {
+      if (Date.now() >= deadline) throw new Error('The request is still running. Check the Kaggle gateway log.');
+      const label = stages[data.status] || 'Preparing compression…';
+      this.setStatus(label);
+      if (progress) progress.querySelector('.progress-text').textContent = label;
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      try {
+        data = await this.api.status(this.requestId);
+        failures = 0;
+      } catch (error) {
+        if (error.status === 401 || error.status === 404 || ++failures >= 5) throw error;
+      }
+    }
+    return data;
+  }
+
+  async handleResponse(data, progress) {
+    // A legacy gateway may finish at ready_for_compression. Only poll if a background job was started.
+    if (['processing', 'optimizing', 'compressing', 'generating'].includes(data.status)) {
+      data = await this.waitForResult(data, progress);
+    }
+    if (progress) progress.remove();
+    if (data.status === 'awaiting_selection') {
+      this.stage = 'selection';
+      this.setStatus('Choose output types and styles');
+      this.notice('Review the suggested output types.');
+      this.showSelection(data);
+    } else if (data.status === 'clarify') {
+      this.stage = 'clarify';
+      this.setStatus('More information needed');
+      this.addMessage(data.question || data.message || 'Please provide more information.');
+      this.notice('Enter your clarification.');
+    } else {
+      this.stage = 'idle';
+      const labels = {
+        completed: 'Completed', partial: 'Partial result', failed: 'Request failed',
+        attachments_compressed: 'File compression completed', ready_for_compression: 'Prompt optimized',
+        compression_review_required: 'Review required'
+      };
+      this.setStatus(labels[data.status] || 'Request finished');
+      this.notice(data.status === 'failed' ? 'Check the returned error.' : READY_NOTICE, data.status === 'failed');
+      this.addResult(data);
+    }
+    this.scrollToEnd();
+  }
+
+  // 5. Render messages and results using the separate rendering utilities.
+  showWelcome() {
+    $('chat').replaceChildren($('welcome-template').content.cloneNode(true));
+    $('chat').querySelectorAll('[data-prompt]').forEach(button => {
+      button.onclick = () => {
+        $('prompt').value = button.dataset.prompt;
+        this.updateControls();
+        $('prompt').focus();
+      };
+    });
+  }
+
+  messageContainer(user = false) {
+    $('welcome')?.remove();
+    const box = element('div', null, 'message' + (user ? ' user' : ''));
+    if (!user) box.append(element('span', 'Askly', 'author'));
+    $('chat').append(box);
+    return box;
+  }
+  addMessage(text, user = false, save = true) {
+    const box = this.messageContainer(user);
+    box.append(element('p', text || '', 'message-text'));
+    if (save) {
+      this.messages.push({ text, user, kind: 'message' });
+      if (user && this.title === 'New chat') this.title = text.slice(0, 100);
+    }
+    this.scrollToEnd();
+  }
+  addResult(data, save = true) {
+    const box = this.messageContainer();
+    box.append(renderResult(data));
+    if (save) this.messages.push({ kind: 'result', user: false, text: data.message || 'Askly result', data: this.historyResult(data) });
+    this.scrollToEnd();
+  }
+  progress(label) {
+    $('welcome')?.remove();
+    const box = element('div', null, 'progress');
+    box.setAttribute('role', 'status');
+    box.append(element('span', '', 'spinner'), element('span', label, 'progress-text'));
+    $('chat').append(box);
+    this.scrollToEnd();
+    return box;
+  }
+
+  // 6. Save display history; attachment retrieval and model context are backend features.
+  historyResult(data) {
+    const result = {
+      original_text: data.original_text, optimized_prompt: data.optimized_prompt,
+      compressed_prompt: data.compressed_prompt, compression_metrics: data.compression_metrics,
+      attachment_results: data.attachment_results, comparison: data.comparison,
+      final_response: data.final_response, message: data.message, question: data.question
+    };
+    // Do not persist large image payloads. History is for readable results and metrics.
+    return JSON.parse(JSON.stringify(result, (key, value) => {
+      if (key === 'image_base64') return undefined;
+      if (key === 'output' && value?.image_base64) return { ...value, image_base64: undefined, image_omitted: true };
+      return value;
+    }));
+  }
+
+  async saveHistory() {
+    if (!this.messages.length) return;
+    if (!this.chatId) this.chatId = crypto.randomUUID();
+    // The existing gateway limits history to 200 messages and 1 MB.
+    const messages = this.messages.slice(-200);
+    while (messages.length > 1 && new TextEncoder().encode(JSON.stringify(messages)).length > 800000) messages.shift();
+    try {
+      await this.api.saveChat(this.chatId, this.title, messages);
+      await this.loadHistory();
+    } catch (error) {
+      this.notice('History not saved: ' + error.message, true);
+    }
+  }
+
+  async loadHistory() {
+    try {
+      const chats = await this.api.chats();
+      $('history').replaceChildren();
+      for (const chat of chats) {
+        const row = element('div', null, 'history-row' + (chat.id === this.chatId ? ' active' : ''));
+        const open = element('button', chat.title, 'chat-open');
+        open.type = 'button';
+        open.onclick = () => this.openChat(chat.id);
+        const rename = element('button', '✎');
+        rename.type = 'button';
+        rename.setAttribute('aria-label', 'Rename ' + chat.title);
+        rename.onclick = () => this.renameChat(chat);
+        const remove = element('button', '×');
+        remove.type = 'button';
+        remove.setAttribute('aria-label', 'Delete ' + chat.title);
+        remove.onclick = () => this.deleteChat(chat);
+        row.append(open, rename, remove);
+        $('history').append(row);
+      }
+    } catch (error) {
+      this.notice('Chat history unavailable: ' + error.message, true);
+    }
+  }
+
+  newChat() {
+    if (this.busy) return;
+    this.clearConversation();
+    $('prompt').value = '';
+    this.renderFiles();
+    this.showWelcome();
+    this.setStatus('Ready');
+    this.notice(READY_NOTICE);
+    document.body.classList.remove('sidebar-open');
+    this.loadHistory();
+  }
+  async openChat(id) {
+    if (this.busy) return;
+    try {
+      const chat = await this.api.chat(id);
+      this.clearConversation();
+      this.chatId = id;
+      this.title = chat.title;
+      this.messages = chat.messages || [];
+      this.renderFiles();
+      $('prompt').value = '';
+      $('chat').replaceChildren();
+      for (const message of this.messages) {
+        if (message.kind === 'result' && message.data) this.addResult(message.data, false);
+        else this.addMessage(message.text, message.user, false);
+      }
+      this.updateControls();
+      this.setStatus('History opened');
+      this.notice('Saved messages are displayed. New prompts start a new pipeline session.');
+      document.body.classList.remove('sidebar-open');
+      await this.loadHistory();
+    } catch (error) {
+      this.notice(error.message, true);
+    }
+  }
+  async renameChat(chat) {
+    if (this.busy) return;
+    const title = window.prompt('Conversation name', chat.title)?.trim();
+    if (!title) return;
+    try {
+      const stored = await this.api.chat(chat.id);
+      await this.api.saveChat(chat.id, title.slice(0, 120), stored.messages);
+      if (this.chatId === chat.id) this.title = title.slice(0, 120);
+      await this.loadHistory();
+    } catch (error) { this.notice(error.message, true); }
+  }
+  async deleteChat(chat) {
+    if (this.busy || !window.confirm('Delete this conversation?')) return;
+    try {
+      await this.api.deleteChat(chat.id);
+      if (this.chatId === chat.id) this.newChat();
+      else await this.loadHistory();
+    } catch (error) { this.notice(error.message, true); }
+  }
+
+  speak() {
+    if (this.busy) return;
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Recognition) {
+      this.notice('Voice input is not supported by this browser.', true);
+      return;
+    }
+    const recognition = new Recognition();
+    recognition.lang = 'en-US';
+    recognition.onresult = event => {
+      $('prompt').value += ($('prompt').value ? ' ' : '') + event.results[0][0].transcript;
+      this.notice('Review your transcript before sending.');
+      this.updateControls();
+    };
+    recognition.onerror = event => this.notice('Microphone: ' + event.error, true);
+    recognition.onend = () => this.updateControls();
+    try { recognition.start(); $('mic').disabled = true; this.notice('Listening…'); }
+    catch (error) { this.notice(error.message, true); }
+  }
 }
-new ChatApp();
+
+const app = new AsklyApp();
+app.initialize();
