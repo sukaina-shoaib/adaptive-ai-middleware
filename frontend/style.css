@@ -1,4 +1,5 @@
 /* 1. Design tokens: keep Askly's original burgundy identity. */
+/* CSS variables centralize colors, so the entire theme can be changed in one place. */
 :root {
   color-scheme: light;
   --bg: #fff;
@@ -16,6 +17,7 @@
   --code: #f5f3f4;
   --shadow: 0 8px 24px #38202b0b;
 }
+/* app.js toggles the dark class. These variables override the light theme. */
 body.dark {
   color-scheme: dark;
   --bg: #201b1e;
@@ -37,6 +39,7 @@ body.dark {
 /* 2. Global elements and keyboard accessibility. */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+/* Two desktop columns: a 260px sidebar and a flexible main area. */
 body {
   margin: 0;
   height: 100vh;
@@ -69,6 +72,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus
   font-weight: 650;
 }
 small, .muted { color: var(--muted); }
+/* Keep labels available to screen readers while visually hiding them. */
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
@@ -76,6 +80,7 @@ small, .muted { color: var(--muted); }
 .icon-button { min-width: 40px; }
 
 /* 3. Sidebar, header and scrollable conversation. */
+/* Flexbox keeps the history list scrollable between the brand and footer. */
 #sidebar {
   background: var(--sidebar);
   border-right: 1px solid var(--line);
@@ -101,6 +106,7 @@ small, .muted { color: var(--muted); }
   padding: 3px 5px;
 }
 .sidebar-label { font-size: 12px; color: var(--muted); margin: 8px; }
+/* Only the history list scrolls when there are many conversations. */
 #history { flex: 1; min-height: 0; overflow: auto; }
 .history-row { display: flex; align-items: center; border-radius: 9px; margin: 3px 0; }
 .history-row.active, .history-row:hover { background: var(--selected); }
@@ -108,12 +114,14 @@ small, .muted { color: var(--muted); }
 .chat-open { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 footer { border-top: 1px solid var(--line); padding-top: 14px; color: var(--muted); font-size: 12px; }
 .dot { display: inline-block; width: 7px; height: 7px; margin-right: 5px; background: var(--success); border-radius: 50%; }
+/* Three rows: fixed header, flexible scroll area, fixed composer. This keeps Send visible. */
 main { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
 .topbar { display: flex; gap: 12px; align-items: center; padding: 12px 26px; border-bottom: 1px solid var(--line); }
 .topbar-title { display: grid; gap: 1px; }
 #status { font-size: 12px; }
 #theme { margin-left: auto; }
 #menu { display: none; }
+/* Restrict scrolling to the conversation, not the whole page. */
 #chat { overflow: auto; min-height: 0; padding: 22px max(24px, calc((100% - 900px) / 2)); overscroll-behavior: contain; }
 #welcome { max-width: 620px; margin: clamp(12px, 8vh, 72px) auto 20px; text-align: center; }
 .welcome-mark { width: 50px; height: 50px; display: grid; place-items: center; margin: 0 auto 16px; background: var(--accent); color: var(--on-accent); border-radius: 15px; font: bold 30px Georgia, serif; }
@@ -132,6 +140,7 @@ main { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minm
 .selection h3 { font-size: 15px; margin: 12px 0 8px; }
 .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 15px; }
 .choice { display: flex; align-items: flex-start; gap: 9px; padding: 10px; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; }
+/* The checked checkbox highlights its entire selection card. */
 .choice:has(input:checked) { background: var(--selected); border-color: var(--accent); }
 .choice small { display: block; font-size: 11px; }
 input[type="checkbox"] { accent-color: var(--accent); }
@@ -141,10 +150,12 @@ input[type="checkbox"] { accent-color: var(--accent); }
 /* 5. Compression panel, result cards and readable model output. */
 .panel, .answer-card { border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 18px; margin: 14px 0; box-shadow: var(--shadow); min-width: 0; }
 .panel h3, .answer-card > h3 { font-size: 18px; margin: 0 0 12px; line-height: 1.35; }
+/* The grid automatically wraps token metric cards on narrower displays. */
 .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 8px; }
 .metric { border: 1px solid var(--line); border-radius: 9px; padding: 10px; min-width: 0; }
 .metric small { display: block; font-size: 11px; }
 .metric strong { display: block; font-size: 23px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+/* Colors distinguish genuine savings from increases without changing actual values. */
 .metric.good strong { color: var(--success); }
 .metric.bad strong { color: var(--warning); }
 .note { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
@@ -162,11 +173,13 @@ summary { cursor: pointer; font-weight: 600; font-size: 13px; }
 .markdown ul, .markdown ol { padding-left: 24px; }
 .markdown hr { border: 0; border-top: 1px solid var(--line); margin: 17px 0; }
 .markdown code { background: var(--code); padding: 2px 4px; border-radius: 4px; font: 13px ui-monospace, Consolas, monospace; }
+/* A separate code box provides horizontal scrolling and a copy toolbar. */
 .code-block { border: 1px solid var(--line); border-radius: 9px; overflow: hidden; margin: 12px 0; }
 .code-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 12px; background: var(--sidebar); }
 .code-header button { font-size: 12px; padding: 3px 9px; }
 .code-block pre { margin: 0; padding: 12px; max-height: 480px; overflow: auto; background: var(--code); tab-size: 4; white-space: pre; }
 .code-block pre code { padding: 0; line-height: 1.55; }
+/* Wide Markdown tables can scroll horizontally rather than overflow the chat. */
 .table-scroll { overflow-x: auto; margin: 12px 0; }
 .markdown table { border-collapse: collapse; min-width: 100%; font-size: 13px; }
 .markdown td, .markdown th { text-align: left; vertical-align: top; border: 1px solid var(--line); padding: 8px 10px; }
@@ -184,6 +197,7 @@ summary { cursor: pointer; font-weight: 600; font-size: 13px; }
 .tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .tools button, .attach { min-height: 42px; font-size: 13px; }
 .attach { display: flex; align-items: center; gap: 5px; }
+/* Push Send to the end of the toolbar. No absolute position is needed. */
 .send { margin-left: auto; min-width: 94px; white-space: nowrap; }
 #files { display: flex; flex-wrap: wrap; gap: 6px; max-height: 80px; overflow-y: auto; }
 .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; border: 1px solid var(--line); border-radius: 7px; padding: 4px 7px; max-width: 100%; overflow-wrap: anywhere; }
@@ -192,6 +206,7 @@ summary { cursor: pointer; font-weight: 600; font-size: 13px; }
 #notice.error { color: var(--error); }
 
 /* 7. Responsive layout: keep the composer and Send accessible on small screens. */
+/* On tablets and phones the sidebar becomes a drawer instead of using screen width. */
 @media (max-width: 880px) {
   body { grid-template-columns: minmax(0, 1fr); }
   #sidebar { position: fixed; inset: 0 auto 0 0; width: min(300px, 85vw); transform: translateX(-100%); z-index: 5; }
@@ -202,6 +217,7 @@ summary { cursor: pointer; font-weight: 600; font-size: 13px; }
   #chat { padding: 16px; }
   #composer { padding: 8px 12px max(8px, env(safe-area-inset-bottom)); }
 }
+/* Single-column choices are easier to read and tap on small phones. */
 @media (max-width: 480px) {
   .choices, .suggestions { grid-template-columns: 1fr; }
   .panel, .answer-card, .selection { padding: 12px; }
@@ -212,6 +228,7 @@ summary { cursor: pointer; font-weight: 600; font-size: 13px; }
   .send { min-width: 72px; }
   .message.user { max-width: 95%; }
 }
+/* Compact the composer on short screens without hiding its Send control. */
 @media (max-height: 620px) {
   #welcome { margin-top: 8px; }
   .welcome-mark { width: 38px; height: 38px; margin-bottom: 8px; font-size: 24px; }
