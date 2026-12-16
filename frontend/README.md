@@ -1,3 +1,82 @@
+# Askly frontend — beginner's guide
+
+This frontend is written in plain HTML, CSS and JavaScript. No framework is required. The browser communicates with the API Gateway; the existing backend services perform input processing, intent prediction, prompt engineering, SDTC, model routing and parallel dispatch.
+
+## 1. File structure
+
+| File | Responsibility |
+|---|---|
+| `index.html` | Page structure: sidebar, chat, prompt form, attachments and Send button. |
+| `style.css` | Colors, text, spacing, responsive layout and answer cards. |
+| `api.js` | HTTP communication with the API Gateway. |
+| `app.js` | User interactions, application state and request workflow. |
+| `render.js` | Convert returned data into visible answers, code blocks and token/attachment statistics. |
+| `README.md` | Documentation; not executed by the browser. |
+
+## 2. How the files work together
+
+1. `index.html` loads CSS and the three JavaScript files. The scripts use `defer` to execute after the document has been parsed, in the listed order.
+2. `app.js` creates one `AsklyApp` object. Its constructor creates an `AsklyAPI` object, resets the conversation state, registers event handlers and draws the welcome view.
+3. The user enters an instruction and optionally attaches files. Clicking Send (or Enter) calls `send()`. The form submission event is intercepted so the page does not reload.
+4. `api.js` sends the text and attachment File objects in a multipart `FormData` request to the gateway.
+5. The gateway returns predicted output types. `app.js` displays the choices and lets the user confirm the types and response styles.
+6. Continue calls `confirmRequest()`, which sends the selected values to the gateway. With the full comparison backend, the gateway runs the remaining services and model generation automatically. There is no separate Generate button.
+7. For background jobs, `waitForResult()` requests the status of the same ID every two seconds. These GET requests do not start additional provider jobs.
+8. `render.js` displays the actual result returned by the gateway. When the comparison data contains both answers, it shows Original Prompt Answer and Compressed Prompt Answer, not an optimized-prompt answer. It does not generate answers itself.
+9. History methods save and reload visible conversation transcripts when the gateway provides the history API. This is not full conversational context/RAG and does not restore earlier attachments to model input.
+
+## 3. Important methods to explain
+
+### api.js — AsklyAPI
+
+- `request()`: prepares JSON or multipart requests, calls fetch(), checks response errors, then returns the parsed JSON.
+- `connect()`: supports the private demo link and older local gateways. No provider secret is stored in front-end code.
+- `form()` / `start()`: send the prompt and all selected attachments.
+- `confirm()`: send selected output types, response styles and prompt choice.
+- `clarify()`: continue an existing request with additional information.
+- `status()`: retrieve the current stage without resubmitting the prompt.
+- `chats()`, `chat()`, `saveChat()`, `deleteChat()`: conversation history.
+
+### app.js — AsklyApp
+
+- `constructor()`, `initialize()`: configure the app and connect it to the gateway.
+- `bindEvents()`: connect buttons and keyboard actions to functions.
+- `updateControls()`, `setBusy()`: prevent duplicate submissions and show the correct enabled/disabled states.
+- `addFiles()`, `renderFiles()`: validate attachments and show removable attachment chips.
+- `attachPastedText()`: explicitly convert pasted text to a TXT File object, then let the user enter a separate instruction. This does not automatically detect pasted PDF/Word text.
+- `send()`, `showSelection()`, `confirmRequest()`: start the request and confirm preferences.
+- `waitForResult()`, `handleResponse()`: track backend statuses, handle questions and display completed results.
+- `addMessage()`, `addResult()`: append chat messages and delegate result formatting to the renderer.
+- History and speech methods: manage saved transcripts and optional browser voice input.
+
+### render.js — presentation helpers
+
+- `element()`: create a DOM element using textContent (rather than executing provider text as HTML).
+- `renderMarkdown()`: format supported headings, lists, basic tables, emphasis and fenced code blocks.
+- `codeBlock()`: show code with preserved indentation and a copy button.
+- `tokenMetrics()`: calculate saved tokens = before − after; show a reduction or increase accurately. A zero result is valid when the compressor retains the text.
+- `fileCompressionCard()`: display returned document-level token counts and compression metrics.
+- `renderResult()`: assemble prompt, metrics, attachment summaries and the original/compressed response panels.
+
+## 4. What is and is not in the frontend
+
+- Uses two classes for separation of responsibilities: AsklyApp manages the user interface; AsklyAPI handles network communication. The app contains an instance of AsklyAPI (composition).
+- SDTC, AST/ADT, MiniLM, DeBERTa, the intent classifier, Qwen, routing and provider calls remain backend responsibilities.
+- Token display is not token compression: the UI reads returned counts and shows the measured difference. Provider input counts and SDTC tokenizer counts are distinct metrics.
+- All model outputs and compression results depend on the running backend. A legacy gateway that stops at compression review will need its comparison integration to generate answers automatically.
+- The user can attach files or use Attach text to separate pasted content from the instruction. Actual file classification, compression and use in model requests must be implemented by the gateway/services.
+- For real inference, launch the full integrated Kaggle services and open the gateway's current demo link. Keep API credentials server-side. Do not expose a legacy unauthenticated gateway publicly.
+
+## 5. Verification
+
+The added source comments do not change runtime code. Offline tests cover request contracts, access-link handling, status polling, basic safe Markdown rendering, code blocks, attachment metrics, correct increase/zero display and two-answer rendering. Live browser, Kaggle and provider tests are still necessary for end-to-end verification.
+
+---
+
+# Earlier gateway POC documentation
+
+The original notes below describe the earlier gateway POC, not the complete routing/dispatch comparison integration.
+
 # Askly Gateway POC
 Copy api_gateway and frontend into the repository root. Existing services remain unchanged.
 
