@@ -155,15 +155,15 @@ function metric(label, value, tone = '') {
   return card;
 }
 
-// Display before/after token counts. Both SDTC and end-to-end summaries use this function.
-function tokenMetrics(before, after, name, provider = false) {
+// Display before/after SDTC token counts for the selected scope.
+function tokenMetrics(before, after, name, combined = false) {
   const panel = element('div', null, 'panel');
   panel.append(element('h3', name));
   const grid = element('div', null, 'metrics');
-  // SDTC starts at the optimized prompt; provider comparisons start at the raw baseline.
+  // Only SDTC inputs and outputs are counted; provider instructions are not included.
   grid.append(
-    metric(provider ? 'Original input tokens' : 'Optimized prompt tokens', formatNumber(before)),
-    metric(provider ? 'Compressed input tokens' : 'Compressed prompt tokens', formatNumber(after))
+    metric(combined ? 'Before SDTC' : 'Optimized prompt tokens', formatNumber(before)),
+    metric(combined ? 'After SDTC' : 'Compressed prompt tokens', formatNumber(after))
   );
   if (number(before) && number(after)) {
     // Positive = saved tokens. Negative = added tokens. Display the correct label.
@@ -174,8 +174,7 @@ function tokenMetrics(before, after, name, provider = false) {
     grid.append(metric(saved < 0 ? 'Increase' : 'Reduction', percent, saved < 0 ? 'bad' : saved > 0 ? 'good' : ''));
   }
   panel.append(grid);
-  if (provider) panel.append(element('p', 'Measured provider input includes task scope, preferences and any supplied context.', 'note'));
-  else panel.append(element('p', 'SDTC compares optimized task prompts with compressed task prompts using the same tokenizer. Attachments are counted separately.', 'note'));
+  if (!combined) panel.append(element('p', 'Optimized prompt → compressed prompt. Provider formatting and preferences are not counted.', 'note'));
   return panel;
 }
 
@@ -236,24 +235,32 @@ function fileCompressionCard(file) {
   return panel;
 }
 
-// Compare only the same completed task IDs on the same model when both report input tokens.
-function matchedProviderTokens(original, compressed) {
-  const left = original?.results || [];
-  const right = compressed?.results || [];
-  const other = new Map(right.map(row => [row.unit_id, row]));
-  let before = 0, after = 0, count = 0;
-  for (const a of left) {
-    const b = other.get(a.unit_id);
-    if (!b || a.status !== 'completed' || b.status !== 'completed') continue;
-    if (!a.route || !b.route || a.route.provider !== b.route.provider || a.route.model !== b.route.model) continue;
-    const x = a.output?.usage?.prompt_tokens ?? a.output?.usage?.promptTokenCount;
-    const y = b.output?.usage?.prompt_tokens ?? b.output?.usage?.promptTokenCount;
-    if (!number(x) || !number(y)) continue;
-    before += x;
-    after += y;
-    count++;
+// Sum the reported SDTC counts, not provider usage or output tokens.
+// Only completed attachments with comparable text counts enter this calculation.
+function sdtcTotal(data) {
+  const m = data.compression_metrics || {};
+  const validCount = value => Number.isSafeInteger(value) && value >= 0;
+  const promptCounted = validCount(m.before) && validCount(m.after);
+  let before = promptCounted ? m.before : 0;
+  let after = promptCounted ? m.after : 0;
+  let documentBefore = 0, documentAfter = 0, counted = 0;
+  const files = data.attachment_results || [];
+  for (const file of files) {
+    const metrics = file.metrics || {};
+    const b = metrics.original_converted_markdown_tokens;
+    const a = metrics.model_ready_text_tokens;
+    const tokenizer = metrics.tokenizer || metrics.adt?.tokenizer;
+    // Do not mix an explicitly different tokenizer or count audio metadata as text.
+    if (file.status !== 'completed' || metrics.text_tokens_are_audio_metadata_only ||
+        !validCount(b) || !validCount(a) || b === 0 || a === 0 ||
+        (m.tokenizer && tokenizer && m.tokenizer !== tokenizer)) continue;
+    documentBefore += b;
+    documentAfter += a;
+    counted++;
   }
-  return { before, after, count, total: new Set([...left, ...right].map(row => row.unit_id)).size };
+  before += documentBefore;
+  after += documentAfter;
+  return { before, after, promptCounted, documentBefore, documentAfter, counted, total: files.length };
 }
 
 // Build one answer card with provider, model, group, status, latency and returned content.
@@ -295,11 +302,29 @@ function answerCard(title, arm, needsReview) {
 function renderResult(data) {
   const result = element('div');
   const m = data.compression_metrics;
-  if (number(m?.before) && number(m?.after)) {
-    result.append(tokenMetrics(m.before, m.after, 'SDTC prompt compression (optimized → compressed)'));
+  const totals = sdtcTotal(data);
+  if (totals.promptCounted || totals.counted) {
+    // This is the sum of SDTC component counts, not the full provider request.
+    const panel = tokenMetrics(totals.before, totals.after,
+      totals.total ? 'Total SDTC text compression' : 'SDTC prompt compression', !!totals.total);
+    if (totals.total) {
+      panel.append(element('p', 'Optimized prompt + extracted attachment text, before and after SDTC. Sum of reported component token counts.', 'note'));
+      if (totals.promptCounted) panel.append(element('p',
+        'Prompt: ' + formatNumber(m.before) + ' → ' + formatNumber(m.after), 'note'));
+      else panel.append(element('p', 'Prompt counts unavailable; total covers measured attachment text only.', 'note'));
+      panel.append(element('p', 'Attachment text: ' + formatNumber(totals.documentBefore) + ' → ' + formatNumber(totals.documentAfter), 'note'));
+      if (totals.counted < totals.total) panel.append(element('p',
+        totals.counted + ' of ' + totals.total + ' attachments included. Unavailable, incompatible or non-text measurements are excluded.', 'note'));
+    }
+    result.append(panel);
   }
   if (data.original_text || data.optimized_prompt || data.compressed_prompt) result.append(promptPreview(data));
-  for (const attachment of data.attachment_results || []) result.append(fileCompressionCard(attachment));
+  if (totals.total) {
+    const details = element('details', null, 'panel');
+    details.append(element('summary', 'View individual attachment compression details'));
+    for (const file of data.attachment_results) details.append(fileCompressionCard(file));
+    result.append(details);
+  }
 
   // Original and compressed comparison results are optional; the backend may return only file metrics.
   const comparison = data.comparison;
@@ -307,16 +332,6 @@ function renderResult(data) {
     // Only the two requested comparison answers are displayed.
     const original = comparison.arms?.original;
     const compressed = comparison.arms?.compressed;
-    const usage = matchedProviderTokens(original, compressed);
-    if (usage.count) {
-      const panel = tokenMetrics(usage.before, usage.after,
-        usage.count === usage.total ? 'End-to-end input tokens' : 'Comparable task input tokens', true);
-      if (usage.count < usage.total) panel.append(element('p',
-        usage.count + ' of ' + usage.total + ' task groups have comparable input counts; failed or unreported groups (including images) are excluded.', 'note'));
-      result.append(panel);
-    } else {
-      result.append(element('p', 'Comparable provider input token counts were not reported for matching completed tasks.', 'note'));
-    }
     if (original) result.append(answerCard('Original Prompt Answer', original, false));
     else result.append(element('p', 'Original answer was not returned by the gateway.', 'note'));
     if (compressed) result.append(answerCard('Compressed Prompt Answer', compressed, comparison.diagnostic_only === true));
@@ -330,3 +345,4 @@ function renderResult(data) {
   }
   return result;
 }
+
