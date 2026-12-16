@@ -21,6 +21,10 @@ const MAX_FILES = 5;
 const MAX_FILE_BYTES = 50 * 1024 ** 2; // SDTC file limit
 const MAX_TOTAL_BYTES = 100 * 1024 ** 2; // SDTC batch limit
 const MAX_PROMPT_LENGTH = 24000; // Current gateway limit
+// UI-only paste detection thresholds. These do not perform semantic compression.
+const DOCUMENT_PASTE_LENGTH = 1000;
+const DOCUMENT_PASTE_MIN_LINES = 6;
+const DOCUMENT_PASTE_MIN_MULTILINE_LENGTH = 300;
 const READY_NOTICE = 'Up to 5 attachments · 50 MiB per file · 100 MiB combined';
 
 // Main UI controller: connects user events, API calls and rendering helpers.
@@ -48,6 +52,9 @@ class AsklyApp {
     this.stage = 'idle';
     this.messages = [];
     this.files = [];
+    // Track generated clipboard attachments so their content can be moved back to the prompt.
+    this.pastedFiles = new WeakSet();
+    this.pasteNumber = 0;
   }
 
   // Connect to the gateway and load stored conversations; leave Send disabled on access failure.
@@ -81,6 +88,8 @@ class AsklyApp {
       }
     };
     $('prompt').oninput = () => this.updateControls();
+    // A document pasted from the clipboard becomes an attachment automatically.
+    $('prompt').onpaste = event => this.handlePaste(event);
     // File picker gives a FileList. Convert it to an array and validate it.
     $('upload').onchange = event => {
       this.addFiles([...event.target.files]);
@@ -143,18 +152,83 @@ class AsklyApp {
     return true;
   }
 
-  // Explicit user action: create a TXT attachment from textbox content. No automatic content classifier.
+  // Classify pasted content for the interface, not for SDTC or the intent model.
+  // Valid JSON objects/arrays keep their structure. Long or multiline text becomes TXT.
+  pastedDocumentType(text) {
+    const trimmed = text.trim();
+    if (!trimmed) return null;
+
+    // Only parse text that could be a JSON object or array.
+    if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+      try {
+        const value = JSON.parse(trimmed);
+        if (value !== null && typeof value === 'object') return 'json';
+      } catch {
+        // Ordinary text with braces is still eligible for the length check.
+      }
+    }
+
+    const lines = trimmed.split(/\r?\n/).filter(line => line.trim()).length;
+    if (trimmed.length >= DOCUMENT_PASTE_LENGTH ||
+        (trimmed.length >= DOCUMENT_PASTE_MIN_MULTILINE_LENGTH &&
+         lines >= DOCUMENT_PASTE_MIN_LINES)) {
+      return 'txt';
+    }
+    return null;
+  }
+
+  // Store the exact clipboard text as a browser File without changing its contents.
+  addPastedDocument(text, type = 'txt') {
+    if (!text.trim()) return false;
+    const number = this.pasteNumber + 1;
+    const name = 'pasted-document' + (number > 1 ? '-' + number : '') + '.' + type;
+    const file = new File([text], name, {
+      type: type === 'json' ? 'application/json' : 'text/plain'
+    });
+    this.pastedFiles.add(file);
+    if (!this.addFiles([file])) {
+      this.pastedFiles.delete(file);
+      return false;
+    }
+    this.pasteNumber = number;
+    return true;
+  }
+
+  // Read only the clipboard paste. Existing instructions in the text box stay untouched.
+  handlePaste(event) {
+    if (!this.connected || this.busy) return;
+    const text = event.clipboardData?.getData('text/plain') || '';
+    const type = this.pastedDocumentType(text);
+    if (!type) return; // Short ordinary prompts paste normally.
+    if (this.addPastedDocument(text, type)) {
+      // Stop default insertion only after the attachment is successfully added.
+      event.preventDefault();
+      this.notice('Document attached automatically. Enter your instruction, or use As prompt to undo.');
+    }
+  }
+
+  // Manual fallback for short or ambiguous document text.
   attachPastedText() {
-    // A copy-pasted document becomes a real .txt attachment, not a long instruction.
     const text = $('prompt').value;
-    if (!text.trim()) return;
-    const file = new File([text], 'pasted-document.txt', { type: 'text/plain' });
-    if (this.addFiles([file])) {
+    if (this.addPastedDocument(text, this.pastedDocumentType(text) || 'txt')) {
       $('prompt').value = '';
       this.notice('Text attached as a document. Enter what you want Askly to do with it.');
       this.updateControls();
       $('prompt').focus();
     }
+  }
+
+  // Undo automatic attachment without losing the original pasted content or existing draft.
+  async restorePastedText(file) {
+    if (this.busy || !this.files.includes(file)) return;
+    const text = await file.text();
+    if (this.busy || !this.files.includes(file)) return;
+    const prompt = $('prompt');
+    prompt.value += (prompt.value ? '\n\n' : '') + text;
+    this.files.splice(this.files.indexOf(file), 1);
+    this.renderFiles();
+    this.notice('Text moved back to the prompt.');
+    prompt.focus();
   }
 
   // Display selected attachments with individual remove buttons.
@@ -171,6 +245,14 @@ class AsklyApp {
         this.files.splice(index, 1);
         this.renderFiles();
       };
+      // Clipboard documents can be returned to the prompt if the auto detection was wrong.
+      if (this.pastedFiles.has(file)) {
+        const restore = element('button', 'As prompt');
+        restore.type = 'button';
+        restore.setAttribute('aria-label', 'Use ' + file.name + ' as prompt');
+        restore.onclick = () => this.restorePastedText(file);
+        chip.append(restore);
+      }
       chip.append(remove);
       $('files').append(chip);
     });
