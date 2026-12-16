@@ -1,1 +1,70 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Askly</title><link rel="stylesheet" href="/style.css?v=5"></head><body><div id="overlay"></div><aside id="sidebar"><div class="brand">Askly<span>AI</span></div><button class="primary" id="new">＋ New chat</button><h4>Conversations</h4><nav id="history"></nav><footer><span class="dot"></span> Automatic spelling correction<br><small>Askly · Intelligent AI workspace</small></footer></aside><main><header><button id="menu" aria-label="Toggle conversations">☰</button><div><strong>Askly workspace</strong><small id="status">Ready</small></div><button id="theme" aria-label="Toggle theme">☾</button></header><section id="chat" aria-live="polite"></section><form id="composer"><div class="composer-inner"><div id="files"></div><textarea id="prompt" rows="2" placeholder="Ask anything..." aria-label="Prompt"></textarea><div class="tools"><label class="attach" title="Attach files">＋<input id="upload" type="file" multiple hidden></label><button type="button" id="mic" aria-label="Voice input">🎙</button><small>Attach files or speak</small><button class="primary" id="send">Send ↑</button></div></div><small id="notice" role="status">Up to 5 attachments · 200 MiB combined</small></form></main><script src="/api.js?v=5"></script><script src="/app.js?v=7"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Askly</title>
+  <link rel="stylesheet" href="/style.css?v=frontend2">
+  <script defer src="/api.js?v=frontend2"></script>
+  <script defer src="/render.js?v=frontend2"></script>
+  <script defer src="/app.js?v=frontend2"></script>
+</head>
+<body>
+  <!-- Sidebar: conversation history and navigation. -->
+  <div id="overlay" hidden></div>
+  <aside id="sidebar">
+    <a class="brand" href="/" aria-label="Askly home">Askly<span>AI</span></a>
+    <button class="primary new-chat" id="new" type="button">＋ New chat</button>
+    <h2 class="sidebar-label">Conversations</h2>
+    <nav id="history" aria-label="Conversation history"></nav>
+    <footer><span class="dot"></span> Automatic spelling correction</footer>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <button id="menu" type="button" class="icon-button" aria-label="Open conversations">☰</button>
+      <div class="topbar-title">
+        <strong>Askly workspace</strong>
+        <small id="status" role="status">Connecting…</small>
+      </div>
+      <button id="theme" type="button" class="icon-button" aria-label="Toggle color theme">☾</button>
+    </header>
+
+    <!-- Only the conversation scrolls. The composer remains visible. -->
+    <section id="chat" aria-label="Conversation" aria-live="polite"></section>
+
+    <form id="composer">
+      <div class="composer-inner">
+        <div id="files" aria-label="Attachments"></div>
+        <label for="prompt" class="sr-only">Your prompt</label>
+        <textarea id="prompt" rows="3" placeholder="Ask anything, or attach a document…" spellcheck="true"></textarea>
+        <div class="tools">
+          <label class="attach" for="upload" title="Attach files">
+            <span aria-hidden="true">＋</span><span class="tool-label">Attach</span>
+          </label>
+          <input type="file" id="upload" multiple class="sr-only">
+          <button id="paste-file" type="button" title="Turn the text in the box into a document attachment">Attach text</button>
+          <button id="mic" type="button" class="icon-button" aria-label="Voice input" title="Voice input">🎙</button>
+          <button class="primary send" id="send" type="submit" disabled>Send <span aria-hidden="true">↑</span></button>
+        </div>
+      </div>
+      <small id="notice" role="status">Up to 5 attachments · 50 MiB per file · 100 MiB combined</small>
+    </form>
+  </main>
+
+  <!-- A reusable starting view with actionable suggestions. -->
+  <template id="welcome-template">
+    <div id="welcome">
+      <div class="welcome-mark" aria-hidden="true">A</div>
+      <h1>What can I help you with?</h1>
+      <p>Ask a question, create code, or explore a document.</p>
+      <div class="suggestions">
+        <button type="button" data-prompt="Explain machine learning in simple words with Python code.">Explain with Python code <span>↗</span></button>
+        <button type="button" data-prompt="Summarize the attached document and list its main points.">Summarize a document <span>↗</span></button>
+        <button type="button" data-prompt="Explain binary search with a flowchart.">Create a flowchart <span>↗</span></button>
+        <button type="button" data-prompt="Compare the advantages and disadvantages of cloud computing.">Compare concepts <span>↗</span></button>
+      </div>
+    </div>
+  </template>
+</body>
+</html>
