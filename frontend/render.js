@@ -160,7 +160,11 @@ function tokenMetrics(before, after, name, provider = false) {
   const panel = element('div', null, 'panel');
   panel.append(element('h3', name));
   const grid = element('div', null, 'metrics');
-  grid.append(metric('Before', formatNumber(before)), metric('After', formatNumber(after)));
+  // SDTC starts at the optimized prompt; provider comparisons start at the raw baseline.
+  grid.append(
+    metric(provider ? 'Original input tokens' : 'Optimized prompt tokens', formatNumber(before)),
+    metric(provider ? 'Compressed input tokens' : 'Compressed prompt tokens', formatNumber(after))
+  );
   if (number(before) && number(after)) {
     // Positive = saved tokens. Negative = added tokens. Display the correct label.
     const saved = before - after;
@@ -170,7 +174,8 @@ function tokenMetrics(before, after, name, provider = false) {
     grid.append(metric(saved < 0 ? 'Increase' : 'Reduction', percent, saved < 0 ? 'bad' : saved > 0 ? 'good' : ''));
   }
   panel.append(grid);
-  if (provider) panel.append(element('p', 'Provider-reported input tokens include prompt engineering, preferences and any context.', 'note'));
+  if (provider) panel.append(element('p', 'Measured provider input includes task scope, preferences and any supplied context.', 'note'));
+  else panel.append(element('p', 'SDTC compares optimized task prompts with compressed task prompts using the same tokenizer. Attachments are counted separately.', 'note'));
   return panel;
 }
 
@@ -231,12 +236,24 @@ function fileCompressionCard(file) {
   return panel;
 }
 
-// Sum provider-reported input tokens across completed task groups; never estimate missing usage.
-function providerTokens(arm) {
-  const rows = arm?.results || [];
-  const values = rows.map(row => row.output?.usage?.prompt_tokens ?? row.output?.usage?.promptTokenCount);
-  return rows.length && rows.every(row => row.status === 'completed') && values.every(number)
-    ? values.reduce((sum, count) => sum + count, 0) : null;
+// Compare only the same completed task IDs on the same model when both report input tokens.
+function matchedProviderTokens(original, compressed) {
+  const left = original?.results || [];
+  const right = compressed?.results || [];
+  const other = new Map(right.map(row => [row.unit_id, row]));
+  let before = 0, after = 0, count = 0;
+  for (const a of left) {
+    const b = other.get(a.unit_id);
+    if (!b || a.status !== 'completed' || b.status !== 'completed') continue;
+    if (!a.route || !b.route || a.route.provider !== b.route.provider || a.route.model !== b.route.model) continue;
+    const x = a.output?.usage?.prompt_tokens ?? a.output?.usage?.promptTokenCount;
+    const y = b.output?.usage?.prompt_tokens ?? b.output?.usage?.promptTokenCount;
+    if (!number(x) || !number(y)) continue;
+    before += x;
+    after += y;
+    count++;
+  }
+  return { before, after, count, total: new Set([...left, ...right].map(row => row.unit_id)).size };
 }
 
 // Build one answer card with provider, model, group, status, latency and returned content.
@@ -279,7 +296,7 @@ function renderResult(data) {
   const result = element('div');
   const m = data.compression_metrics;
   if (number(m?.before) && number(m?.after)) {
-    result.append(tokenMetrics(m.before, m.after, 'SDTC prompt compression'));
+    result.append(tokenMetrics(m.before, m.after, 'SDTC prompt compression (optimized → compressed)'));
   }
   if (data.original_text || data.optimized_prompt || data.compressed_prompt) result.append(promptPreview(data));
   for (const attachment of data.attachment_results || []) result.append(fileCompressionCard(attachment));
@@ -290,9 +307,16 @@ function renderResult(data) {
     // Only the two requested comparison answers are displayed.
     const original = comparison.arms?.original;
     const compressed = comparison.arms?.compressed;
-    const before = providerTokens(original);
-    const after = providerTokens(compressed);
-    if (number(before) && number(after)) result.append(tokenMetrics(before, after, 'End-to-end input tokens', true));
+    const usage = matchedProviderTokens(original, compressed);
+    if (usage.count) {
+      const panel = tokenMetrics(usage.before, usage.after,
+        usage.count === usage.total ? 'End-to-end input tokens' : 'Comparable task input tokens', true);
+      if (usage.count < usage.total) panel.append(element('p',
+        usage.count + ' of ' + usage.total + ' task groups have comparable input counts; failed or unreported groups (including images) are excluded.', 'note'));
+      result.append(panel);
+    } else {
+      result.append(element('p', 'Comparable provider input token counts were not reported for matching completed tasks.', 'note'));
+    }
     if (original) result.append(answerCard('Original Prompt Answer', original, false));
     else result.append(element('p', 'Original answer was not returned by the gateway.', 'note'));
     if (compressed) result.append(answerCard('Compressed Prompt Answer', compressed, comparison.diagnostic_only === true));
