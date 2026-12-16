@@ -50,6 +50,34 @@ class ServiceClient:
             json={"original_prompt": original, "optimized_prompt": optimized},
             headers=self.sdtc_headers(), timeout=650)
 
+    async def rank_context(self, query, texts):
+        """Use existing MiniLM; lexical fallback is explicitly reported by memory."""
+        import math
+        try:
+            data = await self.post(C.SDTC_URL + "/v1/context/rank",
+                json={"query": query[:3000] or "Previous conversation", "texts": texts},
+                headers=self.sdtc_headers(), timeout=120)
+            scores = data.get("scores")
+            if data.get("method") == "minilm" and isinstance(scores,list) and len(scores)==len(texts) and all(
+                    type(v) in (float,int) and math.isfinite(v) for v in scores):
+                return scores
+        except (ServiceError, TypeError, ValueError):
+            pass
+        return None
+
+    async def compress_context(self, text):
+        """Compress the selected original excerpt, not a different passage."""
+        try:
+            result = await self.post(C.SDTC_URL + "/v1/compress/text",
+                json={"text":text,"filename":"context.txt","prompt":False},
+                headers=self.sdtc_headers(), timeout=120)
+            candidate = result.get("model_ready_markdown")
+            if isinstance(candidate,str) and candidate.strip():
+                return candidate
+        except ServiceError:
+            pass
+        return None
+
     async def readable_document(self, job_id):
         # The SDTC service creates job_<16 lowercase hex digits>; no arbitrary URLs.
         if not isinstance(job_id, str) or not re.fullmatch(r"job_[0-9a-f]{16}", job_id):

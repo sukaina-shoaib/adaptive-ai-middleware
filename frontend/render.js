@@ -156,14 +156,14 @@ function metric(label, value, tone = '') {
 }
 
 // Display before/after SDTC token counts for the selected scope.
-function tokenMetrics(before, after, name, combined = false) {
+function tokenMetrics(before, after, name, combined = false, labels = null) {
   const panel = element('div', null, 'panel');
   panel.append(element('h3', name));
   const grid = element('div', null, 'metrics');
   // Only SDTC inputs and outputs are counted; provider instructions are not included.
   grid.append(
-    metric(combined ? 'Before SDTC' : 'Optimized prompt tokens', formatNumber(before)),
-    metric(combined ? 'After SDTC' : 'Compressed prompt tokens', formatNumber(after))
+    metric(labels?.[0] || (combined ? 'Before SDTC' : 'Optimized prompt tokens'), formatNumber(before)),
+    metric(labels?.[1] || (combined ? 'After SDTC' : 'Compressed prompt tokens'), formatNumber(after))
   );
   if (number(before) && number(after)) {
     // Positive = saved tokens. Negative = added tokens. Display the correct label.
@@ -424,6 +424,17 @@ function answerCard(title, arm, needsReview) {
 function renderResult(data) {
   const result = element('div');
   const m = data.compression_metrics;
+  const context = data.context_metrics;
+  if (context && Number.isInteger(context.before) && Number.isInteger(context.after)) {
+    // Context counts are separate: previous content may reuse earlier SDTC savings.
+    const panel = tokenMetrics(context.before, context.after, 'Conversation context tokens', true, ['Selected original context','Model-ready context']);
+    panel.append(element('p', 'Reused ' + context.selected_turns + ' of ' + context.stored_turns +
+      ' prior exchanges and ' + context.selected_documents + ' of ' + context.stored_documents +
+      ' stored documents. Budget: ' + formatNumber(context.budget) + ' tokens.', 'note'));
+    panel.append(element('p', 'Retrieval: ' + ({minilm:'MiniLM',lexical_fallback:'keyword fallback',not_needed:'recent history'}[context.ranking] || context.ranking) +
+      '. Selected excerpts: ' + context.excerpt_count + '. Counts cover selected context JSON, not provider input or new SDTC file compression.', 'note'));
+    result.append(panel);
+  }
   const totals = sdtcTotal(data);
   // Overall bytes and tokens are independent totals, both displayed first.
   const bytePanel = overallByteCard(data);

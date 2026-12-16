@@ -280,10 +280,13 @@ class AsklyApp {
     this.notice('Processing your request…');
     const progress = this.progress('Processing input…');
     try {
+      // Allocate a stable conversation ID before the first request.
+      // A separate chat receives a new ID; reopening a chat keeps its original ID.
+      if (!this.chatId) this.chatId = crypto.randomUUID();
       // A clarification continues an existing request. Otherwise start a new pipeline request.
       const data = this.stage === 'clarify'
         ? await this.api.clarify(this.requestId, prompt, files)
-        : await this.api.start(prompt, files, this.sessionId);
+        : await this.api.start(prompt, files, this.chatId);
       progress.remove();
       this.addMessage(prompt + (files.length ? '\nAttachments: ' + files.map(file => file.name).join(', ') : ''), true);
       // IDs come from the gateway, not from randomly selected models or fake data.
@@ -511,6 +514,7 @@ class AsklyApp {
       original_text: data.original_text, optimized_prompt: data.optimized_prompt,
       compressed_prompt: data.compressed_prompt, compression_metrics: data.compression_metrics,
       attachment_results: data.attachment_results, comparison: data.comparison,
+      context_metrics: data.context_metrics,
       final_response: data.final_response, message: data.message, question: data.question
     };
     // Do not persist large image payloads. History is for readable results and metrics.
@@ -574,7 +578,7 @@ class AsklyApp {
     document.body.classList.remove('sidebar-open');
     this.loadHistory();
   }
-  // Restore the saved transcript. This does not restore an expired AI pipeline request.
+  // Restore display history and the stable chat ID for server-side memory.
   async openChat(id) {
     if (this.busy) return;
     try {
@@ -592,7 +596,7 @@ class AsklyApp {
       }
       this.updateControls();
       this.setStatus('History opened');
-      this.notice('Saved messages are displayed. New prompts start a new pipeline session.');
+      this.notice('Same conversation context is reused when available.');
       document.body.classList.remove('sidebar-open');
       await this.loadHistory();
     } catch (error) {
@@ -646,3 +650,4 @@ class AsklyApp {
 // Entry point: instantiate the controller, then initialize its connection.
 const app = new AsklyApp();
 app.initialize();
+

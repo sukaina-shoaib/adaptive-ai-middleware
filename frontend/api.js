@@ -68,11 +68,11 @@ class AsklyAPI {
   }
 
   // Begin input processing and intent detection. The gateway returns the request/session IDs.
-  start(prompt, files, sessionId) {
+  start(prompt, files, chatId) {
     const body = this.form(prompt, files);
     body.append('spelling_correction', 'true');
-    // Keep using the active pipeline session when available. This is not full AI conversation memory.
-    if (sessionId) body.append('session_id', sessionId);
+    // Each request has a fresh pipeline session. The stable chat ID selects its saved memory.
+    if (chatId) body.append('chat_id', chatId);
     return this.request('/api/requests', 'POST', body);
   }
 
