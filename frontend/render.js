@@ -3,16 +3,20 @@
  * Responsibility: turn API response data into safe, readable DOM elements.
  * Provider text is never inserted as HTML (prevents script injection).
  */
+// Reusable helper: create a DOM element and optionally give it safe text and a CSS class.
 function element(tag, text, className) {
   const node = document.createElement(tag);
+  // textContent treats model output as text, not executable browser HTML.
   if (text !== undefined && text !== null) node.textContent = String(text);
   if (className) node.className = className;
   return node;
 }
 
+// Convert basic Markdown formatting into <strong>, <em> and <code> elements.
 function appendInline(parent, text) {
   // A small Markdown subset: bold, italic and inline code.
   const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g);
+  // Each part is either a recognized formatting fragment or ordinary text.
   for (const part of parts) {
     if (part.startsWith('**') && part.endsWith('**')) {
       parent.append(element('strong', part.slice(2, -2)));
@@ -26,6 +30,7 @@ function appendInline(parent, text) {
   }
 }
 
+// Build a code box with language label, copy button and preserved indentation.
 function codeBlock(language, code, complete) {
   const box = element('div', null, 'code-block');
   const bar = element('div', null, 'code-header');
@@ -34,6 +39,7 @@ function codeBlock(language, code, complete) {
   copy.type = 'button';
   copy.onclick = async () => {
     try {
+      // Copy the exact code text to the user's clipboard.
       await navigator.clipboard.writeText(code);
       copy.textContent = 'Copied';
       setTimeout(() => { copy.textContent = 'Copy code'; }, 1500);
@@ -42,6 +48,7 @@ function codeBlock(language, code, complete) {
     }
   };
   bar.append(copy);
+  // pre preserves line breaks and indentation; code is never executed here.
   const pre = element('pre');
   pre.append(element('code', code));
   box.append(bar, pre);
@@ -49,11 +56,13 @@ function codeBlock(language, code, complete) {
   return box;
 }
 
+// Create real table rows/cells so the model's Markdown table is readable.
 function markdownTable(rows) {
   const wrapper = element('div', null, 'table-scroll');
   const table = element('table');
   for (let i = 0; i < rows.length; i++) {
     const row = element('tr');
+    // The vertical bars separate cells; remove the outside separators first.
     const cells = rows[i].trim().replace(/^\||\|$/g, '').split('|');
     for (const value of cells) {
       const cell = element(i === 0 ? 'th' : 'td');
@@ -66,6 +75,7 @@ function markdownTable(rows) {
   return wrapper;
 }
 
+// Read the answer line by line and choose the correct HTML element for each part.
 function renderMarkdown(text) {
   const container = element('div', null, 'markdown');
   const lines = String(text || '').replace(/\r\n/g, '\n').split('\n');
@@ -85,6 +95,7 @@ function renderMarkdown(text) {
       continue;
     }
 
+    // Markdown hash signs identify headings: ## becomes an h2, etc.
     const heading = line.match(/^(#{1,6})\s+(.+)$/);
     if (heading) {
       const node = element('h' + heading[1].length);
@@ -106,6 +117,7 @@ function renderMarkdown(text) {
       continue;
     }
 
+    // A dash/star is a bullet point; a number followed by a dot is an ordered list.
     const listMatch = line.match(/^\s*(-|\*|\d+\.)\s+(.+)$/);
     if (listMatch) {
       const ordered = /\d+\./.test(listMatch[1]);
@@ -122,6 +134,7 @@ function renderMarkdown(text) {
       continue;
     }
 
+    // Anything not recognized as a code block, heading, table or list is ordinary text.
     const paragraph = element('p');
     appendInline(paragraph, line);
     container.append(paragraph);
@@ -131,22 +144,27 @@ function renderMarkdown(text) {
 }
 
 // Compression metrics: use only values received from the API.
+// Check that a metric is a real number. Missing information must not be shown as zero.
 function number(value) { return typeof value === 'number' && Number.isFinite(value); }
 function formatNumber(value) { return number(value) ? value.toLocaleString() : 'Not reported'; }
 function formatSeconds(value) { return number(value) ? value.toFixed(2) + ' s' : 'Not reported'; }
+// A simple reusable visual card for each numeric metric.
 function metric(label, value, tone = '') {
   const card = element('div', null, 'metric' + (tone ? ' ' + tone : ''));
   card.append(element('small', label), element('strong', value));
   return card;
 }
 
+// Display before/after token counts. Both SDTC and end-to-end summaries use this function.
 function tokenMetrics(before, after, name, provider = false) {
   const panel = element('div', null, 'panel');
   panel.append(element('h3', name));
   const grid = element('div', null, 'metrics');
   grid.append(metric('Before', formatNumber(before)), metric('After', formatNumber(after)));
   if (number(before) && number(after)) {
+    // Positive = saved tokens. Negative = added tokens. Display the correct label.
     const saved = before - after;
+    // A percentage is only meaningful if the original count is greater than zero.
     const percent = before > 0 ? Math.abs(saved / before * 100).toFixed(2) + '%' : 'Not reported';
     grid.append(metric(saved < 0 ? 'Tokens added' : 'Tokens saved', formatNumber(Math.abs(saved)), saved < 0 ? 'bad' : saved > 0 ? 'good' : ''));
     grid.append(metric(saved < 0 ? 'Increase' : 'Reduction', percent, saved < 0 ? 'bad' : saved > 0 ? 'good' : ''));
@@ -156,6 +174,7 @@ function tokenMetrics(before, after, name, provider = false) {
   return panel;
 }
 
+// A collapsed panel keeps lengthy prompts accessible without crowding the model answers.
 function promptPreview(data) {
   const panel = element('details', null, 'panel');
   panel.append(element('summary', 'View original, optimized and compressed prompts'));
@@ -171,11 +190,13 @@ function promptPreview(data) {
   return panel;
 }
 
+// Convert an attachment's JSON metrics into readable cards and a details panel.
 function fileCompressionCard(file) {
   const m = file.metrics || {};
   const panel = element('div', null, 'panel');
   panel.append(element('h3', file.filename || file.file_name || 'Attachment'));
   panel.append(element('p', 'Status: ' + (file.status || 'Not reported'), file.status === 'completed' ? 'note' : 'failed'));
+  // Compare extracted text tokens with model-ready text tokens, not raw file bytes.
   const before = m.original_converted_markdown_tokens;
   const after = m.model_ready_text_tokens;
   if (number(before) && number(after) && !m.text_tokens_are_audio_metadata_only) {
@@ -190,6 +211,7 @@ function fileCompressionCard(file) {
   }
   const details = element('details', null, 'prompt-details');
   details.append(element('summary', 'Compression details'));
+  // Extra diagnostics stay under Compression details, and only known fields are shown.
   const fields = [
     ['Original file size (bytes)', m.original_file_bytes],
     ['AST / ADT tokens saved', m.model_ready_ast_adt_tokens_saved],
@@ -209,6 +231,7 @@ function fileCompressionCard(file) {
   return panel;
 }
 
+// Sum provider-reported input tokens across completed task groups; never estimate missing usage.
 function providerTokens(arm) {
   const rows = arm?.results || [];
   const values = rows.map(row => row.output?.usage?.prompt_tokens ?? row.output?.usage?.promptTokenCount);
@@ -216,6 +239,7 @@ function providerTokens(arm) {
     ? values.reduce((sum, count) => sum + count, 0) : null;
 }
 
+// Build one answer card with provider, model, group, status, latency and returned content.
 function answerCard(title, arm, needsReview) {
   const card = element('article', null, 'answer-card');
   card.append(element('h3', title));
@@ -228,6 +252,7 @@ function answerCard(title, arm, needsReview) {
     meta.append(element('span', (row.unit_id || 'Task') + ' · ' + (row.status || 'Unknown')));
     meta.append(element('span', formatSeconds(row.seconds)));
     group.append(meta);
+    // Each task's actual provider output may be text, an image, or an error.
     const output = row.output || {};
     if (row.status !== 'completed') {
       group.append(element('p', row.error || row.status || 'Provider result unavailable', 'failed'));
@@ -249,6 +274,7 @@ function answerCard(title, arm, needsReview) {
   return card;
 }
 
+// Main public render function. app.js passes the gateway result here.
 function renderResult(data) {
   const result = element('div');
   const m = data.compression_metrics;
@@ -258,6 +284,7 @@ function renderResult(data) {
   if (data.original_text || data.optimized_prompt || data.compressed_prompt) result.append(promptPreview(data));
   for (const attachment of data.attachment_results || []) result.append(fileCompressionCard(attachment));
 
+  // Original and compressed comparison results are optional; the backend may return only file metrics.
   const comparison = data.comparison;
   if (comparison) {
     // Only the two requested comparison answers are displayed.
