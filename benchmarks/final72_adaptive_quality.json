@@ -1,0 +1,2531 @@
+[
+  {
+    "test": 1,
+    "ready": true,
+    "single": true,
+    "structural": true,
+    "latency": 4.62,
+    "response": {
+      "action": "ready",
+      "question": "",
+      "techniques": [
+        "instruction refinement"
+      ],
+      "constraints": [],
+      "relationships": [],
+      "engineered_prompts": [
+        {
+          "job_id": "T1",
+          "output_type": "code",
+          "prompt": "Write a beginner-friendly implementation of binary search in Python. The code should be simple, readable, and include helpful comments.",
+          "style": "beginner",
+          "context_used": "",
+          "plan": {
+            "semantic_group": "G1",
+            "unified_prompt": "Write a beginner-friendly implementation of binary search in Python. The code should be simple, readable, and include helpful comments."
+          },
+          "status": "ready",
+          "depends_on": []
+        }
+      ],
+      "routing_groups": [
+        {
+          "group_id": "G1",
+          "output_types": [
+            "code"
+          ],
+          "prompt": "Write a beginner-friendly implementation of binary search in Python. The code should be simple, readable, and include helpful comments.",
+          "job_ids": [
+            "T1"
+          ],
+          "depends_on": [],
+          "context": {},
+          "styles": [
+            "beginner"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "style_requirements": [
+            "beginner"
+          ],
+          "original_instruction": "Write binary search in Python.",
+          "unit_id": "G1",
+          "atomic": true,
+          "dependencies": {
+            "T1": []
+          }
+        }
+      ],
+      "compression_input": {
+        "original_request": {
+          "prompt": "Write binary search in Python.",
+          "selected_output_types": [
+            "code"
+          ],
+          "styles": [
+            "beginner"
+          ],
+          "context": {},
+          "source_content": "",
+          "ml_output_types": [
+            "code"
+          ]
+        },
+        "plan": {
+          "action": "ready",
+          "question": "",
+          "techniques": [
+            "instruction refinement"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "engineered_prompts": [
+            {
+              "job_id": "T1",
+              "output_type": "code",
+              "prompt": "Write a beginner-friendly implementation of binary search in Python. The code should be simple, readable, and include helpful comments.",
+              "style": "beginner",
+              "context_used": "",
+              "plan": {
+                "semantic_group": "G1",
+                "unified_prompt": "Write a beginner-friendly implementation of binary search in Python. The code should be simple, readable, and include helpful comments."
+              },
+              "status": "ready",
+              "depends_on": []
+            }
+          ]
+        },
+        "protected_metadata": {
+          "original_prompt": "Write binary search in Python.",
+          "styles": [
+            "beginner"
+          ],
+          "selected_output_types": [
+            "code"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "dependencies": {
+            "T1": []
+          },
+          "job_styles": {
+            "T1": "beginner"
+          },
+          "context_references": {
+            "T1": ""
+          },
+          "job_context": {
+            "T1": {}
+          },
+          "style_requirements": [
+            "beginner"
+          ],
+          "group_membership": {
+            "G1": [
+              "T1"
+            ]
+          },
+          "planning_only": true
+        },
+        "contract_version": "3.0",
+        "routing_groups": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "code"
+            ],
+            "prompt": "Write a beginner-friendly implementation of binary search in Python. The code should be simple, readable, and include helpful comments.",
+            "job_ids": [
+              "T1"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "beginner"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "beginner"
+            ],
+            "original_instruction": "Write binary search in Python.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": []
+            }
+          }
+        ],
+        "routing_unit": "group",
+        "compression_units": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "code"
+            ],
+            "prompt": "Write a beginner-friendly implementation of binary search in Python. The code should be simple, readable, and include helpful comments.",
+            "job_ids": [
+              "T1"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "beginner"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "beginner"
+            ],
+            "original_instruction": "Write binary search in Python.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": []
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 4.62,
+        "attempts": 1,
+        "optimization_mode": "single_pass",
+        "input_tokens": 1761,
+        "generated_tokens": 63
+      }
+    }
+  },
+  {
+    "test": 2,
+    "ready": true,
+    "single": true,
+    "structural": true,
+    "latency": 3.951,
+    "response": {
+      "action": "ready",
+      "question": "",
+      "techniques": [
+        "instruction refinement"
+      ],
+      "constraints": [],
+      "relationships": [],
+      "engineered_prompts": [
+        {
+          "job_id": "T1",
+          "output_type": "text",
+          "prompt": "Explain photosynthesis in simple language, defining any unfamiliar terms.",
+          "style": "beginner",
+          "context_used": "",
+          "plan": {
+            "semantic_group": "G1",
+            "unified_prompt": "Explain photosynthesis in simple language, defining any unfamiliar terms."
+          },
+          "status": "ready",
+          "depends_on": []
+        }
+      ],
+      "routing_groups": [
+        {
+          "group_id": "G1",
+          "output_types": [
+            "text"
+          ],
+          "prompt": "Explain photosynthesis in simple language, defining any unfamiliar terms.",
+          "job_ids": [
+            "T1"
+          ],
+          "depends_on": [],
+          "context": {},
+          "styles": [
+            "beginner"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "style_requirements": [
+            "beginner"
+          ],
+          "original_instruction": "Explain photosynthesis.",
+          "unit_id": "G1",
+          "atomic": true,
+          "dependencies": {
+            "T1": []
+          }
+        }
+      ],
+      "compression_input": {
+        "original_request": {
+          "prompt": "Explain photosynthesis.",
+          "selected_output_types": [
+            "text"
+          ],
+          "styles": [
+            "beginner"
+          ],
+          "context": {},
+          "source_content": "",
+          "ml_output_types": [
+            "text"
+          ]
+        },
+        "plan": {
+          "action": "ready",
+          "question": "",
+          "techniques": [
+            "instruction refinement"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "engineered_prompts": [
+            {
+              "job_id": "T1",
+              "output_type": "text",
+              "prompt": "Explain photosynthesis in simple language, defining any unfamiliar terms.",
+              "style": "beginner",
+              "context_used": "",
+              "plan": {
+                "semantic_group": "G1",
+                "unified_prompt": "Explain photosynthesis in simple language, defining any unfamiliar terms."
+              },
+              "status": "ready",
+              "depends_on": []
+            }
+          ]
+        },
+        "protected_metadata": {
+          "original_prompt": "Explain photosynthesis.",
+          "styles": [
+            "beginner"
+          ],
+          "selected_output_types": [
+            "text"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "dependencies": {
+            "T1": []
+          },
+          "job_styles": {
+            "T1": "beginner"
+          },
+          "context_references": {
+            "T1": ""
+          },
+          "job_context": {
+            "T1": {}
+          },
+          "style_requirements": [
+            "beginner"
+          ],
+          "group_membership": {
+            "G1": [
+              "T1"
+            ]
+          },
+          "planning_only": true
+        },
+        "contract_version": "3.0",
+        "routing_groups": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "text"
+            ],
+            "prompt": "Explain photosynthesis in simple language, defining any unfamiliar terms.",
+            "job_ids": [
+              "T1"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "beginner"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "beginner"
+            ],
+            "original_instruction": "Explain photosynthesis.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": []
+            }
+          }
+        ],
+        "routing_unit": "group",
+        "compression_units": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "text"
+            ],
+            "prompt": "Explain photosynthesis in simple language, defining any unfamiliar terms.",
+            "job_ids": [
+              "T1"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "beginner"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "beginner"
+            ],
+            "original_instruction": "Explain photosynthesis.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": []
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 3.951,
+        "attempts": 1,
+        "optimization_mode": "single_pass",
+        "input_tokens": 1760,
+        "generated_tokens": 52
+      }
+    }
+  },
+  {
+    "test": 3,
+    "ready": true,
+    "single": true,
+    "structural": true,
+    "latency": 3.598,
+    "response": {
+      "action": "ready",
+      "question": "",
+      "techniques": [
+        "instruction refinement"
+      ],
+      "constraints": [],
+      "relationships": [],
+      "engineered_prompts": [
+        {
+          "job_id": "T1",
+          "output_type": "code",
+          "prompt": "Create a structured login system in Java.",
+          "style": "structured",
+          "context_used": "",
+          "plan": {
+            "semantic_group": "G1",
+            "unified_prompt": "Create a structured login system in Java."
+          },
+          "status": "ready",
+          "depends_on": []
+        }
+      ],
+      "routing_groups": [
+        {
+          "group_id": "G1",
+          "output_types": [
+            "code"
+          ],
+          "prompt": "Create a structured login system in Java.",
+          "job_ids": [
+            "T1"
+          ],
+          "depends_on": [],
+          "context": {},
+          "styles": [
+            "structured"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "style_requirements": [
+            "structured"
+          ],
+          "original_instruction": "Create a login system in Java.",
+          "unit_id": "G1",
+          "atomic": true,
+          "dependencies": {
+            "T1": []
+          }
+        }
+      ],
+      "compression_input": {
+        "original_request": {
+          "prompt": "Create a login system in Java.",
+          "selected_output_types": [
+            "code"
+          ],
+          "styles": [
+            "structured"
+          ],
+          "context": {},
+          "source_content": "",
+          "ml_output_types": [
+            "code"
+          ]
+        },
+        "plan": {
+          "action": "ready",
+          "question": "",
+          "techniques": [
+            "instruction refinement"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "engineered_prompts": [
+            {
+              "job_id": "T1",
+              "output_type": "code",
+              "prompt": "Create a structured login system in Java.",
+              "style": "structured",
+              "context_used": "",
+              "plan": {
+                "semantic_group": "G1",
+                "unified_prompt": "Create a structured login system in Java."
+              },
+              "status": "ready",
+              "depends_on": []
+            }
+          ]
+        },
+        "protected_metadata": {
+          "original_prompt": "Create a login system in Java.",
+          "styles": [
+            "structured"
+          ],
+          "selected_output_types": [
+            "code"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "dependencies": {
+            "T1": []
+          },
+          "job_styles": {
+            "T1": "structured"
+          },
+          "context_references": {
+            "T1": ""
+          },
+          "job_context": {
+            "T1": {}
+          },
+          "style_requirements": [
+            "structured"
+          ],
+          "group_membership": {
+            "G1": [
+              "T1"
+            ]
+          },
+          "planning_only": true
+        },
+        "contract_version": "3.0",
+        "routing_groups": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "code"
+            ],
+            "prompt": "Create a structured login system in Java.",
+            "job_ids": [
+              "T1"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "structured"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "structured"
+            ],
+            "original_instruction": "Create a login system in Java.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": []
+            }
+          }
+        ],
+        "routing_unit": "group",
+        "compression_units": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "code"
+            ],
+            "prompt": "Create a structured login system in Java.",
+            "job_ids": [
+              "T1"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "structured"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "structured"
+            ],
+            "original_instruction": "Create a login system in Java.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": []
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 3.598,
+        "attempts": 1,
+        "optimization_mode": "single_pass",
+        "input_tokens": 1743,
+        "generated_tokens": 46
+      }
+    }
+  },
+  {
+    "test": 4,
+    "ready": true,
+    "single": true,
+    "structural": true,
+    "latency": 3.799,
+    "response": {
+      "action": "ready",
+      "question": "",
+      "techniques": [
+        "instruction refinement"
+      ],
+      "constraints": [],
+      "relationships": [],
+      "engineered_prompts": [
+        {
+          "job_id": "T1",
+          "output_type": "text",
+          "prompt": "Explain cloud computing in a direct and simple way.",
+          "style": "quick",
+          "context_used": "",
+          "plan": {
+            "semantic_group": "G1",
+            "unified_prompt": "Explain cloud computing in a direct and simple way."
+          },
+          "status": "ready",
+          "depends_on": []
+        }
+      ],
+      "routing_groups": [
+        {
+          "group_id": "G1",
+          "output_types": [
+            "text"
+          ],
+          "prompt": "Explain cloud computing in a direct and simple way.",
+          "job_ids": [
+            "T1"
+          ],
+          "depends_on": [],
+          "context": {},
+          "styles": [
+            "quick"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "style_requirements": [
+            "quick"
+          ],
+          "original_instruction": "Explain cloud computing.",
+          "unit_id": "G1",
+          "atomic": true,
+          "dependencies": {
+            "T1": []
+          }
+        }
+      ],
+      "compression_input": {
+        "original_request": {
+          "prompt": "Explain cloud computing.",
+          "selected_output_types": [
+            "text"
+          ],
+          "styles": [
+            "quick"
+          ],
+          "context": {},
+          "source_content": "",
+          "ml_output_types": [
+            "text"
+          ]
+        },
+        "plan": {
+          "action": "ready",
+          "question": "",
+          "techniques": [
+            "instruction refinement"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "engineered_prompts": [
+            {
+              "job_id": "T1",
+              "output_type": "text",
+              "prompt": "Explain cloud computing in a direct and simple way.",
+              "style": "quick",
+              "context_used": "",
+              "plan": {
+                "semantic_group": "G1",
+                "unified_prompt": "Explain cloud computing in a direct and simple way."
+              },
+              "status": "ready",
+              "depends_on": []
+            }
+          ]
+        },
+        "protected_metadata": {
+          "original_prompt": "Explain cloud computing.",
+          "styles": [
+            "quick"
+          ],
+          "selected_output_types": [
+            "text"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "dependencies": {
+            "T1": []
+          },
+          "job_styles": {
+            "T1": "quick"
+          },
+          "context_references": {
+            "T1": ""
+          },
+          "job_context": {
+            "T1": {}
+          },
+          "style_requirements": [
+            "quick"
+          ],
+          "group_membership": {
+            "G1": [
+              "T1"
+            ]
+          },
+          "planning_only": true
+        },
+        "contract_version": "3.0",
+        "routing_groups": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "text"
+            ],
+            "prompt": "Explain cloud computing in a direct and simple way.",
+            "job_ids": [
+              "T1"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "quick"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "quick"
+            ],
+            "original_instruction": "Explain cloud computing.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": []
+            }
+          }
+        ],
+        "routing_unit": "group",
+        "compression_units": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "text"
+            ],
+            "prompt": "Explain cloud computing in a direct and simple way.",
+            "job_ids": [
+              "T1"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "quick"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "quick"
+            ],
+            "original_instruction": "Explain cloud computing.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": []
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 3.799,
+        "attempts": 1,
+        "optimization_mode": "single_pass",
+        "input_tokens": 1722,
+        "generated_tokens": 49
+      }
+    }
+  },
+  {
+    "test": 5,
+    "ready": true,
+    "single": true,
+    "structural": true,
+    "latency": 4.494,
+    "response": {
+      "action": "ready",
+      "question": "",
+      "techniques": [
+        "instruction refinement"
+      ],
+      "constraints": [],
+      "relationships": [],
+      "engineered_prompts": [
+        {
+          "job_id": "T1",
+          "output_type": "text",
+          "prompt": "Explain object-oriented programming, including relevant examples appropriate to the requested subject and output type without changing the task.",
+          "style": "examples",
+          "context_used": "",
+          "plan": {
+            "semantic_group": "G1",
+            "unified_prompt": "Explain object-oriented programming, including relevant examples appropriate to the requested subject and output type without changing the task."
+          },
+          "status": "ready",
+          "depends_on": []
+        }
+      ],
+      "routing_groups": [
+        {
+          "group_id": "G1",
+          "output_types": [
+            "text"
+          ],
+          "prompt": "Explain object-oriented programming, including relevant examples appropriate to the requested subject and output type without changing the task.",
+          "job_ids": [
+            "T1"
+          ],
+          "depends_on": [],
+          "context": {},
+          "styles": [
+            "examples"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "style_requirements": [
+            "examples"
+          ],
+          "original_instruction": "Explain object-oriented programming.",
+          "unit_id": "G1",
+          "atomic": true,
+          "dependencies": {
+            "T1": []
+          }
+        }
+      ],
+      "compression_input": {
+        "original_request": {
+          "prompt": "Explain object-oriented programming.",
+          "selected_output_types": [
+            "text"
+          ],
+          "styles": [
+            "examples"
+          ],
+          "context": {},
+          "source_content": "",
+          "ml_output_types": [
+            "text"
+          ]
+        },
+        "plan": {
+          "action": "ready",
+          "question": "",
+          "techniques": [
+            "instruction refinement"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "engineered_prompts": [
+            {
+              "job_id": "T1",
+              "output_type": "text",
+              "prompt": "Explain object-oriented programming, including relevant examples appropriate to the requested subject and output type without changing the task.",
+              "style": "examples",
+              "context_used": "",
+              "plan": {
+                "semantic_group": "G1",
+                "unified_prompt": "Explain object-oriented programming, including relevant examples appropriate to the requested subject and output type without changing the task."
+              },
+              "status": "ready",
+              "depends_on": []
+            }
+          ]
+        },
+        "protected_metadata": {
+          "original_prompt": "Explain object-oriented programming.",
+          "styles": [
+            "examples"
+          ],
+          "selected_output_types": [
+            "text"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "dependencies": {
+            "T1": []
+          },
+          "job_styles": {
+            "T1": "examples"
+          },
+          "context_references": {
+            "T1": ""
+          },
+          "job_context": {
+            "T1": {}
+          },
+          "style_requirements": [
+            "examples"
+          ],
+          "group_membership": {
+            "G1": [
+              "T1"
+            ]
+          },
+          "planning_only": true
+        },
+        "contract_version": "3.0",
+        "routing_groups": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "text"
+            ],
+            "prompt": "Explain object-oriented programming, including relevant examples appropriate to the requested subject and output type without changing the task.",
+            "job_ids": [
+              "T1"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "examples"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "examples"
+            ],
+            "original_instruction": "Explain object-oriented programming.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": []
+            }
+          }
+        ],
+        "routing_unit": "group",
+        "compression_units": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "text"
+            ],
+            "prompt": "Explain object-oriented programming, including relevant examples appropriate to the requested subject and output type without changing the task.",
+            "job_ids": [
+              "T1"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "examples"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "examples"
+            ],
+            "original_instruction": "Explain object-oriented programming.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": []
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 4.494,
+        "attempts": 1,
+        "optimization_mode": "single_pass",
+        "input_tokens": 1724,
+        "generated_tokens": 60
+      }
+    }
+  },
+  {
+    "test": 6,
+    "ready": true,
+    "single": true,
+    "structural": true,
+    "latency": 4.027,
+    "response": {
+      "action": "ready",
+      "question": "",
+      "techniques": [
+        "instruction refinement"
+      ],
+      "constraints": [],
+      "relationships": [],
+      "engineered_prompts": [
+        {
+          "job_id": "T1",
+          "output_type": "text",
+          "prompt": "Explain the impact of climate change using precise terminology and formal presentation.",
+          "style": "academic",
+          "context_used": "",
+          "plan": {
+            "semantic_group": "G1",
+            "unified_prompt": "Explain the impact of climate change using precise terminology and formal presentation."
+          },
+          "status": "ready",
+          "depends_on": []
+        }
+      ],
+      "routing_groups": [
+        {
+          "group_id": "G1",
+          "output_types": [
+            "text"
+          ],
+          "prompt": "Explain the impact of climate change using precise terminology and formal presentation.",
+          "job_ids": [
+            "T1"
+          ],
+          "depends_on": [],
+          "context": {},
+          "styles": [
+            "academic"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "style_requirements": [
+            "academic"
+          ],
+          "original_instruction": "Explain the impact of climate change.",
+          "unit_id": "G1",
+          "atomic": true,
+          "dependencies": {
+            "T1": []
+          }
+        }
+      ],
+      "compression_input": {
+        "original_request": {
+          "prompt": "Explain the impact of climate change.",
+          "selected_output_types": [
+            "text"
+          ],
+          "styles": [
+            "academic"
+          ],
+          "context": {},
+          "source_content": "",
+          "ml_output_types": [
+            "text"
+          ]
+        },
+        "plan": {
+          "action": "ready",
+          "question": "",
+          "techniques": [
+            "instruction refinement"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "engineered_prompts": [
+            {
+              "job_id": "T1",
+              "output_type": "text",
+              "prompt": "Explain the impact of climate change using precise terminology and formal presentation.",
+              "style": "academic",
+              "context_used": "",
+              "plan": {
+                "semantic_group": "G1",
+                "unified_prompt": "Explain the impact of climate change using precise terminology and formal presentation."
+              },
+              "status": "ready",
+              "depends_on": []
+            }
+          ]
+        },
+        "protected_metadata": {
+          "original_prompt": "Explain the impact of climate change.",
+          "styles": [
+            "academic"
+          ],
+          "selected_output_types": [
+            "text"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "dependencies": {
+            "T1": []
+          },
+          "job_styles": {
+            "T1": "academic"
+          },
+          "context_references": {
+            "T1": ""
+          },
+          "job_context": {
+            "T1": {}
+          },
+          "style_requirements": [
+            "academic"
+          ],
+          "group_membership": {
+            "G1": [
+              "T1"
+            ]
+          },
+          "planning_only": true
+        },
+        "contract_version": "3.0",
+        "routing_groups": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "text"
+            ],
+            "prompt": "Explain the impact of climate change using precise terminology and formal presentation.",
+            "job_ids": [
+              "T1"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "academic"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "academic"
+            ],
+            "original_instruction": "Explain the impact of climate change.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": []
+            }
+          }
+        ],
+        "routing_unit": "group",
+        "compression_units": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "text"
+            ],
+            "prompt": "Explain the impact of climate change using precise terminology and formal presentation.",
+            "job_ids": [
+              "T1"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "academic"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "academic"
+            ],
+            "original_instruction": "Explain the impact of climate change.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": []
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 4.027,
+        "attempts": 1,
+        "optimization_mode": "single_pass",
+        "input_tokens": 1724,
+        "generated_tokens": 52
+      }
+    }
+  },
+  {
+    "test": 7,
+    "ready": true,
+    "single": true,
+    "structural": true,
+    "latency": 3.999,
+    "response": {
+      "action": "ready",
+      "question": "",
+      "techniques": [
+        "instruction refinement"
+      ],
+      "constraints": [],
+      "relationships": [],
+      "engineered_prompts": [
+        {
+          "job_id": "T1",
+          "output_type": "text",
+          "prompt": "Explain how a neural network learns in a detailed manner.",
+          "style": "detailed",
+          "context_used": "",
+          "plan": {
+            "semantic_group": "G1",
+            "unified_prompt": "Explain how a neural network learns in a detailed manner."
+          },
+          "status": "ready",
+          "depends_on": []
+        }
+      ],
+      "routing_groups": [
+        {
+          "group_id": "G1",
+          "output_types": [
+            "text"
+          ],
+          "prompt": "Explain how a neural network learns in a detailed manner.",
+          "job_ids": [
+            "T1"
+          ],
+          "depends_on": [],
+          "context": {},
+          "styles": [
+            "detailed"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "style_requirements": [
+            "detailed"
+          ],
+          "original_instruction": "Explain how a neural network learns.",
+          "unit_id": "G1",
+          "atomic": true,
+          "dependencies": {
+            "T1": []
+          }
+        }
+      ],
+      "compression_input": {
+        "original_request": {
+          "prompt": "Explain how a neural network learns.",
+          "selected_output_types": [
+            "text"
+          ],
+          "styles": [
+            "detailed"
+          ],
+          "context": {},
+          "source_content": "",
+          "ml_output_types": [
+            "text"
+          ]
+        },
+        "plan": {
+          "action": "ready",
+          "question": "",
+          "techniques": [
+            "instruction refinement"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "engineered_prompts": [
+            {
+              "job_id": "T1",
+              "output_type": "text",
+              "prompt": "Explain how a neural network learns in a detailed manner.",
+              "style": "detailed",
+              "context_used": "",
+              "plan": {
+                "semantic_group": "G1",
+                "unified_prompt": "Explain how a neural network learns in a detailed manner."
+              },
+              "status": "ready",
+              "depends_on": []
+            }
+          ]
+        },
+        "protected_metadata": {
+          "original_prompt": "Explain how a neural network learns.",
+          "styles": [
+            "detailed"
+          ],
+          "selected_output_types": [
+            "text"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "dependencies": {
+            "T1": []
+          },
+          "job_styles": {
+            "T1": "detailed"
+          },
+          "context_references": {
+            "T1": ""
+          },
+          "job_context": {
+            "T1": {}
+          },
+          "style_requirements": [
+            "detailed"
+          ],
+          "group_membership": {
+            "G1": [
+              "T1"
+            ]
+          },
+          "planning_only": true
+        },
+        "contract_version": "3.0",
+        "routing_groups": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "text"
+            ],
+            "prompt": "Explain how a neural network learns in a detailed manner.",
+            "job_ids": [
+              "T1"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "detailed"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "detailed"
+            ],
+            "original_instruction": "Explain how a neural network learns.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": []
+            }
+          }
+        ],
+        "routing_unit": "group",
+        "compression_units": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "text"
+            ],
+            "prompt": "Explain how a neural network learns in a detailed manner.",
+            "job_ids": [
+              "T1"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "detailed"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "detailed"
+            ],
+            "original_instruction": "Explain how a neural network learns.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": []
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 3.999,
+        "attempts": 1,
+        "optimization_mode": "single_pass",
+        "input_tokens": 1735,
+        "generated_tokens": 51
+      }
+    }
+  },
+  {
+    "test": 8,
+    "ready": true,
+    "single": true,
+    "structural": true,
+    "latency": 6.37,
+    "response": {
+      "action": "ready",
+      "question": "",
+      "techniques": [
+        "task unification",
+        "instruction refinement"
+      ],
+      "constraints": [],
+      "relationships": [
+        "T2 depends on T1"
+      ],
+      "engineered_prompts": [
+        {
+          "job_id": "T1",
+          "output_type": "code",
+          "prompt": "Write a beginner-friendly implementation of merge sort in Java, including clear explanations and comments. Then, create a flowchart that accurately reflects the implementation.",
+          "style": "beginner, step_by_step",
+          "context_used": "",
+          "plan": {
+            "semantic_group": "G1",
+            "unified_prompt": "Write a beginner-friendly implementation of merge sort in Java, including clear explanations and comments. Then, create a flowchart that accurately reflects the implementation."
+          },
+          "status": "ready",
+          "depends_on": []
+        },
+        {
+          "job_id": "T2",
+          "output_type": "diagram",
+          "prompt": "Write a beginner-friendly implementation of merge sort in Java, including clear explanations and comments. Then, create a flowchart that accurately reflects the implementation.",
+          "style": "beginner, step_by_step",
+          "context_used": "",
+          "plan": {
+            "semantic_group": "G1",
+            "unified_prompt": "Write a beginner-friendly implementation of merge sort in Java, including clear explanations and comments. Then, create a flowchart that accurately reflects the implementation."
+          },
+          "status": "ready",
+          "depends_on": [
+            "T1"
+          ]
+        }
+      ],
+      "routing_groups": [
+        {
+          "group_id": "G1",
+          "output_types": [
+            "code",
+            "diagram"
+          ],
+          "prompt": "Write a beginner-friendly implementation of merge sort in Java, including clear explanations and comments. Then, create a flowchart that accurately reflects the implementation.",
+          "job_ids": [
+            "T1",
+            "T2"
+          ],
+          "depends_on": [],
+          "context": {},
+          "styles": [
+            "beginner",
+            "step_by_step"
+          ],
+          "constraints": [],
+          "relationships": [
+            "T2 depends on T1"
+          ],
+          "style_requirements": [
+            "beginner",
+            "step_by_step"
+          ],
+          "original_instruction": "Write merge sort in Java and create its flowchart.",
+          "unit_id": "G1",
+          "atomic": true,
+          "dependencies": {
+            "T1": [],
+            "T2": [
+              "T1"
+            ]
+          }
+        }
+      ],
+      "compression_input": {
+        "original_request": {
+          "prompt": "Write merge sort in Java and create its flowchart.",
+          "selected_output_types": [
+            "code",
+            "diagram"
+          ],
+          "styles": [
+            "beginner",
+            "step_by_step"
+          ],
+          "context": {},
+          "source_content": "",
+          "ml_output_types": [
+            "code",
+            "diagram"
+          ]
+        },
+        "plan": {
+          "action": "ready",
+          "question": "",
+          "techniques": [
+            "task unification",
+            "instruction refinement"
+          ],
+          "constraints": [],
+          "relationships": [
+            "T2 depends on T1"
+          ],
+          "engineered_prompts": [
+            {
+              "job_id": "T1",
+              "output_type": "code",
+              "prompt": "Write a beginner-friendly implementation of merge sort in Java, including clear explanations and comments. Then, create a flowchart that accurately reflects the implementation.",
+              "style": "beginner, step_by_step",
+              "context_used": "",
+              "plan": {
+                "semantic_group": "G1",
+                "unified_prompt": "Write a beginner-friendly implementation of merge sort in Java, including clear explanations and comments. Then, create a flowchart that accurately reflects the implementation."
+              },
+              "status": "ready",
+              "depends_on": []
+            },
+            {
+              "job_id": "T2",
+              "output_type": "diagram",
+              "prompt": "Write a beginner-friendly implementation of merge sort in Java, including clear explanations and comments. Then, create a flowchart that accurately reflects the implementation.",
+              "style": "beginner, step_by_step",
+              "context_used": "",
+              "plan": {
+                "semantic_group": "G1",
+                "unified_prompt": "Write a beginner-friendly implementation of merge sort in Java, including clear explanations and comments. Then, create a flowchart that accurately reflects the implementation."
+              },
+              "status": "ready",
+              "depends_on": [
+                "T1"
+              ]
+            }
+          ]
+        },
+        "protected_metadata": {
+          "original_prompt": "Write merge sort in Java and create its flowchart.",
+          "styles": [
+            "beginner",
+            "step_by_step"
+          ],
+          "selected_output_types": [
+            "code",
+            "diagram"
+          ],
+          "constraints": [],
+          "relationships": [
+            "T2 depends on T1"
+          ],
+          "dependencies": {
+            "T1": [],
+            "T2": [
+              "T1"
+            ]
+          },
+          "job_styles": {
+            "T1": "beginner, step_by_step",
+            "T2": "beginner, step_by_step"
+          },
+          "context_references": {
+            "T1": "",
+            "T2": ""
+          },
+          "job_context": {
+            "T1": {},
+            "T2": {}
+          },
+          "style_requirements": [
+            "beginner",
+            "step_by_step"
+          ],
+          "group_membership": {
+            "G1": [
+              "T1",
+              "T2"
+            ]
+          },
+          "planning_only": true
+        },
+        "contract_version": "3.0",
+        "routing_groups": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "code",
+              "diagram"
+            ],
+            "prompt": "Write a beginner-friendly implementation of merge sort in Java, including clear explanations and comments. Then, create a flowchart that accurately reflects the implementation.",
+            "job_ids": [
+              "T1",
+              "T2"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "beginner",
+              "step_by_step"
+            ],
+            "constraints": [],
+            "relationships": [
+              "T2 depends on T1"
+            ],
+            "style_requirements": [
+              "beginner",
+              "step_by_step"
+            ],
+            "original_instruction": "Write merge sort in Java and create its flowchart.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": [],
+              "T2": [
+                "T1"
+              ]
+            }
+          }
+        ],
+        "routing_unit": "group",
+        "compression_units": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "code",
+              "diagram"
+            ],
+            "prompt": "Write a beginner-friendly implementation of merge sort in Java, including clear explanations and comments. Then, create a flowchart that accurately reflects the implementation.",
+            "job_ids": [
+              "T1",
+              "T2"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "beginner",
+              "step_by_step"
+            ],
+            "constraints": [],
+            "relationships": [
+              "T2 depends on T1"
+            ],
+            "style_requirements": [
+              "beginner",
+              "step_by_step"
+            ],
+            "original_instruction": "Write merge sort in Java and create its flowchart.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": [],
+              "T2": [
+                "T1"
+              ]
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 6.37,
+        "attempts": 1,
+        "optimization_mode": "single_pass",
+        "input_tokens": 1794,
+        "generated_tokens": 88
+      }
+    }
+  },
+  {
+    "test": 9,
+    "ready": true,
+    "single": true,
+    "structural": false,
+    "latency": 5.951,
+    "response": {
+      "action": "ready",
+      "question": "",
+      "techniques": [
+        "task unification",
+        "instruction refinement"
+      ],
+      "constraints": [],
+      "relationships": [],
+      "engineered_prompts": [
+        {
+          "job_id": "T1",
+          "output_type": "text",
+          "prompt": "Explain the greenhouse effect in simple language, defining any unfamiliar terms. Write Python code for binary search that is simple, readable, and includes helpful comments.",
+          "style": "beginner",
+          "context_used": "",
+          "plan": {
+            "semantic_group": "G1",
+            "unified_prompt": "Explain the greenhouse effect in simple language, defining any unfamiliar terms. Write Python code for binary search that is simple, readable, and includes helpful comments."
+          },
+          "status": "ready",
+          "depends_on": []
+        },
+        {
+          "job_id": "T2",
+          "output_type": "code",
+          "prompt": "Explain the greenhouse effect in simple language, defining any unfamiliar terms. Write Python code for binary search that is simple, readable, and includes helpful comments.",
+          "style": "beginner",
+          "context_used": "",
+          "plan": {
+            "semantic_group": "G1",
+            "unified_prompt": "Explain the greenhouse effect in simple language, defining any unfamiliar terms. Write Python code for binary search that is simple, readable, and includes helpful comments."
+          },
+          "status": "ready",
+          "depends_on": []
+        }
+      ],
+      "routing_groups": [
+        {
+          "group_id": "G1",
+          "output_types": [
+            "text",
+            "code"
+          ],
+          "prompt": "Explain the greenhouse effect in simple language, defining any unfamiliar terms. Write Python code for binary search that is simple, readable, and includes helpful comments.",
+          "job_ids": [
+            "T1",
+            "T2"
+          ],
+          "depends_on": [],
+          "context": {},
+          "styles": [
+            "beginner"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "style_requirements": [
+            "beginner"
+          ],
+          "original_instruction": "Explain the greenhouse effect and write Python code for binary search.",
+          "unit_id": "G1",
+          "atomic": true,
+          "dependencies": {
+            "T1": [],
+            "T2": []
+          }
+        }
+      ],
+      "compression_input": {
+        "original_request": {
+          "prompt": "Explain the greenhouse effect and write Python code for binary search.",
+          "selected_output_types": [
+            "text",
+            "code"
+          ],
+          "styles": [
+            "beginner"
+          ],
+          "context": {},
+          "source_content": "",
+          "ml_output_types": [
+            "text",
+            "code"
+          ]
+        },
+        "plan": {
+          "action": "ready",
+          "question": "",
+          "techniques": [
+            "task unification",
+            "instruction refinement"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "engineered_prompts": [
+            {
+              "job_id": "T1",
+              "output_type": "text",
+              "prompt": "Explain the greenhouse effect in simple language, defining any unfamiliar terms. Write Python code for binary search that is simple, readable, and includes helpful comments.",
+              "style": "beginner",
+              "context_used": "",
+              "plan": {
+                "semantic_group": "G1",
+                "unified_prompt": "Explain the greenhouse effect in simple language, defining any unfamiliar terms. Write Python code for binary search that is simple, readable, and includes helpful comments."
+              },
+              "status": "ready",
+              "depends_on": []
+            },
+            {
+              "job_id": "T2",
+              "output_type": "code",
+              "prompt": "Explain the greenhouse effect in simple language, defining any unfamiliar terms. Write Python code for binary search that is simple, readable, and includes helpful comments.",
+              "style": "beginner",
+              "context_used": "",
+              "plan": {
+                "semantic_group": "G1",
+                "unified_prompt": "Explain the greenhouse effect in simple language, defining any unfamiliar terms. Write Python code for binary search that is simple, readable, and includes helpful comments."
+              },
+              "status": "ready",
+              "depends_on": []
+            }
+          ]
+        },
+        "protected_metadata": {
+          "original_prompt": "Explain the greenhouse effect and write Python code for binary search.",
+          "styles": [
+            "beginner"
+          ],
+          "selected_output_types": [
+            "text",
+            "code"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "dependencies": {
+            "T1": [],
+            "T2": []
+          },
+          "job_styles": {
+            "T1": "beginner",
+            "T2": "beginner"
+          },
+          "context_references": {
+            "T1": "",
+            "T2": ""
+          },
+          "job_context": {
+            "T1": {},
+            "T2": {}
+          },
+          "style_requirements": [
+            "beginner"
+          ],
+          "group_membership": {
+            "G1": [
+              "T1",
+              "T2"
+            ]
+          },
+          "planning_only": true
+        },
+        "contract_version": "3.0",
+        "routing_groups": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "text",
+              "code"
+            ],
+            "prompt": "Explain the greenhouse effect in simple language, defining any unfamiliar terms. Write Python code for binary search that is simple, readable, and includes helpful comments.",
+            "job_ids": [
+              "T1",
+              "T2"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "beginner"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "beginner"
+            ],
+            "original_instruction": "Explain the greenhouse effect and write Python code for binary search.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": [],
+              "T2": []
+            }
+          }
+        ],
+        "routing_unit": "group",
+        "compression_units": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "text",
+              "code"
+            ],
+            "prompt": "Explain the greenhouse effect in simple language, defining any unfamiliar terms. Write Python code for binary search that is simple, readable, and includes helpful comments.",
+            "job_ids": [
+              "T1",
+              "T2"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "beginner"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "beginner"
+            ],
+            "original_instruction": "Explain the greenhouse effect and write Python code for binary search.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": [],
+              "T2": []
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 5.951,
+        "attempts": 1,
+        "optimization_mode": "single_pass",
+        "input_tokens": 1775,
+        "generated_tokens": 83
+      }
+    }
+  },
+  {
+    "test": 10,
+    "ready": true,
+    "single": true,
+    "structural": true,
+    "latency": 4.105,
+    "response": {
+      "action": "ready",
+      "question": "",
+      "techniques": [
+        "preservation"
+      ],
+      "constraints": [],
+      "relationships": [],
+      "engineered_prompts": [
+        {
+          "job_id": "T1",
+          "output_type": "code",
+          "prompt": "Write a Python function to reverse a string without slicing or built-in reverse functions.",
+          "style": "default",
+          "context_used": "",
+          "plan": {
+            "semantic_group": "G1",
+            "unified_prompt": "Write a Python function to reverse a string without slicing or built-in reverse functions."
+          },
+          "status": "ready",
+          "depends_on": []
+        }
+      ],
+      "routing_groups": [
+        {
+          "group_id": "G1",
+          "output_types": [
+            "code"
+          ],
+          "prompt": "Write a Python function to reverse a string without slicing or built-in reverse functions.",
+          "job_ids": [
+            "T1"
+          ],
+          "depends_on": [],
+          "context": {},
+          "styles": [
+            "default"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "style_requirements": [
+            "default"
+          ],
+          "original_instruction": "Write a Python function to reverse a string without slicing or built-in reverse functions.",
+          "unit_id": "G1",
+          "atomic": true,
+          "dependencies": {
+            "T1": []
+          }
+        }
+      ],
+      "compression_input": {
+        "original_request": {
+          "prompt": "Write a Python function to reverse a string without slicing or built-in reverse functions.",
+          "selected_output_types": [
+            "code"
+          ],
+          "styles": [
+            "default"
+          ],
+          "context": {},
+          "source_content": "",
+          "ml_output_types": [
+            "code"
+          ]
+        },
+        "plan": {
+          "action": "ready",
+          "question": "",
+          "techniques": [
+            "preservation"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "engineered_prompts": [
+            {
+              "job_id": "T1",
+              "output_type": "code",
+              "prompt": "Write a Python function to reverse a string without slicing or built-in reverse functions.",
+              "style": "default",
+              "context_used": "",
+              "plan": {
+                "semantic_group": "G1",
+                "unified_prompt": "Write a Python function to reverse a string without slicing or built-in reverse functions."
+              },
+              "status": "ready",
+              "depends_on": []
+            }
+          ]
+        },
+        "protected_metadata": {
+          "original_prompt": "Write a Python function to reverse a string without slicing or built-in reverse functions.",
+          "styles": [
+            "default"
+          ],
+          "selected_output_types": [
+            "code"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "dependencies": {
+            "T1": []
+          },
+          "job_styles": {
+            "T1": "default"
+          },
+          "context_references": {
+            "T1": ""
+          },
+          "job_context": {
+            "T1": {}
+          },
+          "style_requirements": [
+            "default"
+          ],
+          "group_membership": {
+            "G1": [
+              "T1"
+            ]
+          },
+          "planning_only": true
+        },
+        "contract_version": "3.0",
+        "routing_groups": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "code"
+            ],
+            "prompt": "Write a Python function to reverse a string without slicing or built-in reverse functions.",
+            "job_ids": [
+              "T1"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "default"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "default"
+            ],
+            "original_instruction": "Write a Python function to reverse a string without slicing or built-in reverse functions.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": []
+            }
+          }
+        ],
+        "routing_unit": "group",
+        "compression_units": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "code"
+            ],
+            "prompt": "Write a Python function to reverse a string without slicing or built-in reverse functions.",
+            "job_ids": [
+              "T1"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "default"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "default"
+            ],
+            "original_instruction": "Write a Python function to reverse a string without slicing or built-in reverse functions.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": []
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 4.105,
+        "attempts": 1,
+        "optimization_mode": "single_pass",
+        "input_tokens": 1718,
+        "generated_tokens": 54
+      }
+    }
+  },
+  {
+    "test": 11,
+    "ready": true,
+    "single": true,
+    "structural": false,
+    "latency": 4.854,
+    "response": {
+      "action": "ready",
+      "question": "",
+      "techniques": [
+        "task unification",
+        "preservation"
+      ],
+      "constraints": [],
+      "relationships": [],
+      "engineered_prompts": [
+        {
+          "job_id": "T1",
+          "output_type": "text",
+          "prompt": "Explain database normalization and create an ER diagram for a library system.",
+          "style": "structured",
+          "context_used": "",
+          "plan": {
+            "semantic_group": "G1",
+            "unified_prompt": "Explain database normalization and create an ER diagram for a library system."
+          },
+          "status": "ready",
+          "depends_on": []
+        },
+        {
+          "job_id": "T2",
+          "output_type": "diagram",
+          "prompt": "Explain database normalization and create an ER diagram for a library system.",
+          "style": "structured",
+          "context_used": "",
+          "plan": {
+            "semantic_group": "G1",
+            "unified_prompt": "Explain database normalization and create an ER diagram for a library system."
+          },
+          "status": "ready",
+          "depends_on": []
+        }
+      ],
+      "routing_groups": [
+        {
+          "group_id": "G1",
+          "output_types": [
+            "text",
+            "diagram"
+          ],
+          "prompt": "Explain database normalization and create an ER diagram for a library system.",
+          "job_ids": [
+            "T1",
+            "T2"
+          ],
+          "depends_on": [],
+          "context": {},
+          "styles": [
+            "structured"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "style_requirements": [
+            "structured"
+          ],
+          "original_instruction": "Explain database normalization and create an ER diagram for a library system.",
+          "unit_id": "G1",
+          "atomic": true,
+          "dependencies": {
+            "T1": [],
+            "T2": []
+          }
+        }
+      ],
+      "compression_input": {
+        "original_request": {
+          "prompt": "Explain database normalization and create an ER diagram for a library system.",
+          "selected_output_types": [
+            "text",
+            "diagram"
+          ],
+          "styles": [
+            "structured"
+          ],
+          "context": {},
+          "source_content": "",
+          "ml_output_types": [
+            "text",
+            "diagram"
+          ]
+        },
+        "plan": {
+          "action": "ready",
+          "question": "",
+          "techniques": [
+            "task unification",
+            "preservation"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "engineered_prompts": [
+            {
+              "job_id": "T1",
+              "output_type": "text",
+              "prompt": "Explain database normalization and create an ER diagram for a library system.",
+              "style": "structured",
+              "context_used": "",
+              "plan": {
+                "semantic_group": "G1",
+                "unified_prompt": "Explain database normalization and create an ER diagram for a library system."
+              },
+              "status": "ready",
+              "depends_on": []
+            },
+            {
+              "job_id": "T2",
+              "output_type": "diagram",
+              "prompt": "Explain database normalization and create an ER diagram for a library system.",
+              "style": "structured",
+              "context_used": "",
+              "plan": {
+                "semantic_group": "G1",
+                "unified_prompt": "Explain database normalization and create an ER diagram for a library system."
+              },
+              "status": "ready",
+              "depends_on": []
+            }
+          ]
+        },
+        "protected_metadata": {
+          "original_prompt": "Explain database normalization and create an ER diagram for a library system.",
+          "styles": [
+            "structured"
+          ],
+          "selected_output_types": [
+            "text",
+            "diagram"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "dependencies": {
+            "T1": [],
+            "T2": []
+          },
+          "job_styles": {
+            "T1": "structured",
+            "T2": "structured"
+          },
+          "context_references": {
+            "T1": "",
+            "T2": ""
+          },
+          "job_context": {
+            "T1": {},
+            "T2": {}
+          },
+          "style_requirements": [
+            "structured"
+          ],
+          "group_membership": {
+            "G1": [
+              "T1",
+              "T2"
+            ]
+          },
+          "planning_only": true
+        },
+        "contract_version": "3.0",
+        "routing_groups": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "text",
+              "diagram"
+            ],
+            "prompt": "Explain database normalization and create an ER diagram for a library system.",
+            "job_ids": [
+              "T1",
+              "T2"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "structured"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "structured"
+            ],
+            "original_instruction": "Explain database normalization and create an ER diagram for a library system.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": [],
+              "T2": []
+            }
+          }
+        ],
+        "routing_unit": "group",
+        "compression_units": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "text",
+              "diagram"
+            ],
+            "prompt": "Explain database normalization and create an ER diagram for a library system.",
+            "job_ids": [
+              "T1",
+              "T2"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "structured"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "structured"
+            ],
+            "original_instruction": "Explain database normalization and create an ER diagram for a library system.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": [],
+              "T2": []
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 4.854,
+        "attempts": 1,
+        "optimization_mode": "single_pass",
+        "input_tokens": 1760,
+        "generated_tokens": 66
+      }
+    }
+  },
+  {
+    "test": 12,
+    "ready": true,
+    "single": true,
+    "structural": true,
+    "latency": 5.522,
+    "response": {
+      "action": "ready",
+      "question": "",
+      "techniques": [
+        "instruction refinement"
+      ],
+      "constraints": [],
+      "relationships": [],
+      "engineered_prompts": [
+        {
+          "job_id": "T1",
+          "output_type": "code",
+          "prompt": "Implement a calculator in Python without using classes. The implementation should be simple, readable, and include helpful comments. The code should be organized logically and include functions for each operation.",
+          "style": "beginner, structured",
+          "context_used": "",
+          "plan": {
+            "semantic_group": "G1",
+            "unified_prompt": "Implement a calculator in Python without using classes. The implementation should be simple, readable, and include helpful comments. The code should be organized logically and include functions for each operation."
+          },
+          "status": "ready",
+          "depends_on": []
+        }
+      ],
+      "routing_groups": [
+        {
+          "group_id": "G1",
+          "output_types": [
+            "code"
+          ],
+          "prompt": "Implement a calculator in Python without using classes. The implementation should be simple, readable, and include helpful comments. The code should be organized logically and include functions for each operation.",
+          "job_ids": [
+            "T1"
+          ],
+          "depends_on": [],
+          "context": {},
+          "styles": [
+            "beginner",
+            "structured"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "style_requirements": [
+            "beginner",
+            "structured"
+          ],
+          "original_instruction": "Implement a calculator in Python without using classes.",
+          "unit_id": "G1",
+          "atomic": true,
+          "dependencies": {
+            "T1": []
+          }
+        }
+      ],
+      "compression_input": {
+        "original_request": {
+          "prompt": "Implement a calculator in Python without using classes.",
+          "selected_output_types": [
+            "code"
+          ],
+          "styles": [
+            "beginner",
+            "structured"
+          ],
+          "context": {},
+          "source_content": "",
+          "ml_output_types": [
+            "code"
+          ]
+        },
+        "plan": {
+          "action": "ready",
+          "question": "",
+          "techniques": [
+            "instruction refinement"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "engineered_prompts": [
+            {
+              "job_id": "T1",
+              "output_type": "code",
+              "prompt": "Implement a calculator in Python without using classes. The implementation should be simple, readable, and include helpful comments. The code should be organized logically and include functions for each operation.",
+              "style": "beginner, structured",
+              "context_used": "",
+              "plan": {
+                "semantic_group": "G1",
+                "unified_prompt": "Implement a calculator in Python without using classes. The implementation should be simple, readable, and include helpful comments. The code should be organized logically and include functions for each operation."
+              },
+              "status": "ready",
+              "depends_on": []
+            }
+          ]
+        },
+        "protected_metadata": {
+          "original_prompt": "Implement a calculator in Python without using classes.",
+          "styles": [
+            "beginner",
+            "structured"
+          ],
+          "selected_output_types": [
+            "code"
+          ],
+          "constraints": [],
+          "relationships": [],
+          "dependencies": {
+            "T1": []
+          },
+          "job_styles": {
+            "T1": "beginner, structured"
+          },
+          "context_references": {
+            "T1": ""
+          },
+          "job_context": {
+            "T1": {}
+          },
+          "style_requirements": [
+            "beginner",
+            "structured"
+          ],
+          "group_membership": {
+            "G1": [
+              "T1"
+            ]
+          },
+          "planning_only": true
+        },
+        "contract_version": "3.0",
+        "routing_groups": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "code"
+            ],
+            "prompt": "Implement a calculator in Python without using classes. The implementation should be simple, readable, and include helpful comments. The code should be organized logically and include functions for each operation.",
+            "job_ids": [
+              "T1"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "beginner",
+              "structured"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "beginner",
+              "structured"
+            ],
+            "original_instruction": "Implement a calculator in Python without using classes.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": []
+            }
+          }
+        ],
+        "routing_unit": "group",
+        "compression_units": [
+          {
+            "group_id": "G1",
+            "output_types": [
+              "code"
+            ],
+            "prompt": "Implement a calculator in Python without using classes. The implementation should be simple, readable, and include helpful comments. The code should be organized logically and include functions for each operation.",
+            "job_ids": [
+              "T1"
+            ],
+            "depends_on": [],
+            "context": {},
+            "styles": [
+              "beginner",
+              "structured"
+            ],
+            "constraints": [],
+            "relationships": [],
+            "style_requirements": [
+              "beginner",
+              "structured"
+            ],
+            "original_instruction": "Implement a calculator in Python without using classes.",
+            "unit_id": "G1",
+            "atomic": true,
+            "dependencies": {
+              "T1": []
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "latency_seconds": 5.522,
+        "attempts": 1,
+        "optimization_mode": "single_pass",
+        "input_tokens": 1800,
+        "generated_tokens": 76
+      }
+    }
+  }
+]
