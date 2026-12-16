@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Askly</title>
   <!-- CSS controls styling; the HTML below controls the page structure. -->
-  <link rel="stylesheet" href="/style.css?v=frontend3">
+  <link rel="stylesheet" href="/style.css?v=frontend4">
   <!-- Load API and rendering helpers before app.js. defer waits for the HTML document to be parsed. -->
-  <script defer src="/api.js?v=frontend3"></script>
-  <script defer src="/render.js?v=frontend3"></script>
-  <script defer src="/app.js?v=frontend3"></script>
+  <script defer src="/api.js?v=frontend4"></script>
+  <script defer src="/render.js?v=frontend4"></script>
+  <script defer src="/app.js?v=frontend4"></script>
 </head>
 <body>
   <!-- Sidebar: conversation history and navigation. -->
@@ -42,14 +42,14 @@
         <!-- JavaScript adds removable file chips to this container. -->
         <div id="files" aria-label="Attachments"></div>
         <label for="prompt" class="sr-only">Your prompt</label>
-        <textarea id="prompt" rows="3" placeholder="Ask anything, or attach a document…" spellcheck="true"></textarea>
+        <textarea id="prompt" rows="3" placeholder="Ask anything, or paste a document…" spellcheck="true"></textarea>
         <!-- File attachment, pasted text attachment, microphone and Send controls. -->
         <div class="tools">
           <label class="attach" for="upload" title="Attach files">
             <span aria-hidden="true">＋</span><span class="tool-label">Attach</span>
           </label>
           <input type="file" id="upload" multiple class="sr-only">
-          <button id="paste-file" type="button" title="Turn the text in the box into a document attachment">Attach text</button>
+          <button id="paste-file" type="button" title="Attach short or ambiguous text manually (long documents attach automatically)">Attach text</button>
           <button id="mic" type="button" class="icon-button" aria-label="Voice input" title="Voice input">🎙</button>
           <!-- Initially disabled until the gateway connection is ready. -->
           <button class="primary send" id="send" type="submit" disabled>Send <span aria-hidden="true">↑</span></button>
