@@ -222,9 +222,6 @@ function fileCompressionCard(file) {
     metric('AST / ADT tokens saved', formatNumber(m.model_ready_ast_adt_tokens_saved))
   );
   panel.append(details);
-  if (m.model_ready_phrase_interpretation_verified === false) {
-    panel.append(element('p', 'Phrase-reference interpretation was not verified.', 'review'));
-  }
   return panel;
 }
 
@@ -317,6 +314,17 @@ function renderResult(data) {
     details.append(element('summary', 'View individual attachment compression details'));
     for (const file of data.attachment_results) details.append(fileCompressionCard(file));
     result.append(details);
+  }
+
+  // Keep validation information separate from the seven attachment metrics.
+  const unverified = (data.attachment_results || []).filter(file =>
+    file.metrics?.model_ready_phrase_interpretation_verified === false);
+  if (unverified.length) {
+    const validation = element('details', null, 'panel');
+    validation.append(element('summary', 'Validation details'));
+    for (const file of unverified) validation.append(element('p',
+      (file.filename || 'Attachment') + ': semantic interpretation of compressed references is not established.', 'review'));
+    result.append(validation);
   }
 
   // Original and compressed comparison results are optional; the backend may return only file metrics.
