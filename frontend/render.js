@@ -194,6 +194,55 @@ function promptPreview(data) {
   return panel;
 }
 
+// Report actual binary/media-byte measurements separately from SDTC text tokens.
+function byteReductionCard(name, before, after, note) {
+  if (!Number.isSafeInteger(before) || !Number.isSafeInteger(after) || before <= 0 || after <= 0) return null;
+  const panel = element('div', null, 'panel');
+  panel.append(element('h3', name));
+  const grid = element('div', null, 'metrics');
+  const saved = before - after;
+  const tone = saved > 0 ? 'good' : saved < 0 ? 'bad' : '';
+  grid.append(
+    metric('Before (bytes)', formatNumber(before)),
+    metric('After (bytes)', formatNumber(after)),
+    metric(saved < 0 ? 'Bytes added' : 'Bytes saved', formatNumber(Math.abs(saved)), tone),
+    metric(saved < 0 ? 'Increase' : 'Reduction', (Math.abs(saved) / before * 100).toFixed(2) + '%', tone)
+  );
+  panel.append(grid, element('p', note, 'note'));
+  return panel;
+}
+
+// The image byte values describe optimized image assets, not OCR text or the ZIP.
+// Package bytes are kept separate, since these savings overlap rather than add up.
+function mediaCompressionCards(file) {
+  if (file.status !== 'completed') return [];
+  const m = file.metrics || {};
+  const filename = file.filename || file.file_name || 'Attachment';
+  const directImage = m.image_ocr_ast_route === true || /\.(png|jpe?g|webp|gif|bmp|tiff?|ico|svg|avif|heic|heif|apng|jfif|pjpeg|pjp)$/i.test(filename);
+  const audio = m.text_tokens_are_audio_metadata_only === true || (number(m.audio_bytes_before) && m.audio_bytes_before > 0);
+  const cards = [];
+  const imageCard = byteReductionCard(
+    (directImage ? 'Image data compression — ' : 'Embedded image data compression — ') + filename,
+    m.image_bytes_before, m.image_bytes_after,
+    'Image asset bytes before and after optimization; unrelated to OCR token counts.');
+  if (imageCard) cards.push(imageCard);
+  if (audio) {
+    const audioCard = byteReductionCard('Audio data compression — ' + filename,
+      m.audio_bytes_before, m.audio_bytes_after, 'Original audio versus delta-encoded audio packet.');
+    if (audioCard) cards.push(audioCard);
+  }
+  if (directImage || audio) {
+    const packageCard = byteReductionCard('Compressed ZIP package — ' + filename,
+      m.original_file_bytes, m.lightweight_zip_bytes,
+      'Original file versus SDTC lightweight ZIP package. These savings must not be added to media-byte savings.');
+    if (packageCard) cards.push(packageCard);
+    if (directImage && !imageCard) {
+      cards.push(element('p', 'Actual image asset byte counts were not reported for ' + filename + '.', 'note'));
+    }
+  }
+  return cards;
+}
+
 // Convert an attachment's JSON metrics into readable cards and a details panel.
 function fileCompressionCard(file) {
   const m = file.metrics || {};
@@ -293,6 +342,9 @@ function renderResult(data) {
   const result = element('div');
   const m = data.compression_metrics;
   const totals = sdtcTotal(data);
+  // Lead with the measured media/package compression results where available.
+  const mediaCards = (data.attachment_results || []).flatMap(mediaCompressionCards);
+  for (const card of mediaCards) result.append(card);
   if (totals.promptCounted || totals.counted) {
     // This is the sum of SDTC component counts, not the full provider request.
     const panel = tokenMetrics(totals.before, totals.after,
@@ -306,7 +358,16 @@ function renderResult(data) {
       if (totals.counted < totals.total) panel.append(element('p',
         totals.counted + ' of ' + totals.total + ' attachments included. Unavailable, incompatible or non-text measurements are excluded.', 'note'));
     }
-    result.append(panel);
+    if (mediaCards.length && totals.before === totals.after && totals.before > 0) {
+      // Zero text savings are still reported, but don't obscure successful byte compression.
+      const textDetails = element('details', null, 'panel');
+      textDetails.append(element('summary',
+        'SDTC text compression: ' + formatNumber(totals.before) + ' → ' + formatNumber(totals.after) + ' tokens (0.00%)'));
+      textDetails.append(panel);
+      result.append(textDetails);
+    } else {
+      result.append(panel);
+    }
   }
   if (data.original_text || data.optimized_prompt || data.compressed_prompt) result.append(promptPreview(data));
   if (totals.total) {
