@@ -1,0 +1,1 @@
+Fast15: standalone PNG lossless optimization with original preservation; high-confidence OCR semantic grouping enabled (median >=90), existing bidirectional NLI and fact guards retained. No forced savings. OCR paragraph reconstruction, document speed, JPEG optimization and real speech evaluation remain open.

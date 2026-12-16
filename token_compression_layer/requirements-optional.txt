@@ -1,0 +1,6 @@
+# Install only for features you need, with enough disk space:
+# pip install pytesseract (also install native Tesseract executable)
+# pip install tiktoken (for cl100k_base counts, not a provider billing guarantee)
+# pip install tree-sitter-language-pack (syntax trees for supported languages)
+# pip install pillow-heif (HEIC/HEIF support, Pillow registration may be needed)
+# SVG rasterization requires a trusted isolated renderer; not performed automatically.

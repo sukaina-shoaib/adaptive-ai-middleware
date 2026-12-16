@@ -1,0 +1,9 @@
+# Fast18
+Fast17 base. Adds bounded extractive contiguous word-subtree candidate search for prompt fallback and trusted standalone OCR text. MiniLM ranks candidates and DeBERTa checks local and whole input in both directions. Original is retained; no guaranteed grammar or semantic equivalence. No synonym dictionary or extra model. One accepted edit per fallback invocation. Sparse OCR PSM 11 retry on rejected or empty recognition for images up to 4 MP. Original media retained. Fast18 interactive title and runner. Existing PNG optimization and audio delta encoding retained.
+Pending: JPEG optimization, EMF/WDP rendering, broad document subtree reduction, comprehensive structured prompt parsing, major OCR/PDF performance improvements, ablation, real speech and provider visual token evaluation. Real checkpoints and original benchmark not run locally. Zero savings is possible for concise or unsafe-to-edit inputs.
+
+## Final revision
+Medium-confidence OCR now retries sparse layout on bounded images and selects a higher-confidence result only with comparable word coverage. Trusted OCR subtree fallback now includes PDF, DOCX and PPTX. Local NLI shortlist capped at eight and accepted/rejected subtree timing recorded. These are bounded heuristics, not proof of OCR accuracy or grammar. Full-document NLI length limits still apply. 194 local tests passed; real GPU and multimodal benchmark pending.
+
+## Semantic safety revision
+Subtree deletion now preserves every distinct case-sensitive lexical leaf in the affected sentence, independently of neural approval. This conservative structural guard rejects the observed Docker comparison failure; it can reduce compression opportunities and does not prove grammar or semantic equivalence. Existing whole-instruction factoring is unchanged. Benchmark runner uses its own source directory to avoid selecting stale datasets.
