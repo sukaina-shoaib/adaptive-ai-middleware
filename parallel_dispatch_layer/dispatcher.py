@@ -1,5 +1,6 @@
 
 import asyncio
+import httpx
 import json
 from time import perf_counter
 from .model_adapters import ModelAdapters
@@ -110,7 +111,7 @@ class ParallelDispatcher:
                 return dict(
                     base,
                     status="failed",
-                    error=type(error).__name__,
+                    error=(f"HTTP {error.response.status_code}" if isinstance(error,httpx.HTTPStatusError) else type(error).__name__),
                     seconds=perf_counter() - unit_start
                 )
 

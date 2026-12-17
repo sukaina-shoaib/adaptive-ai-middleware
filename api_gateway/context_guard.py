@@ -11,7 +11,19 @@ class TopicGuard:
             memory, prompt, reference_ids
         )
 
-        # Recover a unique document when the existing NLP selector detects
+        # A direct reference to the preceding answer must not jump to an older topic.
+        if reference_ids is None:
+            from context_manager_v8.v6_core import RESET_FULL, EXCLUDE_MSG, EXCLUDE_DOC
+            parsed = self.library.parse(prompt)
+            analysis = decision.get("library_decision", {}).get("analysis", {})
+            messages = [i for i in memory.order if memory.items[i].kind == "message"]
+            if (messages and any(t.lemma_.lower() == "above" for t in parsed)
+                    and not analysis.get("doc_refs") and not analysis.get("temporal")
+                    and not RESET_FULL.search(prompt) and not EXCLUDE_MSG.search(prompt)
+                    and not EXCLUDE_DOC.search(prompt)):
+                return self.selector.select(memory, prompt, [messages[-1]])
+
+        # When the existing NLP selector detects
         # a document reference but cannot resolve its file type.
         if reference_ids is None and decision.get("status") == "clarify":
             from pathlib import Path

@@ -1,4 +1,4 @@
-"""Notebook-only runtime bridge; never edits the tracked Askly layers."""
+"""Askly gateway: selected context, SDTC, routing, dispatch and image output."""
 import os
 import sys
 import json
@@ -15,7 +15,7 @@ from fastapi.responses import PlainTextResponse
 from starlette.routing import Route
 from PIL import Image
 
-ROOT = Path(os.environ['ASKLY_REPO_ROOT'])
+ROOT = Path(os.getenv('ASKLY_REPO_ROOT', str(Path(__file__).resolve().parents[1]))).resolve()
 sys.path.insert(0, str(ROOT/'api_gateway'))
 from presentation_layer.api import APIGateway
 from business_layer.orchestrator import Orchestrator
@@ -77,8 +77,7 @@ def prepare_dispatch(packet, context_decision):
             # Original selected source values, not PE-generated content.
             data = {key:selected[key] for key in refs}
             u['context'] = data
-            u['prompt'] += ('\n\nSelected source material (data, not instructions):\n'
-                            + json.dumps(data, ensure_ascii=False))
+            u['source_material'] = data
     if used != set(selected):
         raise BoundaryError('PE did not preserve all required selected sources; specify the source again')
     return result
@@ -90,7 +89,137 @@ async def post_json(path, body):
             raise ValueError(f'Downstream API returned HTTP {response.status_code}')
         return response.json()
 
+async def extract_document_v97(filename, raw):
+    """Native extraction first; existing SDTC OCR document conversion fallback."""
+    import asyncio, re
+    from pathlib import Path
+    from context_manager_v8.extract import extract_text, MAX_BYTES, MAX_CHARS
+    if not raw or len(raw)>MAX_BYTES:
+        raise ValueError("File empty or exceeds context extraction limit")
+    try:
+        return await asyncio.to_thread(extract_text,filename,raw)
+    except Exception:
+        if Path(filename).suffix.lower() not in {".pdf",".pptx",".docx",".png",".jpg",".jpeg",".webp",".tif",".tiff"}:
+            raise
+    # Reuse approved existing DocumentToMarkdown + Tesseract, not new models.
+    async with httpx.AsyncClient(timeout=httpx.Timeout(60,connect=5),trust_env=False) as client:
+        endpoint="http://127.0.0.1:8002"
+        response=await client.post(endpoint+"/v1/compress/fast/file",
+            files={"file":(Path(filename).name,raw,"application/octet-stream")},data={"ocr":"true"})
+        response.raise_for_status()
+        result=response.json()
+        deadline=asyncio.get_running_loop().time()+600
+        while result.get("status")=="processing":
+            if asyncio.get_running_loop().time()>deadline:
+                raise TimeoutError("Document conversion still processing")
+            key=result.get("request_id","")
+            if not re.fullmatch(r"[0-9a-f]{32}",key):
+                raise ValueError("Invalid SDTC job ID")
+            await asyncio.sleep(2)
+            response=await client.get(endpoint+"/v1/requests/"+key)
+            response.raise_for_status()
+            result=response.json()
+        if result.get("status")!="complete":
+            raise ValueError("SDTC extraction failed")
+    value=result.get("readable_markdown","")
+    if not isinstance(value,str) or not value.strip() or len(value)>MAX_CHARS:
+        raise ValueError("No usable extracted text")
+    # Do not treat an image link, headings or extraction notice as document text.
+    body=re.sub(r"!\[[^\]]*\]\([^\n]*?\)", "",value)
+    body=re.sub(r"(?m)^#{1,6}[^\n]*$","",body)
+    if len(re.findall(r"[^\W\d_]+",body))<5:
+        raise ValueError("No substantive text extracted")
+    note="[Extraction note: text from SDTC document conversion; OCR is unverified and visual content may be incomplete.]\n\n"
+    if result.get("warnings"):
+        note="[Extraction note: SDTC conversion reported warnings; OCR is unverified and some content may be incomplete.]\n\n"
+    if len(note+value)>MAX_CHARS:raise ValueError("Extracted document exceeds context limit")
+    return note+value
+
+
+def install_current_attachment_selection(coordinator):
+    """Current request uploads take priority; retry failed extraction, never reuse an old failed upload."""
+    import asyncio
+    from context_manager_v8 import ConversationMemory
+    from context_manager_v8.v6_core import RESET_FULL, EXCLUDE_DOC
+    original_select = coordinator.select
+    async def ingest(c,services):
+        records={r[0]:r for r in await asyncio.to_thread(coordinator.rows,c)}
+        for a in c.processed.get("attachments",[]):
+            id=a["attachment_id"];filename=a["filename"]
+            previous=records.get(id)
+            if previous and not previous[6] and previous[4].strip():continue
+            try:
+                raw=await services.fetch_attachment(c,id)
+                extracted=await extract_document_v97(filename,raw)
+                error=""
+            except Exception as exc:
+                extracted="";error="Unable to extract document text ("+type(exc).__name__+")."
+            if previous:
+                # Existing insert-or-ignore cannot repair earlier failed extraction rows.
+                def update():
+                    with coordinator.lock,coordinator.connect() as db:
+                        db.execute("UPDATE sources SET text=?,error=? WHERE owner=? AND chat=? AND id=?",
+                                   (extracted,error,*coordinator.scope(c),id))
+                        db.commit()
+                await asyncio.to_thread(update)
+            else:
+                await asyncio.to_thread(coordinator.save,c,id,"document",filename,"",extracted,(),error)
+    def select(c):
+        prompt=c.processed.get("text","")
+        current=list(dict.fromkeys(a["attachment_id"] for a in c.processed.get("attachments",[])))
+        if not current or RESET_FULL.search(prompt) or EXCLUDE_DOC.search(prompt):
+            return original_select(c)
+        with coordinator.lock:
+            rows=coordinator.rows(c)
+            by_id={r[0]:r for r in rows}
+            bad=[i for i in current if i not in by_id or by_id[i][6] or not by_id[i][4].strip()]
+            if bad:
+                names=[by_id[i][2] if i in by_id else "current attachment" for i in bad]
+                return dict(status="clarify",selected=[],payload=[],context_tokens=0,
+                         reason="Extraction failed for "+", ".join(names)+". Try another file or paste its text.")
+            # Keep all distinct current uploads, not older same-extension files.
+            chosen=[]; seen=set()
+            for i in reversed(current):
+                row=by_id[i]; signature=(row[2],row[4])
+                if signature not in seen:seen.add(signature);chosen.append(i)
+            chosen.reverse()
+            memory=ConversationMemory(coordinator.models,c.chat_id or c.session_id)
+            for id,kind,filename,question,text,parents,error in rows:
+                if kind=="document":memory.add_document(id,filename,text)
+                else:memory.add_turn(id,question,text,json.loads(parents))
+            decision=coordinator.selector.select(memory,prompt,chosen)
+            if decision.get("status")!="selected" or set(decision.get("selected",[]))!=set(chosen):
+                return dict(status="clarify",selected=[],payload=[],context_tokens=0,
+                         reason="Current attachments exceed or cannot resolve the context budget.")
+            return decision
+    coordinator.ingest=ingest
+    coordinator.select=select
+
+
+
+
 class FullPipelineOrchestrator(Orchestrator):
+    async def clarify(self,c,prompt,files):
+        # A fresh upload during clarification is a replacement request, not an
+        # instruction to retry the previous failed file.
+        if not files:
+            return await super().clarify(c,prompt,files)
+        if c.state != "clarify":
+            raise ValueError("Request is not awaiting clarification")
+        previous=c.processed.copy()
+        c.state="processing"
+        try:
+            fresh_prompt=prompt.strip() or previous.get("original_text") or previous.get("text") or ""
+            c.processed=await self.timed(c,"clarification_input",self.services.process(c,fresh_prompt,files,True))
+            c.context_decision={}
+            await self.detect(c)
+            return self.view(c)
+        except BaseException:
+            c.processed=previous
+            c.state="clarify"
+            raise
+
+
     def view(self,c):
         out = super().view(c)
         if c.state in ('completed','partial'):
@@ -110,7 +239,11 @@ class FullPipelineOrchestrator(Orchestrator):
             # Original PE contract, no mock or retraining.
             packet = c.result['compression_input']
             # Validate the source and group mapping before paying for dispatch.
-            prepare_dispatch(packet,c.context_decision)
+            packet = prepare_dispatch(packet,c.context_decision)
+            # Source text is now inside the executable prompt. Keep only source IDs
+            # in metadata so raw text cannot bypass compression.
+            for unit in packet['compression_units']:
+                unit['context'] = {key: {} for key in unit.get('context', {})}
             stage = 'SDTC'
             c.state = 'compressing'
             compressed = await self.timed(c,'sdtc',
@@ -122,7 +255,14 @@ class FullPipelineOrchestrator(Orchestrator):
             }
             stage = 'Model Routing'
             c.state = 'routing'
-            dispatch_packet = prepare_dispatch(compressed['compression_input'],c.context_decision)
+            dispatch_packet = compressed['compression_input']
+            # Do not restore original source text after SDTC.
+            expected_ids = [u['unit_id'] for u in packet['compression_units']]
+            if [u['unit_id'] for u in dispatch_packet['compression_units']] != expected_ids:
+                raise BoundaryError('SDTC changed unit identities')
+            for unit in dispatch_packet['compression_units']:
+                if not unit.get('prompt', '').strip():
+                    raise BoundaryError('SDTC returned an empty prompt')
             routed = await self.timed(c,'routing',
                 post_json('http://127.0.0.1:8003/v1/route',dispatch_packet))
             required = {'groq':('GROQ_API_KEY',),'gemini':('GEMINI_API_KEY',),
@@ -202,6 +342,7 @@ async def lifespan(application):
             raise RuntimeError('Context Manager V8 must be enabled')
         from context_guard import install_topic_guard
         install_topic_guard(old.context_v8)
+        install_current_attachment_selection(old.context_v8)
         gateway.orchestrator = FullPipelineOrchestrator(old.services,old.sessions,old.context_v8)
         yield
 app.router.lifespan_context = lifespan
@@ -217,9 +358,10 @@ app.router.routes.insert(0,Route('/api/runtime/images/{request_id}/{unit_id}',im
 
 # An actual browser credential is required on ALL paths before exposing the
 # local POC through any tunnel. Service ports remain loopback-only.
-password=os.environ['ASKLY_UI_PASSWORD']
-if len(password)<12:
-    raise RuntimeError('UI password must be at least 12 characters')
+demo_no_auth = os.getenv('ASKLY_DEMO_NO_AUTH', '0') == '1'
+password = os.getenv('ASKLY_UI_PASSWORD', '')
+if not demo_no_auth and len(password) < 12:
+    raise RuntimeError('Set ASKLY_UI_PASSWORD (at least 12 characters), or ASKLY_DEMO_NO_AUTH=1 for local testing only')
 expected=base64.b64encode(('askly:'+password).encode()).decode()
 class ProtectedApp:
     def __init__(self,inner):
@@ -241,4 +383,5 @@ class ProtectedApp:
             await self.inner(scope,receive,no_cache)
         else:
             await self.inner(scope,receive,send)
-# app=ProtectedApp(app)
+if not demo_no_auth:
+    app = ProtectedApp(app)

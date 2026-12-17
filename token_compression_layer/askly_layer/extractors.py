@@ -197,6 +197,8 @@ class DocumentExtractor:
             tree.warnings.append(f'{title}: OCR rejected low-confidence text '
                                  f'(median {result.confidence:.0f}/100); image preserved for vision')
         else:
+            if getattr(result, 'low_confidence_ratio', 0) > .20:
+                tree.warnings.append(f'{title}: many OCR words have low confidence; verify against original image')
             if result.possible_code:
                 tree.warnings.append(f'{title}: OCR may contain code or commands; '
                                      'spacing/syntax unverified, use original image as authority')
@@ -266,7 +268,8 @@ class DocumentExtractor:
                         try:
                             import pytesseract
                             from PIL import Image
-                            pix = page.get_pixmap(matrix=fitz.Matrix(1.5,1.5), colorspace=fitz.csRGB, alpha=False)
+                            scale = min(2.5, (8_000_000 / max(1, page.rect.width * page.rect.height)) ** 0.5)
+                            pix = page.get_pixmap(matrix=fitz.Matrix(scale,scale), colorspace=fitz.csRGB, alpha=False)
                             # Avoid a PNG encode/decode for a raster that is already RGB.
                             pixels = pix.samples
                             image = Image.frombytes('RGB', (pix.width,pix.height), pixels)

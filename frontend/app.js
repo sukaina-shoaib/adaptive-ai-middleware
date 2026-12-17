@@ -34,5 +34,133 @@ class ChatApp {
   async openChat(id){if(this.busy)return;try{const chat=await this.historyRequest('/'+id);this.reset();this.chatId=id;this.title=chat.title;this.messages=chat.messages;$('chat').replaceChildren();for(const m of this.messages)this.message(m.text,m.user,false);this.renderHistory();this.notice('Saved conversation opened. New prompts start a new pipeline request.');}catch(e){this.notice(e.message);}}
   reset(){if(this.busy)return;this.chatId=null;this.title='New chat';this.messages=[];this.session=null;this.request=null;this.stage='idle';this.files=[];this.renderFiles();this.welcome();$('prompt').value='';$('status').textContent='Ready';this.notice('Up to 5 attachments · 200 MiB combined');document.body.classList.remove('sidebar-open');this.renderHistory();}
 }
+
+const oldHandle = ChatApp.prototype.handle;
+ChatApp.prototype.handle = function(data) {
+  if (data.status !== 'completed' && data.status !== 'partial') {
+    oldHandle.call(this,data);
+    if (data.context_status==='clarify') this.notice('V8 requires clarification.');
+    return;
+  }
+  this.lastData=data; this.stage='idle';
+  $('status').textContent=data.status==='completed'?'Response complete':'Partial response';
+  const display = data.askly_pipeline_display || {};
+  const stats = data.compression_metrics || [];
+  const b = stats.reduce((n,m)=>n+Number(m.before||0),0);
+  const a = stats.reduce((n,m)=>n+Number(m.after||0),0);
+  function panel(title, units, extra) {
+    const box=document.createElement('section');
+    box.style.cssText='border:1px solid #94a3b8;border-radius:12px;padding:16px;margin:12px 0;';
+    const h=document.createElement('h3'); h.textContent=title; box.append(h);
+    if(extra){const p=document.createElement('p');p.textContent=extra;box.append(p);}
+    for(const u of units||[]){const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';pre.textContent=(u.id||'')+'\n'+u.prompt;box.append(pre);}
+    $('chat').append(box);
+  }
+  panel('Prompt Optimization',display.optimized);
+  const byteCount = units => (units||[]).reduce((n,u)=>n+new TextEncoder().encode(u.prompt||'').length,0);
+  const bb=stats.reduce((n,m)=>n+Number(m.before_bytes||0),0), ab=stats.reduce((n,m)=>n+Number(m.after_bytes||0),0);
+  panel('Token Compression (SDTC)',display.compressed,stats.length ? `${b} → ${a} tokens | Prompt: ${stats.reduce((n,m)=>n+Number(m.prompt_before||0),0)} → ${stats.reduce((n,m)=>n+Number(m.prompt_after||0),0)} | Source: ${stats.reduce((n,m)=>n+Number(m.source_before||0),0)} → ${stats.reduce((n,m)=>n+Number(m.source_after||0),0)} | Reduction: ${b?((b-a)*100/b).toFixed(2):'0'}% | Combined prompt and source bytes (UTF-8): ${bb} → ${ab} bytes | Byte reduction: ${bb?((bb-ab)*100/bb).toFixed(2):'0'}%` : 'Metrics unavailable');
+  // ASKLY_ANALYTICS_V99: persist actual per-request diagnostics with chat history.
+  if (stats.length) {
+    const pct=(x,y)=>x>0?((x-y)*100/x).toFixed(2)+'%':'N/A';
+    const total=(key)=>stats.reduce((n,m)=>n+Number(m[key]||0),0);
+    const lines=[
+      'Compression analytics',
+      'Combined tokens: '+b+' → '+a+' | Saved: '+(b-a)+' | Reduction: '+pct(b,a),
+      'Prompt: '+total('prompt_before')+' → '+total('prompt_after')+' tokens',
+      'Document / context: '+total('source_before')+' → '+total('source_after')+' tokens',
+      'UTF-8 bytes: '+bb+' → '+ab+' | Reduction: '+pct(bb,ab),
+      'AST/ADT savings (standalone text): '+total('ast_adt_tokens_saved')+' tokens',
+      'Semantic sentence savings: '+total('semantic_tokens_saved')+' tokens',
+      'Reversible ADT reference savings: '+total('adt_reference_tokens_saved')+' tokens',
+      'Layout-only savings: '+total('layout_tokens_saved')+' tokens',
+      'Content savings (prompt + sources): '+total('content_tokens_saved')+' tokens',
+      'Serialization boundary delta: '+total('serialization_boundary_delta')+' tokens',
+      'JSON envelope savings: '+total('envelope_tokens_saved')+' tokens (not document compression)',
+      'Token counter: '+[...new Set(stats.map(m=>m.tokenizer||'unspecified'))].join(', ')+' (not provider billing)'
+    ];
+    const auditLine=(label,x)=>{
+      if(!x)return;
+      lines.push(label+': '+(x.before??'—')+' → '+(x.after??'—')+' tokens | '+(x.method||'original')+' | '+(x.neural_status||'not available'));
+      lines.push('AST nodes: '+(x.ast_nodes||0)+' | Candidates: '+(x.candidate_pairs||0)+' | MiniLM embedded: '+(x.embedded_nodes||0)+' | NLI pairs: '+(x.pairs_checked||0)+' | ADT groups: '+(x.adt_groups||0)+' | ADT saved: '+(x.adt_tokens_saved||0));
+      if(x.ast_sections!==undefined)lines.push('AST structure: '+x.ast_sections+' sections | '+x.ast_blocks+' blocks | '+x.ast_sentences+' sentences | '+x.ast_words+' word leaves');
+      if(x.heading_layout_edits)lines.push('Heading spacing normalized: '+x.heading_layout_edits+' headings (layout only)');
+      const rejects=Object.entries(x.rejection_counts||{}).filter(([,v])=>v>0);
+      if(rejects.length)lines.push('Rejected: '+rejects.map(([k,v])=>k+': '+v).join(', '));
+      if(x.original_sdtc_candidate)lines.push('Original SDTC candidate: '+x.original_sdtc_candidate.method+' | '+x.original_sdtc_candidate.tokens+' tokens | Verified: '+x.original_sdtc_candidate.verified);
+      if(x.original_sdtc_error)lines.push('Original SDTC candidate unavailable: '+x.original_sdtc_error);
+      if(x.phrase_candidate)lines.push('Exact phrase candidates: '+x.phrase_candidate.status+' | Groups: '+x.phrase_candidate.groups+' | Occurrences: '+x.phrase_candidate.occurrences+' | Roundtrip selected: '+Boolean(x.exact_roundtrip));
+      if(x.error_type)lines.push('Fallback reason: '+x.error_type);
+      if(x.scoped_candidate_audit)lines.push('Scoped semantic route: '+x.scoped_candidate_audit.neural_status+' (candidate comparison)');
+    };
+    for(const m of stats){
+      auditLine(m.unit_id+' prompt',m.prompt_audit);
+      for(const [id,x] of Object.entries(m.source_audit||{}))auditLine('Source '+id.slice(0,8),x);
+      if(m.packet_rollback)lines.push('Packet rolled back: candidate increased cost.');
+    }
+    this.message(lines.join('\n'));
+  }
+
+  if (data.final_response) {
+    const answer=this.message(data.final_response); answer.replaceChildren();
+    const chunks=data.final_response.split(/(```[\s\S]*?```)/g);
+    for(const chunk of chunks){
+      if(chunk.startsWith('```')){const pre=document.createElement('pre');const code=document.createElement('code');code.textContent=chunk.replace(/^```[^\n]*\n?/,'').replace(/```$/,'');pre.style.whiteSpace='pre-wrap';pre.append(code);answer.append(pre);continue;}
+      for(const line of chunk.split('\n')){const match=line.match(/^(#{1,6})\s+(.*)$/);const el=document.createElement(match?'h'+match[1].length:'div');const text=match?match[2]:line;for(const part of text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g)){if(part.startsWith('**')&&part.endsWith('**')){const strong=document.createElement('strong');strong.textContent=part.slice(2,-2);el.append(strong);}else if(part.startsWith('`')&&part.endsWith('`')){const code=document.createElement('code');code.textContent=part.slice(1,-1);el.append(code);}else el.append(document.createTextNode(part));}answer.append(el);}
+    }
+  }
+  for (const item of (data.images||[])) {
+    const panel=this.message('Generated image: '+item.unit_id);
+    const img=document.createElement('img'); img.src=item.url;
+    img.alt='Generated output'; img.style.maxWidth='100%'; panel.append(img);
+    const link=document.createElement('a');link.href=item.url;link.download='askly-image';link.textContent='Download image';panel.append(link);
+  }
+ $('chat').scrollTop=$('chat').scrollHeight;
+};
+
+// ASKLY_ATTACHMENT_UI_V2
+const originalBind = ChatApp.prototype.bind;
+ChatApp.prototype.bind = function(){
+  originalBind.call(this);
+  const upload=$('upload'), composer=$('composer');
+  const label=upload.closest('label');
+  if(label){
+    label.tabIndex=0; label.setAttribute('role','button');
+    label.setAttribute('aria-label','Attach files');
+    label.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();upload.click();}};
+  }
+  upload.onchange=e=>{const files=Array.from(e.target.files||[]);if(files.length)this.addFiles(files);upload.value='';};
+  document.addEventListener('dragover',e=>{if(Array.from(e.dataTransfer?.types||[]).includes('Files'))e.preventDefault();});
+  document.addEventListener('drop',e=>{const files=Array.from(e.dataTransfer?.files||[]);if(files.length){e.preventDefault();if(!this.busy)this.addFiles(files);}});
+  composer.addEventListener('paste',e=>{
+    if(this.busy || this.stage==='selection') return;
+    const files=Array.from(e.clipboardData?.files||[]);
+    if(files.length){e.preventDefault();this.addFiles(files);return;}
+    const text=e.clipboardData?.getData('text/plain')||'';
+    if(text.length>=2000){
+      e.preventDefault();
+      this.addFiles([new File([text],'pasted-text-'+Date.now()+'.txt',{type:'text/plain'})]);
+    }
+  });
+};
+const originalAddFiles=ChatApp.prototype.addFiles;
+ChatApp.prototype.addFiles=function(files){
+  if(this.busy||this.stage==='selection'){this.notice('Finish the current request before adding more files.');return;}
+  const before=this.files.length;
+  originalAddFiles.call(this,files);
+  if(this.files.length>before)this.notice(`${this.files.length} file(s) attached. Add a prompt and press Send.`);
+};
+ChatApp.prototype.renderFiles=function(){
+  $('files').replaceChildren();
+  this.files.forEach((f,i)=>{
+    const chip=document.createElement('span');chip.className='chip';
+    const size=f.size>=1048576?` (${(f.size/1048576).toFixed(2)} MB)`:f.size>=1024?` (${(f.size/1024).toFixed(2)} KB)`:'';
+    chip.textContent=`${f.name} · ${f.size.toLocaleString()} bytes${size}`;
+    const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','Remove '+f.name);
+    b.onclick=()=>{this.files.splice(i,1);this.renderFiles();};chip.append(b);$('files').append(chip);
+  });
+};
+
 new ChatApp();
+
 
