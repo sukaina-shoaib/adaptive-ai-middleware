@@ -301,3 +301,68 @@ async def extract_context(file:UploadFile=File(...)):
         raise HTTPException(400,detail=str(exc)) from exc
     finally:
         await file.close()
+
+
+@app.post("/v1/internal/semantic-similarity")
+def semantic_similarity(payload: dict):
+
+    import numpy as np
+    from fastapi import HTTPException
+    from .neural_factoring import _models
+
+    query = payload.get("query")
+    candidates = payload.get("candidates")
+
+    if (
+        not isinstance(query, str)
+        or not query.strip()
+        or len(query) > 2000
+        or not isinstance(candidates, list)
+        or not 1 <= len(candidates) <= 32
+        or any(
+            not isinstance(item, str)
+            or not item.strip()
+            or len(item) > 2000
+            for item in candidates
+        )
+    ):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid semantic comparison request"
+        )
+
+    try:
+
+        mini, _ = _models()
+
+        vectors = np.asarray(
+            mini.encode(
+                [query] + candidates,
+                normalize_embeddings=True
+            )
+        )
+
+        if (
+            vectors.ndim != 2
+            or len(vectors) != len(candidates) + 1
+            or not np.isfinite(vectors).all()
+        ):
+            raise ValueError("Invalid embeddings")
+
+        scores = np.clip(
+            vectors[1:] @ vectors[0],
+            -1.0,
+            1.0
+        )
+
+        return {
+            "model": "all-MiniLM-L6-v2",
+            "scores": scores.tolist()
+        }
+
+    except Exception:
+
+        raise HTTPException(
+            status_code=503,
+            detail="Semantic model unavailable"
+        )

@@ -276,7 +276,7 @@ ChatApp.prototype.handle = function(data) {
   const metrics=[
     ['Combined tokens',b,a],
     ['Prompt tokens',sum('prompt_before'),sum('prompt_after')],
-    ['Document / context tokens',sum('source_before'),sum('source_after')],
+    ['Document tokens',sum('document_before'),sum('document_after')],['Conversation context tokens',sum('context_before'),sum('context_after')],['Unclassified source tokens',sum('unknown_source_before'),sum('unknown_source_after')],['Serialization overhead',sum('overhead_before'),sum('overhead_after')],
     ['UTF-8 bytes',sum('before_bytes'),sum('after_bytes')]
   ];
   const elem=(tag,cls,text)=>{

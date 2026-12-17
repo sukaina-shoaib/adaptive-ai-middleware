@@ -1,66 +1,455 @@
-# ASKLY_V107_STANDALONE_CONTEXT
-# Narrow gateway-only correction. Frozen V8 and attachment ingestion stay intact.
-import re
 
-_EXTERNAL_SOURCE_V107 = re.compile(
-    r"\b(?:above|below|earlier|previous|prior|last|original|same|attached|uploaded|provided|aforementioned)\s+"
-    r"(?:(?:\w+)\s+){0,2}(?:answer|response|message|chat|conversation|prompt|document|file|pdf|image|slide|presentation|attachment|source|text|notes|code|example|report)\b"
-    r"|\b(?:this|that|these|those|the)\s+(?:uploaded\s+|attached\s+)?"
-    r"(?:pdf|document|attachment|file|image|slide|presentation|report|notes|answer|response|previous answer|earlier answer)\b"
-    r"|\b(?:i|we|you)\s+(?:uploaded|attached|provided|sent|shared|mentioned|discussed|said|wrote)\b"
-    r"|\b(?:as before|as above|from above|from earlier|continue where|same as before|what did i ask|what did you say)\b"
-    r"|\b(?:\w[\w.-]*)\.(?:pdf|docx?|pptx?|xlsx?|txt|png|jpe?g|webp|csv)\b",
+import re
+import os
+import json
+import urllib.request
+
+from functools import lru_cache
+
+
+EXTERNAL_REFERENCE = re.compile(
+    r"\b(?:previous|earlier|above|aforementioned|attached)\b"
+    r"|\b(?:i|we|you)\s+(?:uploaded|attached|sent|shared|provided)\b"
+    r"|\b(?:this|that|the|my|your)\s+"
+    r"(?:uploaded\s+|attached\s+)?"
+    r"(?:pdf|document|file|report|presentation|image|answer|response)\b"
+    r"|\b\w+\.(?:pdf|docx?|pptx?|xlsx?|txt|png|jpe?g)\b",
     re.IGNORECASE
 )
 
-def standalone_opening_v107(doc, first):
-    """An explicitly introduced action/object with a lexical topic complement."""
-    roots=[t for t in doc if t.dep_=="ROOT" and t.i>=first.start and t.i<first.end]
-    if len(roots)!=1 or roots[0].pos_!="VERB":return False
-    root=roots[0]
-    for obj in root.children:
-        if obj.dep_ not in {"obj","dobj","attr","oprd"} or obj.pos_ not in {"NOUN","PROPN"}:continue
-        # A pronoun or demonstrative object is not a newly introduced topic.
-        if any(t.dep_ in {"det","poss"} and (t.tag_ in {"PRP$","DT"} and t.lemma_.lower() in {"this","that","these","those","it","my","your","our","their"})
-               for t in obj.children):continue
-        # A noun complement or compound provides concrete topic evidence.
-        nouns=[t for t in obj.subtree if t.pos_ in {"NOUN","PROPN"} and first.start<=t.i<first.end]
-        if len(nouns)>=2:return True
-    return False
+
+@lru_cache(maxsize=256)
+def semantic_scores(query, candidates):
+
+    url = os.environ.get(
+        "ASKLY_SEMANTIC_URL",
+        "http://127.0.0.1:8002/v1/internal/semantic-similarity"
+    )
+
+    request = urllib.request.Request(
+        url,
+        data=json.dumps({
+            "query": query,
+            "candidates": list(candidates)
+        }).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST"
+    )
+
+    with urllib.request.urlopen(
+        request, timeout=120
+    ) as response:
+
+        result = json.loads(response.read())
+
+    scores = result["scores"]
+
+    if len(scores) != len(candidates):
+        raise ValueError("Invalid semantic response")
+
+    return tuple(float(score) for score in scores)
+
+
+class ReferenceResolver:
+
+    def __init__(self, models):
+        self.models = models
+
+    def noun_candidates(self, doc, position):
+
+        return [
+            token for token in doc
+            if token.i < position
+            and token.pos_ in {"NOUN", "PROPN"}
+            and token.dep_ not in {"compound", "amod"}
+        ]
+
+    def resolve_pronoun(self, token, doc):
+
+        candidates = self.noun_candidates(doc, token.i)
+
+        if not candidates:
+            return False
+
+        number = token.morph.get("Number")
+
+        if not number:
+            return False
+
+        for candidate in reversed(candidates):
+
+            candidate_number = candidate.morph.get("Number")
+
+            if set(number).intersection(candidate_number):
+                return True
+
+            coordinated = [
+                child for child in candidate.children
+                if child.dep_ == "conj"
+                and child.pos_ in {"NOUN", "PROPN"}
+            ]
+
+            if coordinated and "Plur" in number:
+                return True
+
+        return False
+
+    def resolve_demonstrative(self, token, doc):
+
+        target = token.head
+
+        candidates = self.noun_candidates(
+            doc, token.sent.start
+        )
+
+        if not candidates:
+            return False
+
+        for candidate in candidates:
+
+            if candidate.lemma_.lower() == target.lemma_.lower():
+                return True
+
+        earlier_sentences = [
+            sentence for sentence in doc.sents
+            if sentence.end <= token.sent.start
+        ][-3:]
+
+        phrases = []
+
+        for sentence in reversed(earlier_sentences):
+
+            phrases.append(sentence.text.strip())
+
+            for chunk in doc.noun_chunks:
+
+                if (
+                    chunk.start >= sentence.start
+                    and chunk.end <= sentence.end
+                ):
+                    phrases.append(chunk.text.strip())
+
+        phrases = tuple(dict.fromkeys(
+            phrase for phrase in phrases if phrase
+        ))[:32]
+
+        if not phrases:
+            return False
+
+        try:
+
+            noun_scores = semantic_scores(
+                target.text, phrases
+            )
+
+            sentence_scores = semantic_scores(
+                token.sent.text, phrases
+            )
+
+        except Exception as error:
+
+            print("SEMANTIC SERVICE UNAVAILABLE:", error)
+            return False
+
+        ranked = sorted(
+            [
+                (
+                    phrase,
+                    0.7 * noun + 0.3 * context,
+                    noun,
+                    context
+                )
+                for phrase, noun, context in zip(
+                    phrases,
+                    noun_scores,
+                    sentence_scores
+                )
+            ],
+            key=lambda item: item[1],
+            reverse=True
+        )
+
+        best_phrase, score, noun, context = ranked[0]
+
+        accepted = (
+            score >= 0.30
+            and noun >= 0.25
+            and context >= 0.20
+        )
+
+        print(
+            "REFERENCE:", target.text,
+            "| Antecedent:", best_phrase,
+            "| Score:", round(score, 4),
+            "| Accepted:", accepted
+        )
+
+        return accepted
+
+    def introductory_statement(self, sentence):
+
+        root = sentence.root
+
+        subject = next(
+            (
+                child for child in root.children
+                if child.dep_ in {"nsubj", "nsubjpass"}
+            ),
+            None
+        )
+
+        if subject is None:
+            return False
+
+        if not (
+            subject.pos_ == "PRON"
+            and "1" in subject.morph.get("Person")
+            and root.pos_ in {"VERB", "AUX"}
+        ):
+            return False
+
+        if EXTERNAL_REFERENCE.search(sentence.text):
+            return False
+
+        content = [
+            token for token in sentence
+            if token.pos_ in {"NOUN", "PROPN"}
+        ]
+
+        if not content:
+            return False
+
+        for token in sentence:
+
+            if (
+                token.tag_ in {"PRP", "PRP$"}
+                and "3" in token.morph.get("Person")
+            ):
+
+                if not self.resolve_pronoun(
+                    token, sentence.doc
+                ):
+                    return False
+
+        return True
+
+    def generic_document_description(self, doc):
+
+        artifacts = [
+            token for token in doc
+            if token.lemma_.lower() in {
+                "document", "file", "image",
+                "pdf", "presentation", "report"
+            }
+        ]
+
+        if not artifacts:
+            return False
+
+        for artifact in artifacts:
+
+            if any(
+                child.dep_ in {"det", "poss"}
+                and (
+                    child.tag_ == "PRP$"
+                    or child.lemma_.lower() in {
+                        "the", "this", "that",
+                        "these", "those"
+                    }
+                )
+                for child in artifact.children
+            ):
+                return False
+
+            governing_verb = next(
+                (
+                    ancestor
+                    for ancestor in artifact.ancestors
+                    if ancestor.pos_ == "VERB"
+                ),
+                None
+            )
+
+            if governing_verb is None:
+                return False
+
+            if not any(
+                child.dep_ in {"nsubj", "nsubjpass"}
+                for child in governing_verb.children
+            ):
+                return False
+
+        return True
+
+    def resolve(self, doc):
+
+        for token in doc:
+
+            if (
+                token.dep_ == "det"
+                and token.lemma_.lower() in {
+                    "this", "that", "these", "those"
+                }
+                and token.head.pos_ in {"NOUN", "PROPN"}
+            ):
+
+                if not self.resolve_demonstrative(token, doc):
+                    return False
+
+            elif (
+                token.tag_ in {"PRP", "PRP$"}
+                and "3" in token.morph.get("Person")
+            ):
+
+                if not self.resolve_pronoun(token, doc):
+                    return False
+
+        return True
+
 
 class StandaloneContextV107:
-    def __init__(self,selector,models):
-        self.selector=selector
-        self.models=models
 
-    def select(self,memory,prompt,reference_ids=None):
-        decision=self.selector.select(memory,prompt,reference_ids)
-        if reference_ids is not None or decision.get("status")!="clarify":
+    def __init__(self, selector, models):
+
+        self.selector = selector
+        self.models = models
+        self.resolver = ReferenceResolver(models)
+
+    def select(self, memory, prompt, reference_ids=None):
+
+        decision = self.selector.select(
+            memory, prompt, reference_ids
+        )
+
+        if reference_ids is not None:
             return decision
-        if decision.get("reason")!="No earlier reference available":
+
+        if decision.get("status") != "clarify":
             return decision
-        if not isinstance(prompt,str) or _EXTERNAL_SOURCE_V107.search(prompt):
+
+        if not isinstance(prompt, str):
             return decision
+
+        if EXTERNAL_REFERENCE.search(prompt):
+            return decision
+
         try:
-            doc=self.models.library.parse(prompt)
-            sentences=list(doc.sents)
-            if len(sentences)<2:return decision
-            first=sentences[0]
-            from context_manager_v8 import ConversationMemory
-            # Reuse V8 to test the opening sentence without retrieving history.
-            empty=ConversationMemory(self.models,"standalone-opening-v107")
-            opening=self.selector.select(empty,first.text)
-            if opening.get("status")!="independent" and not standalone_opening_v107(doc,first):
+
+            doc = self.models.library.parse(prompt)
+
+            sentences = list(doc.sents)
+
+            if not sentences:
                 return decision
-            # The first sentence introduces a task, and present references are
-            # not external source pointers. No history or document is injected.
-            return dict(decision,status="independent",selected=[],payload=[],context_tokens=0,
-                        reason="Self-contained task with internal references",
-                        hybrid_rule="standalone_context_v107")
-        except Exception:
+
+            from context_manager_v8 import ConversationMemory
+
+            empty = ConversationMemory(
+                self.models,
+                "candidate-e-analysis"
+            )
+
+            has_independent_task = False
+
+            for sentence in sentences:
+
+                local = self.selector.select(
+                    empty, sentence.text
+                )
+
+                if local.get("status") == "independent":
+
+                    has_independent_task = True
+                    continue
+
+                if self.resolver.generic_document_description(
+                    sentence
+                ):
+
+                    has_independent_task = True
+                    continue
+
+                if self.resolver.introductory_statement(
+                    sentence
+                ):
+                    continue
+
+                analysis = local.get("analysis", {})
+
+                if (
+                    analysis.get("retrospective")
+                    or analysis.get("doc_ref")
+                ):
+                    return decision
+
+                if local.get("reason") != (
+                    "No earlier reference available"
+                ):
+                    return decision
+
+                references = [
+                    token for token in sentence
+                    if (
+                        token.tag_ in {"PRP", "PRP$"}
+                        and "3" in token.morph.get("Person")
+                    )
+                    or (
+                        token.dep_ == "det"
+                        and token.lemma_.lower() in {
+                            "this", "that", "these", "those"
+                        }
+                    )
+                ]
+
+                if not references:
+                    return decision
+
+                for token in references:
+
+                    if token.dep_ == "det":
+
+                        if not self.resolver.resolve_demonstrative(
+                            token, doc
+                        ):
+                            return decision
+
+                    else:
+
+                        if not self.resolver.resolve_pronoun(
+                            token, doc
+                        ):
+                            return decision
+
+            if not has_independent_task:
+                return decision
+
+            return dict(
+                decision,
+                status="independent",
+                selected=[],
+                payload=[],
+                context_tokens=0,
+                reason="Self-contained request with resolved internal references",
+                hybrid_rule="candidate_e"
+            )
+
+        except Exception as error:
+
+            print("CANDIDATE E FALLBACK:", repr(error))
+
             return decision
+
 
 def install_standalone_context_v107(coordinator):
-    if not isinstance(coordinator.selector,StandaloneContextV107):
-        coordinator.selector=StandaloneContextV107(coordinator.selector,coordinator.models)
+
+    if not isinstance(
+        coordinator.selector,
+        StandaloneContextV107
+    ):
+
+        coordinator.selector = StandaloneContextV107(
+            coordinator.selector,
+            coordinator.models
+        )
+
     return coordinator

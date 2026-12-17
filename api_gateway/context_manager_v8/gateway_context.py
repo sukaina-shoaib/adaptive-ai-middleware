@@ -93,6 +93,14 @@ class ContextCoordinator:
             if missing:
                 decision = dict(status='clarify',selected=[],payload=[],context_tokens=0,
                     reason='Cannot read ' + ', '.join(missing) + '. Please upload an extractable text version.')
+            source_types = {
+                row[0]: row[1] for row in rows
+            }
+            decision["source_types"] = {
+                key: source_types[key]
+                for key in decision.get("selected", [])
+                if key in source_types
+            }
             return decision
 
     def record_final_response(self,c,response):
