@@ -1,9 +1,33 @@
 import os
 import base64
 import httpx
+import asyncio
 
 class ModelAdapters:
     async def generate(self, route, prompt):
+        models=[route['model']]
+        fallback=os.getenv('ASKLY_GEMINI_FALLBACK','gemini-2.5-flash')
+        if route['provider']=='gemini' and fallback and fallback not in models:
+            models.append(fallback)
+        if route['provider']=='gemini':
+            for model in ('gemini-flash-lite-latest',):
+                if model not in models:
+                    models.append(model)
+        for index, model in enumerate(models):
+            for attempt in range(2):
+                try:
+                    result=await self._generate_once({**route,'model':model},prompt)
+                    result['actual_model']=model
+                    return result
+                except httpx.HTTPStatusError as error:
+                    if error.response.status_code==404 and route['provider']=='gemini':
+                        if index==len(models)-1: raise
+                        break
+                    if error.response.status_code not in (429,500,502,503,504): raise
+                    if attempt==0: await asyncio.sleep(2)
+                    elif index==len(models)-1: raise
+
+    async def _generate_once(self, route, prompt):
         provider, model = route['provider'], route['model']
         async with httpx.AsyncClient(timeout=120) as client:
             if provider == 'groq':

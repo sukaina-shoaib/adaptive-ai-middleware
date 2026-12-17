@@ -15,6 +15,8 @@ class OCRReading:
     accepted: bool
     possible_code: bool
     word_count: int
+    low_confidence_ratio: float = 0.0
+    strong_word_count: int = 0
 
 
 def _read_image(image, *, fast: bool=False, psm: int=3) -> OCRReading:
@@ -85,28 +87,38 @@ def _read_image(image, *, fast: bool=False, psm: int=3) -> OCRReading:
     accepted = score >= 60 and (len(valid_confidences) < 4 or sum(c < 35 for c in valid_confidences) / len(valid_confidences) <= 0.5)
     import re
     possible_code = bool(re.search(r'\b(def|class|return|import|function|const|let|if|sudo|mysql>)\b|[{};]', text))
-    return OCRReading(text, round(score, 1), accepted, possible_code, len(valid_confidences))
+    low = sum(c < 55 for c in valid_confidences) / len(valid_confidences)
+    strong = sum(c >= 75 for c in valid_confidences)
+    return OCRReading(text, round(score, 1), accepted, possible_code,
+                      len(valid_confidences), round(low, 3), strong)
 
 
 def read_image(image, *, fast=False):
+    """Try bounded alternative layouts and contrast; keep complete OCR readings."""
+    from PIL import ImageOps, ImageFilter
     primary = _read_image(image, fast=fast)
-    if (primary.accepted and primary.confidence >= 90) or image.width*image.height > 4_000_000:
+    if (primary.accepted and primary.confidence >= 90
+            and primary.low_confidence_ratio <= .10):
         return primary
-    # Retry sparse text layout on failed recognition; retain original image.
-    try:
-        alternate = _read_image(image, fast=fast, psm=11)
-        if (alternate.accepted and alternate.word_count >= max(2, primary.word_count * 0.9)
-                and (not primary.accepted or alternate.confidence >= primary.confidence + 3)):
-            return alternate
-    except Exception:
-        pass
-    if not primary.accepted or primary.confidence < 80:
+    if image.width * image.height > 8_000_000:
+        return primary  # Avoid an expensive retry on huge images.
+    best = primary
+    # Do not delete low-confidence words or merge guesses from different passes.
+    # A replacement pass must retain coverage and improve measured quality.
+    attempts = [(image, 11)]
+    enhanced = ImageOps.autocontrast(ImageOps.grayscale(image), cutoff=1)
+    attempts.append((enhanced.filter(ImageFilter.SHARPEN), 6))
+    for frame, psm in attempts:
         try:
-            from PIL import ImageOps
-            enhanced = ImageOps.autocontrast(ImageOps.grayscale(image))
-            alternative = _read_image(enhanced, fast=fast, psm=6)
-            if alternative.accepted and alternative.word_count >= max(2, primary.word_count * .9) and (not primary.accepted or alternative.confidence >= primary.confidence + 3):
-                return alternative
+            alternate = _read_image(frame, fast=fast, psm=psm)
+            coverage = alternate.word_count >= max(2, primary.word_count * .90)
+            higher_quality = (
+                alternate.strong_word_count >= best.strong_word_count and
+                (alternate.confidence >= best.confidence + 3
+                 or alternate.low_confidence_ratio <= best.low_confidence_ratio - .10)
+            )
+            if alternate.accepted and coverage and (not best.accepted or higher_quality):
+                best = alternate
         except Exception:
-            pass
-    return primary
+            continue
+    return best

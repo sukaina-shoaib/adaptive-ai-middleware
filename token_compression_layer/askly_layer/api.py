@@ -269,3 +269,35 @@ async def compress_batch(request_id: str = Form(...), files: list[UploadFile] = 
     finally:
         for file in files:
             await file.close()
+
+
+# ASKLY_V100_EXTRACT
+@app.post("/v1/extract/context")
+async def extract_context(file:UploadFile=File(...)):
+    from .service import DocumentToMarkdown
+    from .extractors import MAX_FILE_SIZE
+    try:
+        data=await file.read(MAX_FILE_SIZE+1)
+        if not data or len(data)>MAX_FILE_SIZE:
+            raise ValueError("Empty file or file exceeds 50 MiB")
+        converter=DocumentToMarkdown(ocr=True,ocr_workers=fast_service.ocr_workers)
+        name=Path(file.filename or "upload.txt").name
+        if Path(name).suffix.lower() in {".pptx",".docx",".xlsx"}:
+            from zipfile import ZipFile
+            from io import BytesIO
+            with ZipFile(BytesIO(data)) as archive:
+                if sum(item.file_size for item in archive.infolist())>200*1024**2:
+                    raise ValueError("Expanded office document exceeds 200 MiB")
+        try:
+            result=await run_in_threadpool(converter.convert,name,data)
+        except Exception:
+            if Path(name).suffix.lower()!=".pptx":
+                raise
+            native=DocumentToMarkdown(ocr=False)
+            result=await run_in_threadpool(native.convert,name,data)
+            result.warnings.append("PPTX OCR failed; native slide text, tables and notes recovered. Visual text may be missing.")
+        return {"text":result.markdown,"warnings":result.warnings}
+    except ValueError as exc:
+        raise HTTPException(400,detail=str(exc)) from exc
+    finally:
+        await file.close()

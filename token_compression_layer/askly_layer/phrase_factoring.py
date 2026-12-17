@@ -148,7 +148,7 @@ def _label_pool(tokenizer_name, extended):
 
 def factor_phrases(markdown: str, counter: TokenCounter | None = None, *,
                    max_groups: int = 240, max_candidates: int = 6000,
-                   max_words: int = 120_000) -> PhraseResult:
+                   max_words: int = 120_000, spans_override=None) -> PhraseResult:
     """Select nonoverlapping repeated spans by estimated gain, then exact BPE.
 
     Work is bounded by candidate and group budgets. No quadratic pairwise neural
@@ -163,7 +163,7 @@ def factor_phrases(markdown: str, counter: TokenCounter | None = None, *,
     marker = _marker(markdown)
     if not marker or markdown.startswith(ALPHA_PREFIX) or any(markdown.startswith(PREFIX.format(marker=m)) for m in MARKERS):
         return fallback("marker_collision")
-    spans = literal_spans(markdown)
+    spans = literal_spans(markdown) if spans_override is None else list(spans_override)
     # Avoid large allocations for adversarial documents. Canonical still routes.
     segments = []
     word_total = 0

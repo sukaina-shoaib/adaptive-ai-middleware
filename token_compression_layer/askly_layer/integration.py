@@ -53,27 +53,15 @@ class PacketCompressionService:
             ids.add(unit['unit_id'])
         output=deepcopy(packet)
         def compress_unit(original):
-            started_unit=perf_counter()
-            counter=TokenCounter()
-            text=original['prompt']
-            candidate=text
-            status='unchanged'
-            try:
-                job=self.compressor.compress_prompt(text)
-                proposed=job.model_ready()
-                if (original.get('atomic') is False or self.exact_duplicate_only(text,proposed)) and proposed.strip() and counter.count(proposed)<counter.count(text):
-                    candidate=proposed
-                    status='compressed'
-            except Exception:
-                # Fail closed: a failed unit retains its original instruction.
-                status='fallback_original'
-            return candidate, {'unit_id':original['unit_id'],'before':counter.count(text),'after':counter.count(candidate),'atomic_preserved':original.get('atomic') is not False,'status':status,'elapsed_seconds':round(perf_counter()-started_unit,6)}
+            from .packet_ast_v99 import compress_unit as compress_v100
+            return compress_v100(original,self.compressor)
         # Shared bounded worker pool across all packets; map preserves input order.
         # Dependencies describe downstream execution, not independent compression.
         results=list(POOL.map(compress_unit,units))
         metrics=[]
         for target,(candidate,metric) in zip(output['compression_units'],results):
             target['prompt']=candidate
+            target.pop('source_material',None)
             metrics.append(metric)
         identifier='packet_'+uuid4().hex
         self.repository.save(identifier,'packet','compression_input.json',json.dumps(packet,ensure_ascii=False).encode(),json.dumps(output,ensure_ascii=False).encode(),metrics)
