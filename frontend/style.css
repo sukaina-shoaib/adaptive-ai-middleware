@@ -1,29 +1,939 @@
-/* Askly design tokens and responsive layout. */
-:root{color-scheme:light;--bg:#fff;--sidebar:#f8f5f5;--ink:#262126;--muted:#746a70;--line:#e8e1e4;--accent:#85052c;--on:#fff;--selected:#f6e9ee;--shadow:0 8px 32px #38202b0b}
-body.dark{color-scheme:dark;--bg:#201b1e;--sidebar:#292226;--ink:#f5eef1;--muted:#b9aab2;--line:#453940;--accent:#ed9ab4;--on:#321522;--selected:#422b36;--shadow:none}
-*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-columns:260px minmax(0,1fr);font:15px/1.5 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
-button,input,textarea{font:inherit;color:inherit}button,.attach{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px}button:hover,.attach:hover{border-color:var(--accent)}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,.attach:focus-within{outline:2px solid var(--accent);outline-offset:2px}.primary{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:650}small{color:var(--muted)}
-aside{display:flex;flex-direction:column;gap:14px;padding:24px 16px;background:var(--sidebar);border-right:1px solid var(--line);min-height:0}.brand{font: bold 36px Georgia,serif;letter-spacing:-1.8px;padding:0 8px 12px;color:var(--accent)}.brand span{font:600 10px system-ui;letter-spacing:1px;margin-left:8px;vertical-align:middle;border:1px solid var(--line);border-radius:5px;padding:3px 5px}h4{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:12px 8px 0}nav{flex:1;overflow:auto;min-height:0}.history-row{display:flex;align-items:center;border-radius:9px;gap:2px;margin:3px 0}.history-row.active,.history-row:hover{background:var(--selected)}.history-row button{background:transparent;border:0;padding:9px;font-size:13px}.chat-open{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}.action{flex:none}footer{border-top:1px solid var(--line);padding:16px 6px 0;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#35966d;margin-right:5px}
-main{display:flex;flex-direction:column;min-width:0;min-height:0}header{height:66px;flex:none;display:flex;align-items:center;gap:12px;padding:0 28px;border-bottom:1px solid var(--line)}header strong{font-size:14px}header small{display:block;font-size:11px}#theme{margin-left:auto}#menu{display:none}#chat{flex:1;min-height:0;overflow:auto;padding:28px max(24px,calc((100% - 820px)/2));scroll-behavior:smooth}#welcome{max-width:620px;margin:clamp(24px,10vh,100px) auto 20px;text-align:center}.welcome-mark{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 24px;border-radius:18px;background:var(--accent);color:var(--on);font:bold 35px Georgia,serif}h2{font:500 clamp(27px,3.3vw,42px)/1.2 Georgia,serif;letter-spacing:-.7px;margin:0 0 12px}#welcome p{color:var(--muted);margin:0 0 28px}.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.suggestions button{text-align:left;padding:16px;min-height:84px;box-shadow:var(--shadow);font-weight:550}.suggestions button::before{content:'\2197';display:block;color:var(--accent);font-size:19px;margin-bottom:5px}.message{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;margin:18px 0;padding:8px 0}.message:not(.user)::before{content:'Askly';display:block;font-weight:700;font-size:12px;color:var(--accent);margin-bottom:8px}.message.user{background:var(--selected);border-radius:18px 18px 4px 18px;padding:13px 18px;max-width:85%;width:fit-content;margin-left:auto}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 20px}.choice{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer}.choice:has(input:checked){background:var(--selected);border-color:var(--accent)}.choice small{display:block;font-size:12px}input[type=checkbox]{accent-color:var(--accent)}
-#composer{flex:none;padding:12px max(24px,calc((100% - 820px)/2)) max(14px,env(safe-area-inset-bottom));background:var(--bg)}.composer-inner{width:100%;border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:var(--shadow);background:var(--bg)}#prompt{display:block;width:100%;min-height:64px;max-height:180px;resize:vertical;border:0;background:transparent;padding:10px;outline:none}.tools{display:flex;align-items:center;gap:8px}.tools small{font-size:12px}.tools #send{margin-left:auto}.attach{display:inline-flex;align-items:center;justify-content:center;min-width:42px}.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12px;overflow-wrap:anywhere;max-width:100%}.chip button{padding:2px 6px}#files{display:flex;flex-wrap:wrap;gap:6px}#notice{display:block;text-align:center;font-size:11px;margin-top:9px;min-height:16px}#overlay{display:none}
-@media(max-width:900px){body{grid-template-columns:minmax(0,1fr)}aside{position:fixed;inset:0 auto 0 0;width:min(300px,85vw);z-index:5;transform:translateX(-100%);transition:transform .2s}body.sidebar-open aside{transform:translateX(0)}body.sidebar-open #overlay{display:block!important;position:fixed;inset:0;background:#0006;z-index:4}#menu{display:block}header{padding:0 16px}#chat{padding:20px max(16px,calc((100% - 720px)/2))}#composer{padding:10px max(12px,calc((100% - 720px)/2)) max(10px,env(safe-area-inset-bottom))}}
-@media(max-width:480px){header{height:58px}#welcome{margin:24px auto}.suggestions{gap:8px}.suggestions button{padding:12px;font-size:13px;min-height:72px}.tools small{display:none}.choices{grid-template-columns:1fr}.message.user{max-width:94%}button,.attach{min-height:42px}.chip button{min-height:28px}#prompt{min-height:54px}}
 
-/* Keep the welcome cards and composer in separate, non-overlapping rows. */
-body{overflow:hidden;grid-template-rows:minmax(0,1fr)}
-main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
-#chat{padding-top:18px;padding-bottom:18px;overscroll-behavior:contain}
-#chat:has(#welcome){display:flex;flex-direction:column}
-#welcome{width:100%;flex:none;margin:auto auto; padding:8px 0;max-width:620px}
-.welcome-mark{width:48px;height:48px;font-size:29px;margin-bottom:12px;border-radius:14px}
-#welcome h2{font-size:clamp(26px,3vw,38px);margin-bottom:8px}
-#welcome p{margin-bottom:16px}
-.suggestions{gap:9px}
-.suggestions button{min-height:48px;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:14px}
-.suggestions button::before{display:inline;margin:0;flex:none;font-size:16px}
-#composer{min-width:0;max-height:45dvh;overflow:auto;padding-top:8px}
-.composer-inner{padding:8px 10px}
-#prompt{min-height:48px;max-height:100px;resize:none;padding:8px}
-#notice{margin-top:5px}
-@media(max-height:650px){header{height:48px}#chat{padding-top:8px;padding-bottom:8px}.welcome-mark{width:36px;height:36px;font-size:23px;margin-bottom:7px}#welcome p{margin-bottom:9px}#welcome h2{font-size:26px}.suggestions button{min-height:42px;padding:7px 9px}}
-@media(max-width:480px){#welcome{margin:auto auto}.suggestions button{font-size:12px;min-height:46px}.tools{gap:6px}#composer{padding-top:6px}}
+/*
+ * Askly Frontend Stylesheet
+ *
+ * Controls the application appearance, layout,
+ * themes, conversation interface and responsive design.
+ */
+
+
+/* ==========================================
+   1. Light Theme
+   ========================================== */
+
+:root {
+    color-scheme: light;
+
+    --bg: #fff;
+    --sidebar: #f8f5f5;
+    --ink: #262126;
+    --muted: #746a70;
+    --line: #e8e1e4;
+    --accent: #85052c;
+    --on: #fff;
+    --selected: #f6e9ee;
+    --shadow: 0 8px 32px #38202b0b;
+}
+
+
+/* ==========================================
+   2. Dark Theme
+   ========================================== */
+
+body.dark {
+    color-scheme: dark;
+
+    --bg: #201b1e;
+    --sidebar: #292226;
+    --ink: #f5eef1;
+    --muted: #b9aab2;
+    --line: #453940;
+    --accent: #ed9ab4;
+    --on: #321522;
+    --selected: #422b36;
+    --shadow: none;
+}
+
+
+/* ==========================================
+   3. Global Application Layout
+   ========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    height: 100dvh;
+
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+
+    font: 15px/1.5 system-ui, -apple-system, sans-serif;
+
+    background: var(--bg);
+    color: var(--ink);
+}
+
+
+/* ==========================================
+   4. Buttons and Input Controls
+   ========================================== */
+
+button,
+input,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button,
+.attach {
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 10px 14px;
+}
+
+/* Highlight controls when hovered. */
+button:hover,
+.attach:hover {
+    border-color: var(--accent);
+}
+
+/* Disabled controls during processing. */
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* Keyboard accessibility. */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.attach:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Primary action buttons. */
+.primary {
+    background: var(--accent);
+    color: var(--on);
+    border-color: var(--accent);
+    font-weight: 650;
+}
+
+small {
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   5. Conversation Sidebar
+   ========================================== */
+
+aside {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    padding: 24px 16px;
+
+    background: var(--sidebar);
+    border-right: 1px solid var(--line);
+
+    min-height: 0;
+}
+
+/* Askly branding. */
+.brand {
+    font: bold 36px Georgia, serif;
+    letter-spacing: -1.8px;
+    padding: 0 8px 12px;
+    color: var(--accent);
+}
+
+.brand span {
+    font: 600 10px system-ui;
+    letter-spacing: 1px;
+
+    margin-left: 8px;
+    vertical-align: middle;
+
+    border: 1px solid var(--line);
+    border-radius: 5px;
+
+    padding: 3px 5px;
+}
+
+/* Conversation section heading. */
+h4 {
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+
+    color: var(--muted);
+
+    margin: 12px 8px 0;
+}
+
+/* Scrollable conversation history. */
+nav {
+    flex: 1;
+    overflow: auto;
+    min-height: 0;
+}
+
+
+/* ==========================================
+   6. Conversation History
+   ========================================== */
+
+.history-row {
+    display: flex;
+    align-items: center;
+
+    border-radius: 9px;
+
+    gap: 2px;
+    margin: 3px 0;
+}
+
+/* Highlight the active conversation. */
+.history-row.active,
+.history-row:hover {
+    background: var(--selected);
+}
+
+.history-row button {
+    background: transparent;
+    border: 0;
+    padding: 9px;
+    font-size: 13px;
+}
+
+/* Open conversation button. */
+.chat-open {
+    flex: 1;
+    min-width: 0;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    text-align: left;
+}
+
+/* Rename and delete controls. */
+.action {
+    flex: none;
+}
+
+
+/* ==========================================
+   7. Sidebar Footer
+   ========================================== */
+
+footer {
+    border-top: 1px solid var(--line);
+
+    padding: 16px 6px 0;
+
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Status indicator. */
+.dot {
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: #35966d;
+
+    margin-right: 5px;
+}
+
+
+/* ==========================================
+   8. Main Workspace and Header
+   ========================================== */
+
+main {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 0;
+}
+
+header {
+    height: 66px;
+    flex: none;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 28px;
+
+    border-bottom: 1px solid var(--line);
+}
+
+header strong {
+    font-size: 14px;
+}
+
+header small {
+    display: block;
+    font-size: 11px;
+}
+
+/* Theme switch button. */
+#theme {
+    margin-left: auto;
+}
+
+/* Sidebar menu is hidden on desktop. */
+#menu {
+    display: none;
+}
+
+
+/* ==========================================
+   9. Conversation Display Area
+   ========================================== */
+
+#chat {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+
+    padding: 28px max(24px, calc((100% - 820px) / 2));
+
+    scroll-behavior: smooth;
+}
+
+
+/* ==========================================
+   10. Welcome Screen
+   ========================================== */
+
+#welcome {
+    max-width: 620px;
+
+    margin: clamp(24px, 10vh, 100px) auto 20px;
+
+    text-align: center;
+}
+
+/* Askly welcome icon. */
+.welcome-mark {
+    display: grid;
+    place-items: center;
+
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 24px;
+
+    border-radius: 18px;
+
+    background: var(--accent);
+    color: var(--on);
+
+    font: bold 35px Georgia, serif;
+}
+
+/* Welcome heading. */
+h2 {
+    font: 500 clamp(27px, 3.3vw, 42px)/1.2 Georgia, serif;
+
+    letter-spacing: -.7px;
+
+    margin: 0 0 12px;
+}
+
+#welcome p {
+    color: var(--muted);
+    margin: 0 0 28px;
+}
+
+
+/* ==========================================
+   11. Suggested Prompt Cards
+   ========================================== */
+
+.suggestions {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.suggestions button {
+    text-align: left;
+
+    padding: 16px;
+    min-height: 84px;
+
+    box-shadow: var(--shadow);
+
+    font-weight: 550;
+}
+
+/* Arrow icon displayed before each suggestion. */
+.suggestions button::before {
+    content: '\2197';
+
+    display: block;
+
+    color: var(--accent);
+
+    font-size: 19px;
+
+    margin-bottom: 5px;
+}
+
+
+/* ==========================================
+   12. User and AI Messages
+   ========================================== */
+
+.message {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    line-height: 1.7;
+
+    margin: 18px 0;
+    padding: 8px 0;
+}
+
+/* Askly response label. */
+.message:not(.user)::before {
+    content: 'Askly';
+
+    display: block;
+
+    font-weight: 700;
+    font-size: 12px;
+
+    color: var(--accent);
+
+    margin-bottom: 8px;
+}
+
+/* User message bubble. */
+.message.user {
+    background: var(--selected);
+
+    border-radius: 18px 18px 4px 18px;
+
+    padding: 13px 18px;
+
+    max-width: 85%;
+    width: fit-content;
+
+    margin-left: auto;
+}
+
+
+/* ==========================================
+   13. Output Type and Style Selection
+   ========================================== */
+
+.choices {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 9px;
+
+    margin: 10px 0 20px;
+}
+
+/* Individual selection card. */
+.choice {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 9px;
+
+    border: 1px solid var(--line);
+    border-radius: 10px;
+
+    padding: 12px;
+
+    cursor: pointer;
+}
+
+/* Highlight selected options. */
+.choice:has(input:checked) {
+    background: var(--selected);
+    border-color: var(--accent);
+}
+
+/* Selection description. */
+.choice small {
+    display: block;
+    font-size: 12px;
+}
+
+input[type=checkbox] {
+    accent-color: var(--accent);
+}
+
+
+/* ==========================================
+   14. Prompt Composer
+   ========================================== */
+
+#composer {
+    flex: none;
+
+    padding:
+        12px
+        max(24px, calc((100% - 820px) / 2))
+        max(14px, env(safe-area-inset-bottom));
+
+    background: var(--bg);
+}
+
+/* Main input container. */
+.composer-inner {
+    width: 100%;
+
+    border: 1px solid var(--line);
+    border-radius: 20px;
+
+    padding: 12px;
+
+    box-shadow: var(--shadow);
+
+    background: var(--bg);
+}
+
+/* Prompt text area. */
+#prompt {
+    display: block;
+
+    width: 100%;
+
+    min-height: 64px;
+    max-height: 180px;
+
+    resize: vertical;
+
+    border: 0;
+    background: transparent;
+
+    padding: 10px;
+
+    outline: none;
+}
+
+
+/* ==========================================
+   15. Input Toolbar
+   ========================================== */
+
+.tools {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.tools small {
+    font-size: 12px;
+}
+
+/* Align the Send button to the right. */
+.tools #send {
+    margin-left: auto;
+}
+
+/* Attachment control. */
+.attach {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 42px;
+}
+
+
+/* ==========================================
+   16. File Attachment Previews
+   ========================================== */
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    border: 1px solid var(--line);
+    border-radius: 8px;
+
+    padding: 5px 8px;
+
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+
+    max-width: 100%;
+}
+
+/* Remove attachment button. */
+.chip button {
+    padding: 2px 6px;
+}
+
+/* Attachment preview container. */
+#files {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 6px;
+}
+
+
+/* ==========================================
+   17. Notifications and Overlay
+   ========================================== */
+
+#notice {
+    display: block;
+
+    text-align: center;
+    font-size: 11px;
+
+    margin-top: 9px;
+
+    min-height: 16px;
+}
+
+#overlay {
+    display: none;
+}
+
+
+/* ==========================================
+   18. Tablet and Smaller Screen Layout
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Convert the sidebar into a sliding panel. */
+    aside {
+        position: fixed;
+        inset: 0 auto 0 0;
+
+        width: min(300px, 85vw);
+
+        z-index: 5;
+
+        transform: translateX(-100%);
+
+        transition: transform .2s;
+    }
+
+    body.sidebar-open aside {
+        transform: translateX(0);
+    }
+
+    /* Display the overlay behind the open sidebar. */
+    body.sidebar-open #overlay {
+        display: block !important;
+
+        position: fixed;
+        inset: 0;
+
+        background: #0006;
+
+        z-index: 4;
+    }
+
+    #menu {
+        display: block;
+    }
+
+    header {
+        padding: 0 16px;
+    }
+
+    #chat {
+        padding:
+            20px
+            max(16px, calc((100% - 720px) / 2));
+    }
+
+    #composer {
+        padding:
+            10px
+            max(12px, calc((100% - 720px) / 2))
+            max(10px, env(safe-area-inset-bottom));
+    }
+}
+
+
+/* ==========================================
+   19. Mobile Screen Layout
+   ========================================== */
+
+@media (max-width: 480px) {
+
+    header {
+        height: 58px;
+    }
+
+    #welcome {
+        margin: 24px auto;
+    }
+
+    .suggestions {
+        gap: 8px;
+    }
+
+    .suggestions button {
+        padding: 12px;
+
+        font-size: 13px;
+
+        min-height: 72px;
+    }
+
+    .tools small {
+        display: none;
+    }
+
+    .choices {
+        grid-template-columns: 1fr;
+    }
+
+    .message.user {
+        max-width: 94%;
+    }
+
+    button,
+    .attach {
+        min-height: 42px;
+    }
+
+    .chip button {
+        min-height: 28px;
+    }
+
+    #prompt {
+        min-height: 54px;
+    }
+}
+
+
+/* ==========================================
+   20. Final Workspace Layout Adjustments
+   ========================================== */
+
+/*
+ * Keep the welcome cards and composer
+ * in separate, non-overlapping rows.
+ */
+
+body {
+    overflow: hidden;
+
+    grid-template-rows: minmax(0, 1fr);
+}
+
+main {
+    display: grid;
+
+    grid-template-rows: auto minmax(0, 1fr) auto;
+
+    overflow: hidden;
+}
+
+#chat {
+    padding-top: 18px;
+    padding-bottom: 18px;
+
+    overscroll-behavior: contain;
+}
+
+#chat:has(#welcome) {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ==========================================
+   21. Compact Welcome Screen
+   ========================================== */
+
+#welcome {
+    width: 100%;
+    flex: none;
+
+    margin: auto auto;
+    padding: 8px 0;
+
+    max-width: 620px;
+}
+
+.welcome-mark {
+    width: 48px;
+    height: 48px;
+
+    font-size: 29px;
+
+    margin-bottom: 12px;
+
+    border-radius: 14px;
+}
+
+#welcome h2 {
+    font-size: clamp(26px, 3vw, 38px);
+
+    margin-bottom: 8px;
+}
+
+#welcome p {
+    margin-bottom: 16px;
+}
+
+
+/* ==========================================
+   22. Compact Suggestion Cards
+   ========================================== */
+
+.suggestions {
+    gap: 9px;
+}
+
+.suggestions button {
+    min-height: 48px;
+
+    padding: 10px 12px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 14px;
+}
+
+.suggestions button::before {
+    display: inline;
+
+    margin: 0;
+
+    flex: none;
+
+    font-size: 16px;
+}
+
+
+/* ==========================================
+   23. Compact Prompt Composer
+   ========================================== */
+
+#composer {
+    min-width: 0;
+
+    max-height: 45dvh;
+
+    overflow: auto;
+
+    padding-top: 8px;
+}
+
+.composer-inner {
+    padding: 8px 10px;
+}
+
+#prompt {
+    min-height: 48px;
+    max-height: 100px;
+
+    resize: none;
+
+    padding: 8px;
+}
+
+#notice {
+    margin-top: 5px;
+}
+
+
+/* ==========================================
+   24. Short Screen Height Adjustments
+   ========================================== */
+
+@media (max-height: 650px) {
+
+    header {
+        height: 48px;
+    }
+
+    #chat {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .welcome-mark {
+        width: 36px;
+        height: 36px;
+
+        font-size: 23px;
+
+        margin-bottom: 7px;
+    }
+
+    #welcome p {
+        margin-bottom: 9px;
+    }
+
+    #welcome h2 {
+        font-size: 26px;
+    }
+
+    .suggestions button {
+        min-height: 42px;
+
+        padding: 7px 9px;
+    }
+}
+
+
+/* ==========================================
+   25. Final Mobile Adjustments
+   ========================================== */
+
+@media (max-width: 480px) {
+
+    #welcome {
+        margin: auto auto;
+    }
+
+    .suggestions button {
+        font-size: 12px;
+
+        min-height: 46px;
+    }
+
+    .tools {
+        gap: 6px;
+    }
+
+    #composer {
+        padding-top: 6px;
+    }
+}
