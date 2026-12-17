@@ -9,10 +9,11 @@ class AsklyAPI {
     if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Request failed (' + response.status + ')');
     return data;
   }
-  async start(prompt, files, spell, sessionId) {
+  async start(prompt, files, spell, sessionId, chatId) {
     if (config.demo) return { request_id: crypto.randomUUID(), session_id: sessionId || crypto.randomUUID(), predicted_output_types: [], status:'awaiting_selection' };
     const body = new FormData(); body.append('prompt', prompt); body.append('spelling_correction', String(spell));
     if (sessionId) body.append('session_id', sessionId);
+    if (chatId) body.append('chat_id', chatId);
     files.forEach(file => body.append('files', file));
     return this.request('/api/requests', body);
   }
@@ -25,3 +26,4 @@ class AsklyAPI {
     return this.request('/api/requests/'+encodeURIComponent(id)+'/clarify',body);
   }
 }
+

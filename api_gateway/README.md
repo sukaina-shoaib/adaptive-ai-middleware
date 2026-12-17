@@ -19,3 +19,9 @@ Local single-process POC only. Anonymous cookie ownership is not account authent
 Replace only api_gateway and frontend in the existing repository. Stop Gateway first, then run `python -m uvicorn main:app --port 8090` from api_gateway. Existing dependencies are unchanged. History is stored in chat_history.sqlite3 (or ASKLY_CHAT_DB). Browser identity persists for 30 days; this is not account authentication. History is saved after successful frontend responses, with a 100-chat listing and 200-message snapshot limit. Reopening displays individual messages and permits new requests in the same displayed conversation; it does not restore expired pipeline state or pass old messages as AI context. Attachments are still temporary. Automatic spelling is requested for initial and clarification input, with original text choice at confirmation. No real model changes. Mobile sidebar uses a drawer. Browser voice support varies. Retry failed clarification or selection using existing controls while request is active; initial failed requests may require resubmission. No live progress polling or public deployment security included.
 
 Responsive CSS includes desktop and mobile layouts; physical device testing remains pending. History is local to the gateway filesystem, not durable across ephemeral cloud resets.
+
+
+## Optional Context Manager V8 integration
+See [Context Manager V8 setup and limitations](context_manager_v8/README.md).
+Enable it in the gateway with ASKLY_CONTEXT_V8=1 after installing its separate
+dependencies and local English NLP resources. No existing microservice changes.

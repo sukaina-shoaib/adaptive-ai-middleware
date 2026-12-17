@@ -1,4 +1,5 @@
 import httpx
+from urllib.parse import quote
 from config import GatewayConfig as C
 
 class ServiceError(Exception):
@@ -34,3 +35,21 @@ class ServiceClient:
 
     async def optimize(self, payload):
         return await self.post(C.PE_URL+'/v1/engineer', json=payload, headers={'X-API-Key':C.PE_KEY})
+
+
+    async def fetch_attachment(self, context, attachment_id):
+        # Use the trusted Input URL, not an attachment-supplied arbitrary URL.
+        from context_manager_v8.extract import MAX_BYTES
+        try:
+            async with self.http.stream('GET', C.INPUT_URL+'/attachments/'+quote(attachment_id,safe=''),
+                    headers={'x-service-key':C.INPUT_KEY,'x-user-id':context.owner,
+                             'x-session-id':context.session_id}) as response:
+                response.raise_for_status()
+                data = bytearray()
+                async for chunk in response.aiter_bytes():
+                    if len(data)+len(chunk)>MAX_BYTES:
+                        raise ValueError('Attachment exceeds V8 extraction limit')
+                    data.extend(chunk)
+                return bytes(data)
+        except httpx.HTTPError as exc:
+            raise ServiceError('Attachment unavailable from Input Processing') from exc

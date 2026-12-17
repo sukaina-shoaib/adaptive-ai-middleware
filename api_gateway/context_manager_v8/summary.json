@@ -1,0 +1,379 @@
+{
+  "version": "V8",
+  "execution": "actual hybrid library inference completed",
+  "module_hashes": {
+    "v6_core.py": "aca89260c513421403ae14bf972f1105de9313db9c093c92347f73c1c9cb227e",
+    "v7_nlp.py": "c52f68a4320b04ca31dc28ff206fe29933df379bd5a4df225f416c278f2cd9f6",
+    "context_manager.py": "e2f07784e0617bc743a1172a3548ba2f4eb1975d4c7952946e35bcf3de7c4e66"
+  },
+  "environment": {
+    "spacy": "3.8.16",
+    "spacy_model": "core_web_sm",
+    "spacy_model_version": "3.8.0",
+    "nltk": "3.9.1",
+    "num2words": "0.5.14",
+    "rank_bm25": "0.2.2",
+    "pipeline": [
+      "tok2vec",
+      "tagger",
+      "parser",
+      "attribute_ruler",
+      "lemmatizer"
+    ]
+  },
+  "structural_checks": {
+    "explicit_reference": true,
+    "explicit_no_history": true,
+    "session_isolation": true,
+    "graph_edge": true,
+    "empty_session_explicit": true
+  },
+  "v6_reference": {
+    "regression_109": {
+      "tests": 109,
+      "passed": 109,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "leakage": 0,
+      "missing": 0,
+      "required_recall": 100.0
+    },
+    "v5_additional_12": {
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "leakage": 0,
+      "missing": 0,
+      "required_recall": 100.0
+    },
+    "broad_development_134": {
+      "tests": 134,
+      "passed": 134,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "leakage": 0,
+      "missing": 0,
+      "required_recall": 100.0
+    },
+    "first_challenge_retest_50": {
+      "tests": 50,
+      "passed": 50,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "leakage": 0,
+      "missing": 0,
+      "required_recall": 100.0
+    },
+    "final_frozen_40": {
+      "tests": 40,
+      "passed": 39,
+      "failed": 1,
+      "pass_rate": 97.5,
+      "leakage": 1,
+      "missing": 0,
+      "required_recall": 100.0
+    },
+    "all_345": {
+      "tests": 345,
+      "passed": 344,
+      "failed": 1,
+      "pass_rate": 99.71,
+      "leakage": 1,
+      "missing": 0,
+      "required_recall": 100.0
+    },
+    "v7_fresh_30": {
+      "tests": 30,
+      "passed": 25,
+      "failed": 5,
+      "pass_rate": 83.33,
+      "note": "Actual local V6 execution on V7 fresh fixtures"
+    },
+    "all_375": {
+      "tests": 375,
+      "passed": 369,
+      "failed": 6,
+      "pass_rate": 98.4
+    },
+    "v8_fresh_40": {
+      "tests": 40,
+      "passed": 35,
+      "failed": 5,
+      "pass_rate": 87.5,
+      "note": "Actual local V6 evaluation on new V8 fixtures"
+    }
+  },
+  "v7_reference": {
+    "regression_109": {
+      "tests": 109,
+      "passed": 96,
+      "failed": 13,
+      "pass_rate": 88.07,
+      "leakage": 5,
+      "missing": 11,
+      "required_recall": 83.08,
+      "clarifications": 9,
+      "average_ms": 16.2635,
+      "history_tokens": 3586,
+      "selected_tokens": 644,
+      "token_reduction_pct": 82.04
+    },
+    "v5_additional_12": {
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "leakage": 0,
+      "missing": 0,
+      "required_recall": 100.0,
+      "clarifications": 3,
+      "average_ms": 11.7108,
+      "history_tokens": 880,
+      "selected_tokens": 118,
+      "token_reduction_pct": 86.59
+    },
+    "broad_development_134": {
+      "tests": 134,
+      "passed": 125,
+      "failed": 9,
+      "pass_rate": 93.28,
+      "leakage": 1,
+      "missing": 12,
+      "required_recall": 85.54,
+      "clarifications": 20,
+      "average_ms": 9.556,
+      "history_tokens": 23749,
+      "selected_tokens": 902,
+      "token_reduction_pct": 96.2
+    },
+    "first_challenge_retest_50": {
+      "tests": 50,
+      "passed": 46,
+      "failed": 4,
+      "pass_rate": 92.0,
+      "leakage": 0,
+      "missing": 4,
+      "required_recall": 88.57,
+      "clarifications": 3,
+      "average_ms": 10.6558,
+      "history_tokens": 2694,
+      "selected_tokens": 369,
+      "token_reduction_pct": 86.3
+    },
+    "final_frozen_40": {
+      "tests": 40,
+      "passed": 37,
+      "failed": 3,
+      "pass_rate": 92.5,
+      "leakage": 1,
+      "missing": 2,
+      "required_recall": 92.59,
+      "clarifications": 5,
+      "average_ms": 11.3645,
+      "history_tokens": 3290,
+      "selected_tokens": 361,
+      "token_reduction_pct": 89.03
+    },
+    "all_345": {
+      "tests": 345,
+      "passed": 316,
+      "failed": 29,
+      "pass_rate": 91.59,
+      "leakage": 7,
+      "missing": 29,
+      "required_recall": 86.64,
+      "clarifications": 40,
+      "average_ms": 12.1192,
+      "history_tokens": 34199,
+      "selected_tokens": 2394,
+      "token_reduction_pct": 93.0
+    },
+    "v7_fresh_30": {
+      "tests": 30,
+      "passed": 27,
+      "failed": 3,
+      "pass_rate": 90.0,
+      "leakage": 0,
+      "missing": 3,
+      "required_recall": 84.21,
+      "clarifications": 4,
+      "average_ms": 10.6218,
+      "history_tokens": 2239,
+      "selected_tokens": 168,
+      "token_reduction_pct": 92.5
+    },
+    "all_375": {
+      "tests": 375,
+      "passed": 343,
+      "failed": 32,
+      "pass_rate": 91.47,
+      "leakage": 7,
+      "missing": 32,
+      "required_recall": 86.44,
+      "clarifications": 44,
+      "average_ms": 11.9994,
+      "history_tokens": 36438,
+      "selected_tokens": 2562,
+      "token_reduction_pct": 92.97
+    }
+  },
+  "v8_metrics": {
+    "regression_109": {
+      "tests": 109,
+      "passed": 109,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "leakage": 0,
+      "missing": 0,
+      "required_recall": 100.0,
+      "clarifications": 7,
+      "average_ms": 12.7178,
+      "history_tokens": 3586,
+      "selected_tokens": 722,
+      "token_reduction_pct": 79.87
+    },
+    "v5_additional_12": {
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "leakage": 0,
+      "missing": 0,
+      "required_recall": 100.0,
+      "clarifications": 3,
+      "average_ms": 11.6017,
+      "history_tokens": 880,
+      "selected_tokens": 118,
+      "token_reduction_pct": 86.59
+    },
+    "broad_development_134": {
+      "tests": 134,
+      "passed": 134,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "leakage": 0,
+      "missing": 0,
+      "required_recall": 100.0,
+      "clarifications": 18,
+      "average_ms": 9.5954,
+      "history_tokens": 23749,
+      "selected_tokens": 1035,
+      "token_reduction_pct": 95.64
+    },
+    "first_challenge_retest_50": {
+      "tests": 50,
+      "passed": 50,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "leakage": 0,
+      "missing": 0,
+      "required_recall": 100.0,
+      "clarifications": 3,
+      "average_ms": 10.6302,
+      "history_tokens": 2694,
+      "selected_tokens": 403,
+      "token_reduction_pct": 85.04
+    },
+    "final_frozen_40": {
+      "tests": 40,
+      "passed": 40,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "leakage": 0,
+      "missing": 0,
+      "required_recall": 100.0,
+      "clarifications": 4,
+      "average_ms": 11.3482,
+      "history_tokens": 3290,
+      "selected_tokens": 359,
+      "token_reduction_pct": 89.09
+    },
+    "all_345": {
+      "tests": 345,
+      "passed": 345,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "leakage": 0,
+      "missing": 0,
+      "required_recall": 100.0,
+      "clarifications": 35,
+      "average_ms": 11.0049,
+      "history_tokens": 34199,
+      "selected_tokens": 2637,
+      "token_reduction_pct": 92.29
+    },
+    "v7_fresh_30": {
+      "tests": 30,
+      "passed": 30,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "leakage": 0,
+      "missing": 0,
+      "required_recall": 100.0,
+      "clarifications": 3,
+      "average_ms": 11.1197,
+      "history_tokens": 2239,
+      "selected_tokens": 207,
+      "token_reduction_pct": 90.75
+    },
+    "all_375": {
+      "tests": 375,
+      "passed": 375,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "leakage": 0,
+      "missing": 0,
+      "required_recall": 100.0,
+      "clarifications": 38,
+      "average_ms": 11.0141,
+      "history_tokens": 36438,
+      "selected_tokens": 2844,
+      "token_reduction_pct": 92.19
+    },
+    "v8_fresh_40": {
+      "tests": 40,
+      "passed": 38,
+      "failed": 2,
+      "pass_rate": 95.0,
+      "leakage": 1,
+      "missing": 1,
+      "required_recall": 96.43,
+      "clarifications": 7,
+      "average_ms": 9.9866,
+      "history_tokens": 3937,
+      "selected_tokens": 258,
+      "token_reduction_pct": 93.45
+    },
+    "all_415": {
+      "tests": 415,
+      "passed": 413,
+      "failed": 2,
+      "pass_rate": 99.52,
+      "leakage": 1,
+      "missing": 1,
+      "required_recall": 99.62,
+      "clarifications": 45,
+      "average_ms": 10.915,
+      "history_tokens": 40375,
+      "selected_tokens": 3102,
+      "token_reduction_pct": 92.32
+    }
+  },
+  "arbitration_counts": {
+    "agreement": 222,
+    "structured_source_policy": 111,
+    "conservative_v6_policy": 30,
+    "explicit_user_choice": 12,
+    "missing_exact_filename": 6,
+    "library_current_input": 21,
+    "explicit_reset": 9,
+    "empty_request": 1,
+    "library_generic_past_reference": 1,
+    "library_local_antecedent": 2
+  },
+  "arbitration_failures": {
+    "conservative_v6_policy": 1,
+    "structured_source_policy": 1
+  }
+}

@@ -1,0 +1,3 @@
+group,scenario,prompt,expected_status,required,decision,selected,unrelated_context,missing_context,status,time_ms,context_tokens,all_history_tokens
+v8_fresh_40,Local reference,Design a layout that puts its navigation above the content,independent,[],selected,"[""E""]","[""E""]",[],FAIL,74.0551,8,106
+v8_fresh_40,Mixed grounding,Read the CSV and both PDFs,selected,"[""D1"", ""D2"", ""D3""]",selected,"[""D1"", ""D3""]",[],"[""D2""]",FAIL,10.112,16,106

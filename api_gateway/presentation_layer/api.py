@@ -2,6 +2,8 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from uuid import uuid4
 import re
+import os
+import asyncio
 import httpx
 from fastapi import FastAPI, Request, Response, Form, File, UploadFile, HTTPException
 from fastapi.staticfiles import StaticFiles
@@ -23,13 +25,17 @@ class Selection(BaseModel):
     prompt_choice: str = 'corrected'
 
 class APIGateway:
-    def __init__(self, services=None):
+    def __init__(self, services=None, context_v8=None):
         self.sessions = SessionManager()
         self.history = ChatStorage()
+        self.context_v8 = context_v8
         @asynccontextmanager
         async def lifespan(app):
             async with httpx.AsyncClient(timeout=httpx.Timeout(180,connect=5), limits=httpx.Limits(max_connections=12)) as http:
-                self.orchestrator = Orchestrator(services or ServiceClient(http),self.sessions)
+                if self.context_v8 is None and os.getenv('ASKLY_CONTEXT_V8') == '1':
+                    from context_manager_v8.gateway_context import ContextCoordinator
+                    self.context_v8 = await asyncio.to_thread(ContextCoordinator.from_environment)
+                self.orchestrator = Orchestrator(services or ServiceClient(http),self.sessions,self.context_v8)
                 yield
         self.app = FastAPI(title='Askly Gateway',lifespan=lifespan)
         self.routes()
@@ -83,12 +89,14 @@ class APIGateway:
             return {'status':'ok','scope':'gateway only'}
 
         @app.post('/api/requests')
-        async def start(request:Request,response:Response,prompt:str=Form(''),session_id:str=Form(''),spelling_correction:bool=Form(True),input_type:str=Form('text'),files:list[UploadFile | str]=File(default=[])):
+        async def start(request:Request,response:Response,prompt:str=Form(''),session_id:str=Form(''),chat_id:str=Form(''),spelling_correction:bool=Form(True),input_type:str=Form('text'),files:list[UploadFile | str]=File(default=[])):
             if any(isinstance(f,str) and f for f in files):
                 raise HTTPException(422,"Expected uploaded files")
             files=[f for f in files if not isinstance(f,str)]
             self.validate(prompt,files)
-            return await self.execute(self.orchestrator.start(self.owner(request,response),session_id,prompt,files,True,input_type))
+            if chat_id and not re.fullmatch(r'[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}',chat_id):
+                raise HTTPException(400,'Invalid chat ID')
+            return await self.execute(self.orchestrator.start(self.owner(request,response),session_id,prompt,files,True,input_type,chat_id))
 
         @app.post('/api/requests/{id}/confirm')
         async def confirm(id:str,selection:Selection,request:Request,response:Response):
@@ -126,9 +134,13 @@ class APIGateway:
 
         @app.delete('/api/chats/{id}')
         def delete_chat(id:str,request:Request,response:Response):
-            self.history.delete(self.owner(request,response),id)
+            owner = self.owner(request,response)
+            self.history.delete(owner,id)
+            if self.context_v8 is not None:
+                self.context_v8.delete(owner,id)
             return {'status':'deleted'}
 
         frontend=Path(__file__).resolve().parents[2]/'frontend'
         if frontend.is_dir():
             app.mount('/',StaticFiles(directory=frontend,html=True),name='frontend')
+
